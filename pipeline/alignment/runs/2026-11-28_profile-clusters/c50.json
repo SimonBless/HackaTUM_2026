@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "argv": [
+   "pipeline/alignment/scripts/profile_fit.py",
+   "--a",
+   "audio:barkopedia_activity:1s:birdmae_large",
+   "--b",
+   "audio:barkopedia_activity:1s:perch_v2",
+   "--clusters",
+   "50",
+   "--restarts",
+   "1",
+   "--out",
+   "pipeline/alignment/runs/2026-11-28_profile-clusters/c50.json"
+  ],
+  "host": "node2",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2697 v4 @ 2.30GHz",
+  "torch_threads": 4,
+  "slurm_job_id": "2053403",
+  "cpus": "4"
+ },
+ "steps": [
+  {
+   "step": "load",
+   "n_a": 31004,
+   "d_a": 1024,
+   "n_b": 31004,
+   "d_b": 1536,
+   "seconds": 3.889,
+   "rss_gb": 1.273,
+   "peak_rss_gb": 1.449
+  },
+  {
+   "step": "kmeans_a",
+   "C": 50,
+   "restart": 0,
+   "b_a": 10000,
+   "b_b": 10000,
+   "seconds": 4.626,
+   "rss_gb": 1.382,
+   "peak_rss_gb": 1.444
+  },
+  {
+   "step": "kmeans_b",
+   "C": 50,
+   "restart": 0,
+   "b_a": 10000,
+   "b_b": 10000,
+   "seconds": 6.814,
+   "rss_gb": 1.385,
+   "peak_rss_gb": 1.496
+  },
+  {
+   "step": "qap_cost_tensor",
+   "C": 50,
+   "restart": 0,
+   "b_a": 10000,
+   "b_b": 10000,
+   "seconds": 0.481,
+   "rss_gb": 1.63,
+   "peak_rss_gb": 1.721
+  },
+  {
+   "step": "qap_build",
+   "C": 50,
+   "restart": 0,
+   "b_a": 10000,
+   "b_b": 10000,
+   "edges": 3001250,
+   "seconds": 3.392,
+   "rss_gb": 1.56,
+   "peak_rss_gb": 1.799
+  },
+  {
+   "step": "qap_solve",
+   "C": 50,
+   "restart": 0,
+   "b_a": 10000,
+   "b_b": 10000,
+   "objective": -26.714656829833984,
+   "identity_objective": -6.123445510864258,
+   "seconds": 442.333,
+   "rss_gb": 1.561,
+   "peak_rss_gb": 1.561
+  }
+ ]
+}

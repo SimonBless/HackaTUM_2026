@@ -1,0 +1,145 @@
+{
+  "run_id": "2026-11-28T04-38_zebra_finch_animal2vec_larger_clap_general_procrustes_fewpair_s0_fit_wx64_k3_c23c695",
+  "dataset": "zebra_finch",
+  "audio_encoder": "animal2vec",
+  "audio_variant": "resample",
+  "layer": 24,
+  "text_encoder": "larger_clap_general",
+  "text_set": "descriptions_v1",
+  "text_reduce": "none",
+  "method": "procrustes_fewpair",
+  "seed": 0,
+  "params": {
+    "whiten": "x",
+    "pca_dim_x": 64,
+    "anchors_per_class": 3
+  },
+  "split": "fit",
+  "tag": "wx64_k3",
+  "oracle": true,
+  "oracle_level": "call_type",
+  "n_fit_clips": 2703,
+  "n_eval_clips": 2670,
+  "n_texts": 73,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 64,
+    "d_y": 512,
+    "pca_dim": null,
+    "pca_dim_x": 64,
+    "whiten": "x",
+    "n_pairs": 33
+  },
+  "metrics": {
+    "call_type": {
+      "acc": 0.36179775280898874,
+      "acc_top3": 0.602996254681648,
+      "acc_mean": 0.36666666666666664,
+      "acc_mean_top3": 0.6228464419475656,
+      "cluster_acc": 0.49250936329588013,
+      "chance": 0.09090909090909091,
+      "chance_top3": 0.2727272727272727,
+      "majority": 0.18352059925093633,
+      "n_clips": 2670,
+      "n_clips_unscored": 0,
+      "n_classes": 11,
+      "n_texts": 73,
+      "n_null": 20,
+      "cluster_oracle_acc": 0.49288389513108616,
+      "p_value": 0.047619047619047616,
+      "p_shuffled_acc": 0.047619047619047616,
+      "p_acc_top3": 0.047619047619047616,
+      "p_shuffled_acc_top3": 0.047619047619047616,
+      "p_acc_mean": 0.047619047619047616,
+      "p_shuffled_acc_mean": 0.047619047619047616,
+      "p_acc_mean_top3": 0.047619047619047616,
+      "p_shuffled_acc_mean_top3": 0.047619047619047616,
+      "p_cluster_acc": 0.047619047619047616,
+      "p_shuffled_cluster_acc": 0.047619047619047616,
+      "per_class_acc": {
+        "Ag": 0.5286624203821656,
+        "Be": 0.5700483091787439,
+        "DC": 0.3962655601659751,
+        "Di": 0.3333333333333333,
+        "LT": 0.2411764705882353,
+        "Ne": 0.22737306843267108,
+        "So": 0.9536423841059603,
+        "Te": 0.23673469387755103,
+        "Th": 0.45739910313901344,
+        "Tu": 0.24598930481283424,
+        "Wh": 0.13043478260869565
+      },
+      "gate": true
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "call_type": {
+        "acc": {
+          "mean": 0.09305243445692885,
+          "std": 0.016786997755279656,
+          "q95": 0.11771535580524345
+        },
+        "acc_top3": {
+          "mean": 0.28597378277153557,
+          "std": 0.03567137523926423,
+          "q95": 0.3491385767790262
+        },
+        "acc_mean": {
+          "mean": 0.07383895131086142,
+          "std": 0.016871931712277084,
+          "q95": 0.10252808988764045
+        },
+        "acc_mean_top3": {
+          "mean": 0.24880149812734076,
+          "std": 0.04002939415708066,
+          "q95": 0.3253558052434457
+        },
+        "cluster_acc": {
+          "mean": 0.08172284644194756,
+          "std": 0.05750857971286646,
+          "q95": 0.17026217228464421
+        }
+      }
+    },
+    "shuffled_text": {
+      "call_type": {
+        "acc": {
+          "mean": 0.1043445692883895,
+          "std": 0.030007083005677438,
+          "q95": 0.15897003745318353
+        },
+        "acc_top3": {
+          "mean": 0.29559925093632955,
+          "std": 0.04886024027056095,
+          "q95": 0.3652059925093633
+        },
+        "acc_mean": {
+          "mean": 0.09874531835205994,
+          "std": 0.025331555573651694,
+          "q95": 0.12790262172284647
+        },
+        "acc_mean_top3": {
+          "mean": 0.2824531835205992,
+          "std": 0.05206050103418654,
+          "q95": 0.36756554307116107
+        },
+        "cluster_acc": {
+          "mean": 0.10578651685393256,
+          "std": 0.06902525955428253,
+          "q95": 0.19601123595505626
+        }
+      }
+    }
+  },
+  "seconds": 10.88,
+  "seconds_fit": 6.25,
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "call_type": false
+    }
+  }
+}

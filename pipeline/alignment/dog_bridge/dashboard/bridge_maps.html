@@ -1,0 +1,277 @@
+<title>Map report</title>
+<style>
+  /* Same visual language as the fleet page (fleet/dashboard/index.html): the variables and component classes are
+     copied from it. Layout: plan grid (dataset rows x audio model columns) -> results -> shared inputs -> every run. */
+  :root {
+    --bg:#f4f6f6; --surface:#ffffff; --ink:#172024; --muted:#5d6b70; --line:#dbe1e2; --accent:#0d6b73;
+    --done:#18794e; --done-bg:#dff3e8; --running:#1d5fd1; --running-bg:#e1ebfd; --todo:#9a5b00; --todo-bg:#fdeed2;
+    --waiting:#6b777b; --waiting-bg:#e7ebec; --blocked:#b3261e; --blocked-bg:#fbe3e1;
+    --display:system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif; --text:system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#0e1416; --surface:#161e21; --ink:#e4eaeb; --muted:#94a3a7; --line:#28343a; --accent:#56c2c9;
+    --done:#5bd197; --done-bg:#12372a; --running:#7fb0ff; --running-bg:#162c52; --todo:#f0b354; --todo-bg:#40300f;
+    --waiting:#93a0a4; --waiting-bg:#242e32; --blocked:#ff8c82; --blocked-bg:#4a1c19; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg:#0e1416; --surface:#161e21; --ink:#e4eaeb; --muted:#94a3a7; --line:#28343a; --accent:#56c2c9;
+    --done:#5bd197; --done-bg:#12372a; --running:#7fb0ff; --running-bg:#162c52; --todo:#f0b354; --todo-bg:#40300f;
+    --waiting:#93a0a4; --waiting-bg:#242e32; --blocked:#ff8c82; --blocked-bg:#4a1c19; color-scheme: dark }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 var(--text); }
+  main { max-width:1240px; margin:0 auto; padding-block:24px 56px;
+         padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+         display:flex; flex-direction:column; gap:28px; }
+  h1 { font:600 24px/1.2 var(--display); margin:0; text-wrap:balance; }
+  h2 { font:600 16px/1.3 var(--display); margin:0 0 4px; text-wrap:balance; }
+  p { margin:0; } .lead { color:var(--muted); max-width:78ch; }
+  .mono { font-family:var(--mono); font-size:12.5px; overflow-wrap:anywhere; } .muted { color:var(--muted); }
+  .num { font-variant-numeric:tabular-nums; }
+  section { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .pill { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .s-done { color:var(--done); background:var(--done-bg); } .s-running { color:var(--running); background:var(--running-bg); }
+  .s-todo { color:var(--todo); background:var(--todo-bg); } .s-waiting { color:var(--waiting); background:var(--waiting-bg); }
+  .s-blocked { color:var(--blocked); background:var(--blocked-bg); }
+  .f-done { background:var(--done); } .f-running { background:var(--running); } .f-todo { background:var(--todo); }
+  .f-waiting { background:var(--line); } .f-blocked { background:var(--blocked); }
+  .summary { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; }
+  .summary b { font:600 20px/1 var(--display); font-variant-numeric:tabular-nums; margin-right:5px; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--muted); font-size:12.5px; align-items:center; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+  .causes { display:grid; grid-template-columns:auto minmax(0,1fr); }
+  .causes > div { padding:10px 14px; border-top:1px solid var(--line); min-width:0; }
+  .causes > div:nth-child(-n+2) { border-top:0; }
+  .causes .n { font:600 18px/1.3 var(--display); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  .causes .n small { display:block; font:400 11.5px/1.2 var(--text); color:var(--muted); }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-top:1px solid var(--line); }
+  thead th { border-top:0; font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+  thead tr.grp th { text-transform:uppercase; letter-spacing:.06em; font-size:11px; padding-bottom:0; }
+  th.row { font-weight:500; min-width:190px; } th.row small { display:block; color:var(--muted); font-weight:400; }
+  .cell { display:flex; flex-direction:column; gap:5px; min-width:118px; background:none; border:0; padding:2px; margin:-2px;
+          color:inherit; font:inherit; text-align:left; cursor:pointer; border-radius:6px; width:100%; }
+  .cell:hover { background:var(--bg); } .cell:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .track { display:grid; grid-template-columns:repeat(4, 1fr); gap:3px; }
+  .track i { height:8px; border-radius:2px; }
+  .cell .why { font-size:12px; color:var(--muted); line-height:1.3; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+  details.run { border-top:1px solid var(--line); } details.run:first-child { border-top:0; }
+  details.run > summary { display:grid; grid-template-columns:minmax(0,1fr) 120px auto; gap:6px 14px; align-items:center;
+                          padding:9px 14px; cursor:pointer; list-style:none; }
+  details.run > summary::-webkit-details-marker { display:none; }
+  details.run[open] > summary { background:var(--bg); }
+  .body { padding:6px 14px 16px; display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .steps { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+  .step { border:1px solid var(--line); border-radius:6px; padding:8px 10px; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .step .t { font-size:12px; color:var(--muted); } .step .d { font-size:12.5px; color:var(--muted); overflow-wrap:anywhere; }
+  ul { margin:0; padding-left:18px; }
+  @media (max-width:760px) { .steps { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    details.run > summary { grid-template-columns:minmax(0,1fr) auto; } details.run > summary .track { display:none; } }
+  a { color:var(--accent); } nav { font-size:13px; }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:11px; color:var(--muted); }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .words { display:flex; flex-wrap:wrap; gap:4px 6px; }
+  .words span { border:1px solid var(--line); border-radius:4px; padding:0 6px; font-size:12.5px; }
+  .best { font-weight:600; }
+  h3 { font:600 13px/1.3 var(--display); margin:6px 0 0; }
+  details.howto > summary { padding:9px 14px; cursor:pointer; font-weight:600; } details.howto p { max-width:92ch; }
+  select { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); max-width:100%; }
+  .bar { display:inline-block; height:8px; border-radius:0 4px 4px 0; background:var(--accent); vertical-align:middle; min-width:1px; }
+  .barcell { min-width:150px; white-space:nowrap; } .barcell span.num { display:inline-block; width:52px; }
+  .kind { font-size:11px; border-radius:4px; padding:0 5px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+  tr.best td { background:var(--done-bg); } tr.sep td { border-top:2px solid var(--line); }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; }
+  .vbars { display:flex; align-items:flex-end; gap:2px; height:120px; padding:10px 14px 0; }
+  .vbars i { flex:1; background:var(--accent); border-radius:4px 4px 0 0; min-height:1px; opacity:.55; } .vbars i.sel { opacity:1; }
+  .axis { display:flex; justify-content:space-between; padding:2px 14px 10px; font-size:11.5px; color:var(--muted); }
+  .query { border-top:1px solid var(--line); padding:12px 14px; display:grid; grid-template-columns:minmax(200px, 240px) minmax(0, 1fr); gap:14px; }
+  .query:first-child { border-top:0; }
+  .clip { display:flex; flex-direction:column; gap:3px; min-width:0; } .clip img { width:100%; height:auto; border-radius:4px; display:block; }
+  .clip audio { width:100%; height:30px; } .clip small { color:var(--muted); font-size:11.5px; overflow-wrap:anywhere; }
+  .clip.own img { outline:3px solid var(--done); outline-offset:1px; }
+  .retr { display:grid; grid-template-columns:150px repeat(3, minmax(0, 1fr)); gap:8px 10px; align-items:start; padding:6px 0; border-top:1px dashed var(--line); }
+  .retr:first-child { border-top:0; padding-top:0; } .retr .lab { font-size:12.5px; } .retr .lab small { display:block; color:var(--muted); }
+  .vocab-controls { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; } .vocab-controls label { font-size:12.5px; color:var(--muted); display:flex; flex-direction:column; gap:2px; }
+  .chips { display:flex; flex-wrap:wrap; gap:3px 5px; } .chips span { border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:12.5px; white-space:nowrap; }
+  .chips span.shared { font-weight:700; border-color:var(--accent); } td.words { min-width:380px; } details.more > summary { cursor:pointer; color:var(--accent); font-size:12.5px; margin-top:4px; }
+  @media (max-width:760px) { .query { grid-template-columns:1fr; } .retr { grid-template-columns:repeat(3, minmax(0,1fr)); } .retr .lab { grid-column:1 / -1; } }
+</style>
+<main>
+  <section>
+    <nav><a href="bridge">← Bridge experiments</a> · <a href="./">Fleet progress</a></nav>
+    <h1>Map report: how well does the audio model map into CLAP's audio space?</h1>
+    <p class="lead">Audio to audio only, no words yet. A map is fitted from the audio model's embedding of a clip to CLAP's embedding of the same clip, and then tested on clips it never saw.</p>
+    <p><label for="run"><b>Run</b> </label><select id="run"></select></p>
+    <p class="lead" id="meta">Loading…</p>
+  </section>
+  <section>
+    <h2>Every map, scored on clips it never saw</h2>
+    <p class="lead" id="maps-lead"></p>
+    <div class="panel scroll" id="maps"></div>
+    <div id="external"></div>
+  </section>
+  <section class="cols">
+    <div><h2>Which layer of the audio model</h2><p class="lead">Own clip found (ridge map, validation clips) for each layer. The best layer is used everywhere else.</p><div class="panel" id="layers"></div></div>
+    <div><h2>Would more clips help?</h2><p class="lead">The same two maps fitted on part of the training clips, scored on the same held-out clips.</p><div class="panel scroll" id="curve"></div></div>
+  </section>
+  <section class="cols">
+    <div><h2>How far off is it when it misses?</h2><p class="lead">Share of held-out clips whose own CLAP embedding is among the k nearest to the mapped clip.</p><div class="panel scroll" id="cdf"></div></div>
+    <div><h2>Which kinds of clips map badly?</h2><p class="lead">The audio model's embeddings grouped into 10 clusters (no labels); own clip found per cluster.</p><div class="panel scroll" id="clusters"></div></div>
+  </section>
+  <section id="labels-sec" hidden>
+    <h2>Does the map keep what the labels measure?</h2>
+    <p class="lead" id="labels-lead"></p>
+    <div class="panel scroll" id="labels"></div>
+  </section>
+  <section>
+    <h2>Listen: what does each map retrieve?</h2>
+    <p class="lead">Each block starts from one held-out clip (left), taken from the centre of a cluster. To its right: the three held-out clips whose CLAP embeddings are nearest to the mapped clip. A green frame marks the clip itself, which is the right answer. The last row shows what CLAP's own embedding of the clip finds, as the reference for "sounds alike according to CLAP".</p>
+    <div class="panel" id="queries"></div>
+  </section>
+  <section id="vocab-sec" hidden>
+    <h2>Vocabulary: the words each method picks</h2>
+    <p class="lead">Second step, after the map: the mapped clips are compared with WordNet words embedded by CLAP's text encoder, and each method picks a set of words meant to cover the clips. Change the settings to see how the vocabulary changes. Words in bold were picked by at least four of the eight data-driven methods.</p>
+    <p class="vocab-controls">
+      <label>Text prompt <select id="v-prompt"></select></label>
+      <label>Candidate words <select id="v-cands"></select></label>
+      <label>Clips mapped by <select id="v-y"></select></label>
+      <label>Vocabulary size <select id="v-k"></select></label>
+    </p>
+    <p class="lead" id="vocab-note"></p>
+    <div class="panel scroll" id="vocab"></div>
+    <p class="lead" id="vocab-shared"></p>
+  </section>
+  <details class="panel howto"><summary>How each number is made</summary><div class="body">
+    <p><b>Data.</b> Clips are split by individual or recording into training (70 %), validation (10 %) and held out (20 %). Maps are fitted on training clips, the non-linear ones stop at their best validation epoch, and every number on this page comes from held-out clips.</p>
+    <p><b>Own clip found (top 1, 5, 10).</b> A held-out clip's audio-model embedding is mapped, and CLAP's embeddings of all held-out clips are ranked by similarity to it (cosine after subtracting the mean). Top 1 is how often the clip's own CLAP embedding comes first. Median rank is the middle position of the own clip.</p>
+    <p><b>Cosine and R².</b> How close the mapped vector is to the clip's true CLAP vector: direction only (cosine) and direction plus length (R², 1 is perfect, 0 is no better than always predicting the mean; maps trained only to rank clips can be far below 0 because their length is free).</p>
+    <p><b>Vocabulary.</b> Words are embedded as the chosen prompt; clips and words are each centred with their own mean and compared by cosine. Every method picks its words from the training clips only. Coverage is the mean similarity of a held-out clip to its nearest chosen word (higher means the words lie closer to the sounds; compare with the random row, which is the floor, and with "all candidates", which is the ceiling). "Words in use" counts the chosen words that are the nearest word of at least 0.1 % of the clips. "Same words from two halves" repeats the selection on two disjoint halves of the training clips and reports the share of words both pick. Coverage says the words are near the sounds, not that they mean what the animal means.</p>
+    <p><b>Unpaired maps.</b> The training clips are split in two halves; the method sees the audio-model embeddings of one half and the CLAP embeddings of the other, never both for one clip. It is scored like the others.</p>
+  </div></details>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = x => x == null ? "–" : (100 * x).toFixed(1) + " %";
+const f2 = x => x == null ? "–" : Number(x).toFixed(2);
+const bar = x => `<span class="num">${pct(x)}</span><span class="bar" style="width:${Math.max(0, 90 * (x || 0)).toFixed(1)}px" title="${pct(x)}"></span>`;
+const NAMES = {};
+function mapsTable(d) {
+  d.maps.forEach(m => NAMES[m.key] = m.title);
+  const order = ["linear", "non-linear"];
+  const rows = d.maps.filter(m => m.pairs).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || b.top1 - a.top1);
+  let last = null;
+  $("maps-lead").innerHTML = `Maps fitted WITH pairs (the same clip embedded by both models). ${d.n_scored} held-out clips; guessing gives ${pct(d.chance_top1)}. The highlighted row is the map with the best validation score, used in the sections below. Maps found without pairs are in the next table.`;
+  $("maps").innerHTML = `<table><thead><tr><th>Map</th><th>Kind</th><th>Own clip found, top 1</th><th class="num">Top 5</th><th class="num">Top 10</th><th class="num">Median rank</th><th class="num">Cosine</th><th class="num">R²</th><th>What it is</th></tr></thead><tbody>` +
+    rows.map(m => { const sep = last && last !== m.kind; last = m.kind;
+      return `<tr class="${m.key === d.best ? "best" : ""} ${sep ? "sep" : ""}"><td><b>${esc(m.title)}</b></td><td><span class="kind">${esc(m.kind)}</span></td>
+        <td class="barcell">${bar(m.top1)}</td><td class="num">${pct(m.top5)}</td><td class="num">${pct(m.top10)}</td><td class="num">${esc(m.median_rank)}</td><td class="num">${f2(m.cos)}</td><td class="num">${f2(m.r2)}</td>
+        <td class="muted">${esc(m.note)}${m.best_epoch != null ? ` · best epoch ${m.best_epoch} of ${m.epochs}` : ""}</td></tr>`; }).join("") + `</tbody></table>`;
+  const un = d.maps.filter(m => !m.pairs).map(m => ({method: m.title, setting: "fitted with this report, one seed", top1: m.top1, top10: m.top10, cos: m.cos, median: m.median_rank}))
+    .concat(d.external.map(x => ({method: x.method, setting: `job ${x.run}` + (x.lift ? `, ${x.lift === "pad" ? "zero-padded CLAP" : "PCA of the audio model"}` : "") + `, seed ${x.seed}` + (x.steps ? `, ${x.steps.toLocaleString("en")} steps` : ""), n: (x.n_unpaired || []).join(" / "), top1: x.top1, top10: x.top10, cos: x.cos})));
+  const ridge = d.maps.find(m => m.key === "ridge"), best = d.maps.find(m => m.key === d.best);
+  $("external").innerHTML = `<h2 style="margin-top:22px">Unsupervised: maps found without any paired clips</h2>
+    <p class="lead">The training clips are split into two halves; a method sees the audio-model embeddings of one half and the CLAP embeddings of the other, never both for one clip, and must find the map from the shape of the two clouds alone. Scored on the same held-out clips: guessing gives ${pct(d.chance_top1)}, ridge with pairs ${pct(ridge.top1)}, the best map with pairs ${pct(best.top1)}.</p>` +
+    (un.length ? `<div class="panel scroll"><table><thead><tr><th>Method</th><th>Setting</th><th class="num">Unpaired clips per side</th><th>Own clip found, top 1</th><th class="num">Top 10</th><th class="num">Cosine</th></tr></thead><tbody>` +
+      un.map(x => `<tr><td><b>${esc(x.method)}</b></td><td class="muted">${esc(x.setting)}</td><td class="num">${esc(x.n || "–")}</td><td class="barcell">${bar(x.top1)}</td><td class="num">${pct(x.top10)}</td><td class="num">${f2(x.cos)}</td></tr>`).join("") + `</tbody></table></div>` : `<p class="muted">No unpaired method has been run for this dataset and audio model.</p>`);
+}
+function layers(d) {
+  const mx = Math.max(...d.layer_sweep.map(x => x.val_top1), 0.001);
+  $("layers").innerHTML = d.layer_sweep.length < 2 ? `<p class="muted" style="padding:14px">This model exposes one embedding layer.</p>` :
+    `<div class="vbars">${d.layer_sweep.map(x => `<i class="${x.layer === d.layer ? "sel" : ""}" style="height:${(100 * x.val_top1 / mx).toFixed(1)}%" title="layer ${x.layer}: ${pct(x.val_top1)}"></i>`).join("")}</div>
+     <div class="axis"><span>layer ${d.layer_sweep[0].layer}</span><span>best: layer ${d.layer} (${pct(d.layer_sweep.find(x => x.layer === d.layer).val_top1)})</span><span>layer ${d.layer_sweep[d.layer_sweep.length - 1].layer}</span></div>`;
+}
+function curve(d) {
+  $("curve").innerHTML = `<table><thead><tr><th class="num">Training clips</th><th>Ridge</th><th>Ridge + MLP correction + contrastive</th></tr></thead><tbody>` +
+    d.learning_curve.map(x => `<tr><td class="num">${x.n_train.toLocaleString("en")}</td><td class="barcell">${bar(x.ridge)}</td><td class="barcell">${bar(x.res_nce)}</td></tr>`).join("") + `</tbody></table>`;
+}
+function cdf(d) {
+  const show = [d.best, "ridge", "procrustes"].filter((k, i, a) => a.indexOf(k) === i).map(k => d.maps.find(m => m.key === k)).filter(Boolean);
+  $("cdf").innerHTML = `<table><thead><tr><th>Map</th>${d.ks.map(k => `<th class="num">k = ${k}</th>`).join("")}</tr></thead><tbody>` +
+    show.map(m => `<tr><td>${esc(m.title)}</td>${d.ks.map(k => `<td class="num">${pct(m.cdf[k])}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
+}
+function clusters(d) {
+  const keys = Object.keys(d.clusters[0]).filter(k => k.startsWith("top1_")).map(k => k.slice(5));
+  $("clusters").innerHTML = `<table><thead><tr><th class="num">Cluster</th><th class="num">Held-out clips</th><th class="num">Median length</th>${keys.map(k => `<th>${esc(NAMES[k] || k)}</th>`).join("")}</tr></thead><tbody>` +
+    d.clusters.filter(c => c.n_scored).map(c => `<tr><td class="num">${c.id}</td><td class="num">${c.n_scored}</td><td class="num">${c.median_seconds == null ? "–" : f2(c.median_seconds) + " s"}</td>${keys.map(k => `<td class="barcell">${bar(c["top1_" + k])}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
+}
+function labels(d) {
+  const L = d.labels;
+  $("labels-sec").hidden = !L;
+  if (!L) return;
+  $("labels-lead").innerHTML = `A linear classifier predicts the ${L.classes.length} labels (${L.classes.map(esc).join(", ")}) from an embedding; trained on ${L.n[0]} and tested on ${L.n[1]} clips of other individuals or recordings. Always answering the most common label scores ${pct(L.majority)}.`;
+  const rows = [["The audio model's own embedding", L.audio_model], ["CLAP's own embedding", L.clap], ...Object.entries(L.maps).map(([k, v]) => ["Mapped: " + (NAMES[k] || k), v])];
+  $("labels").innerHTML = `<table><thead><tr><th>Embedding</th><th>Label accuracy</th></tr></thead><tbody>${rows.map(([n, v]) => `<tr><td>${esc(n)}</td><td class="barcell">${bar(v)}</td></tr>`).join("")}</tbody></table>`;
+}
+const clipHtml = (c, extra, own) => `<div class="clip ${own ? "own" : ""}"><img loading="lazy" src="${esc(c.spec)}" alt="spectrogram of ${esc(c.key)}"><audio controls preload="none" src="${esc(c.audio)}"></audio><small>${esc(c.key)}${c.seconds != null ? " · " + f2(c.seconds) + " s" : ""}${extra ? " · " + extra : ""}</small></div>`;
+function queries(d) {
+  $("queries").innerHTML = d.queries.map(q => `<div class="query"><div><b>Query clip</b> <span class="muted">cluster ${q.cluster}</span>${clipHtml(q.query, "")}</div><div>` +
+    q.rows.map(r => `<div class="retr"><div class="lab"><b>${r.map === "clap_reference" ? "CLAP's own embedding" : esc(NAMES[r.map] || r.map)}</b><small>${r.map === "clap_reference" ? "reference: nearest other clips" : "own clip ranked " + r.own_rank + " of " + d.n_scored}</small></div>` +
+      r.retrieved.map(c => clipHtml(c, "similarity " + f2(c.similarity), c.is_own)).join("") + `</div>`).join("") + `</div></div>`).join("");
+}
+function show(d) {
+  $("meta").innerHTML = `<span class="mono">${esc(d.dataset)}</span> (${esc(d.animal)}, ${esc(d.window)} windows${d.rows === "calls" ? " with a call" : ""}) · audio model <span class="mono">${esc(d.src)}</span> layer ${d.layer}, ${d.d_src} numbers per clip → <span class="mono">${esc(d.dst)}</span>, ${d.d_dst} numbers · ${d.n_train.toLocaleString("en")} training, ${d.n_validation.toLocaleString("en")} validation, ${d.n_held_out.toLocaleString("en")} held-out clips · made ${esc(d.generated.slice(0, 16).replace("T", " "))}`;
+  mapsTable(d); layers(d); curve(d); cdf(d); clusters(d); labels(d); queries(d);
+}
+const METHODS = [
+  ["facility", "Facility location", "greedy: each new word is the one that brings the most clips closer to a word"],
+  ["src_kmeans", "Source k-means", "clusters the audio model's own space, then one word per cluster"],
+  ["src_kmeans_nn3", "Source k-means, 3 words per cluster", "same clusters, the three nearest words of each (merged)"],
+  ["kmeans_match", "k-means after mapping", "clusters the mapped clips, one distinct word per cluster"],
+  ["knn_vote", "Nearest-word vote", "words that are most often among a clip's five nearest words"],
+  ["csls_vote", "Nearest-word vote, hub-corrected", "same vote after penalising words that are close to everything"],
+  ["ot_mass", "Optimal transport", "words that receive the most mass when clips are transported onto words"],
+  ["splice", "Sparse decomposition", "each clip written as a mix of a few words; words with the largest total weight"]];
+const LABELS = {prompt: {word: 'the bare word', sound: '"the sound of {word}"', dog: '"a dog barking, {word}"'},
+  cands: {wn_rel: "the 2,000 words closest to the audio", wn_freq: "frequent single words (about 5,700)", wn: "all WordNet words seen in text (about 21,000)"},
+  y: {clap: "CLAP's own audio embedding (no map)", ridge: "ridge map", mlp: "ridge + MLP correction", procrustes: "rotation (Procrustes)", rrr32: "reduced rank 32", rrr128: "reduced rank 128", u_miniv2v: "mini-vec2vec (no pairs)", u_ngma: "NGMA, Euclidean variant (no pairs)", u_vec2vec: "vec2vec (no pairs)",
+      res_nce: "ridge + MLP correction + contrastive", res_nce_only: "ridge + MLP correction, contrastive only (strongest map)"}};
+let VOCAB = null;
+function fillVocabControls(v) {
+  const set = (id, vals, lab, prefer) => { const e = $(id), old = e.value; e.innerHTML = vals.map(x => `<option value="${esc(x)}">${esc(lab[x] || x)}</option>`).join("");
+    e.value = vals.includes(old) ? old : vals.includes(prefer) ? prefer : vals[0]; };
+  set("v-prompt", v.prompts, LABELS.prompt, "sound"); set("v-cands", v.cands, LABELS.cands, "wn_rel");
+  const order = ["res_nce_only", "res_nce", "mlp", "ridge", "rrr128", "rrr32", "procrustes", "clap"];
+  set("v-y", v.ys.slice().sort((a, b) => order.indexOf(a) - order.indexOf(b)), LABELS.y, v.ys.includes("res_nce_only") ? "res_nce_only" : "ridge"); set("v-k", v.ks.map(String), Object.fromEntries(v.ks.map(k => [String(k), k + " words"])), "100");
+}
+function vocab() {
+  const v = VOCAB;
+  $("vocab-sec").hidden = !v;
+  if (!v) return;
+  const key = `${$("v-prompt").value}/${$("v-cands").value}/${$("v-y").value}`, k = $("v-k").value;
+  const lists = v.lists[key] || {}, met = v.metrics[key] || {};
+  const name = a => a.startsWith("src_kmeans") ? `${a}/K${k}` : `${a}/${k}`;
+  const count = {};
+  METHODS.forEach(([a]) => (lists[name(a)] || []).forEach(w => count[w] = (count[w] || 0) + 1));
+  const fac = new Set(lists[name("facility")] || []);
+  const chips = (words, n = 36) => { const c = w => `<span class="${count[w] >= 4 ? "shared" : ""}">${esc(w)}</span>`;
+    return `<div class="chips">${words.slice(0, n).map(c).join("")}</div>` + (words.length > n ? `<details class="more"><summary>all ${words.length} words</summary><div class="chips">${words.slice(n).map(c).join("")}</div></details>` : ""); };
+  const cov = m => m && m.coverage_test != null ? `<span class="num">${m.coverage_test.toFixed(3)}</span><span class="bar" style="width:${(200 * m.coverage_test).toFixed(1)}px"></span>` : "–";
+  const cells = m => `<td class="barcell">${cov(m)}</td><td class="num">${m && m.words_used_test != null ? Math.round(m.words_used_test) + " of " + m.k : "–"}</td><td class="num">${m && m.stability != null ? pct(m.stability) : "–"}</td>` + (v.has_labels ? `<td class="num">${m && m.probe_acc != null ? pct(m.probe_acc) : "–"}</td>` : "");
+  const row = (title, note, words, m, overlap) => `<tr><td><b>${esc(title)}</b><br><span class="muted">${esc(note)}</span></td><td class="words">${words ? chips(words) : '<span class="muted">not listed</span>'}</td>${cells(m)}<td class="num">${overlap}</td></tr>`;
+  const jac = words => { if (!words || !fac.size) return "–"; const s = new Set(words); const inter = [...s].filter(w => fac.has(w)).length; return pct(inter / (s.size + fac.size - inter)); };
+  const body = METHODS.map(([a, t, n]) => lists[name(a)] ? row(t, n, lists[name(a)], met[name(a)], a === "facility" ? "–" : jac(lists[name(a)])) : "").join("")
+    + row("Hand-made list", `${v.handmade.name}: written by hand, not chosen from the data`, v.handmade.words, met.handmade, jac(v.handmade.words))
+    + (v.extra || []).map(x => row(x.title, "hand-made first-contact list: who, where, needs, feelings, danger, time; the same words for every animal", x.words, (x.metrics || {})[key], jac(x.words))).join("")
+    + row("Random words", `${k} random candidates (mean of three draws): the floor`, null, met[`random/${k}`], "–")
+    + row("All candidates", "every candidate word at once: the ceiling for coverage", null, met.all_candidates, "–");
+  $("vocab").innerHTML = `<table><thead><tr><th>Method</th><th>Words it picks (in its own order)</th><th>Coverage of held-out clips</th><th class="num">Words in use</th><th class="num">Same words from two halves</th>${v.has_labels ? '<th class="num">Labels from word scores</th>' : ""}<th class="num">Shared with facility location</th></tr></thead><tbody>${body}</tbody></table>`;
+  const shared = Object.entries(count).filter(([, n]) => n >= 4).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  $("vocab-shared").innerHTML = shared.length ? `<b>${shared.length} words are picked by at least four methods:</b> ${shared.map(([w, n]) => `${esc(w)} <span class="muted">(${n})</span>`).join(", ")}.` : "No word is picked by four or more methods in this setting.";
+  $("vocab-note").textContent = v.ys.includes("res_nce_only") ? "" : "These vocabularies come from the main experiment, whose maps are ridge, reduced rank, rotation and ridge + MLP correction; the contrastive maps of the table above have no vocabulary for this run.";
+}
+["v-prompt", "v-cands", "v-y", "v-k"].forEach(id => $(id).addEventListener("change", vocab));
+const get = u => fetch(u, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); });
+get("bridge_maps/index.json").then(index => {
+  const want = new URLSearchParams(location.search).get("run");
+  $("run").innerHTML = index.map(x => `<option value="${esc(x.run)}">${esc(x.dataset)} × ${esc(x.src)} — best map ${pct(x.best_top1)}, ridge ${pct(x.ridge_top1)} (${x.n_train.toLocaleString("en")} training clips)</option>`).join("");
+  const pick = run => { VOCAB = null; vocab();
+    get(`bridge_maps/${run}.vocab.json`).then(v => { VOCAB = v; fillVocabControls(v); vocab(); }).catch(() => {});
+    return get(`bridge_maps/${run}.json`).then(show).catch(e => { $("meta").textContent = String(e); }); };
+  const first = (index.find(x => x.src === "wham" && x.dataset === "dswp") || index[0]).run;   // the sperm whale run opens by default
+  $("run").value = index.some(x => x.run === want) ? want : first;
+  $("run").addEventListener("change", () => { history.replaceState(null, "", "?run=" + encodeURIComponent($("run").value)); pick($("run").value); });
+  pick($("run").value);
+}).catch(e => { $("meta").textContent = "No map reports published yet (" + e + "). Run bridge_map_report.py."; });
+</script>

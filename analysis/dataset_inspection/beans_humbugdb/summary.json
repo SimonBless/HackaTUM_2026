@@ -1,0 +1,462 @@
+{
+ "dataset": "beans_humbugdb",
+ "source": {
+  "hf_repo": "DBD-research-group/beans_humbugdb",
+  "revision": "3b1dc1e30c6f6e382749f1ca2ae5f993ec67a537",
+  "licence": "not stated on HF card; HumBugDB (Kiskin et al. 2021) is released under CC BY 4.0 on Zenodo",
+  "local": "~/datasets/beans_humbugdb"
+ },
+ "schema": {
+  "split": "str",
+  "shard": "str",
+  "row_group": "int64",
+  "Unnamed: 0": "int64",
+  "label": "str",
+  "audio_path": "str",
+  "nbytes": "int64",
+  "duration_s": "float64",
+  "sr": "int64",
+  "channels": "int64",
+  "frames": "int64",
+  "fmt": "str",
+  "subtype": "str",
+  "decode_err": "float64",
+  "md5": "str"
+ },
+ "rows_total": 10410,
+ "rows_per_split": {
+  "test": 1859,
+  "train": 5577,
+  "train_low": 1115,
+  "valid": 1859
+ },
+ "duration_all": {
+  "n": 10410,
+  "min": 0.004875283446712018,
+  "p5": 0.4009875,
+  "p25": 2.56,
+  "median": 5.12,
+  "mean": 12.863225403795843,
+  "p75": 13.345521541950113,
+  "p95": 54.272,
+  "max": 1794.72,
+  "total_hours": 37.19616012597631
+ },
+ "per_split": {
+  "test": {
+   "rows": 1859,
+   "duration": {
+    "n": 1859,
+    "min": 0.0385,
+    "p5": 0.3871000000000001,
+    "p25": 2.56,
+    "median": 5.119977324263038,
+    "mean": 13.047069250499193,
+    "p75": 13.616133786848073,
+    "p95": 54.272,
+    "max": 796.3473469387756,
+    "total_hours": 6.737361593521667
+   }
+  },
+  "train": {
+   "rows": 5577,
+   "duration": {
+    "n": 5577,
+    "min": 0.029546485260770975,
+    "p5": 0.42085,
+    "p25": 2.56,
+    "median": 5.12,
+    "mean": 12.859850058823959,
+    "p75": 13.797437641723356,
+    "p95": 54.272,
+    "max": 1794.72,
+    "total_hours": 19.92205104946145
+   }
+  },
+  "train_low": {
+   "rows": 1115,
+   "duration": {
+    "n": 1115,
+    "min": 0.055375,
+    "p5": 0.323775,
+    "p25": 2.56,
+    "median": 5.12,
+    "mean": 12.062803358144453,
+    "p75": 12.8,
+    "p95": 54.272,
+    "max": 63.94,
+    "total_hours": 3.736118262314185
+   }
+  },
+  "valid": {
+   "rows": 1859,
+   "duration": {
+    "n": 1859,
+    "min": 0.004875283446712018,
+    "p5": 0.44447500000000006,
+    "p25": 2.5599773242630386,
+    "median": 5.059115646258503,
+    "mean": 13.1695885930309,
+    "p75": 12.8,
+    "p95": 54.272,
+    "max": 1380.0,
+    "total_hours": 6.800629220679013
+   }
+  }
+ },
+ "duration_excluding_train_low": {
+  "n": 9295,
+  "min": 0.004875283446712018,
+  "p5": 0.42045000000000005,
+  "p25": 2.56,
+  "median": 5.12,
+  "mean": 12.959241604000395,
+  "p75": 13.405702947845805,
+  "p95": 54.272,
+  "max": 1794.72,
+  "total_hours": 33.46004186366213
+ },
+ "audio_format": {
+  "sample_rates": {
+   "8000": 3570,
+   "44100": 6840
+  },
+  "channels": {
+   "1": 10410
+  },
+  "container_subtype": {
+   "WAV/PCM_24": 10410
+  },
+  "n_decode_errors": 0,
+  "total_encoded_GB": 12.190704354,
+  "combos": [
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_24",
+    "sr": 8000,
+    "channels": 1,
+    "n": 3570
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_24",
+    "sr": 44100,
+    "channels": 1,
+    "n": 6840
+   }
+  ]
+ },
+ "labels": {
+  "label_column": "label",
+  "n_classes": 14,
+  "per_class_min": 117,
+  "per_class_median": 292.5,
+  "per_class_max": 3681,
+  "imbalance_max_over_min": 31.46153846153846,
+  "n_classes_ge20": 14,
+  "n_classes_ge100": 14,
+  "n_classes_ge1000": 2,
+  "counts": {
+   "non-mosquito": 3681,
+   "an arabiensis": 2223,
+   "others": 911,
+   "an gambiae ss": 825,
+   "culex quinquefasciatus": 759,
+   "culex pipiens complex": 610,
+   "an funestus ss": 427,
+   "an squamosus": 158,
+   "ma uniformis": 147,
+   "an dirus": 144,
+   "an harrisoni": 139,
+   "ae aegypti": 138,
+   "an maculatus": 131,
+   "an funestus sl": 117
+  },
+  "counts_by_split": {
+   "non-mosquito": {
+    "test": 658,
+    "train": 1972,
+    "train_low": 394,
+    "valid": 657
+   },
+   "an arabiensis": {
+    "test": 397,
+    "train": 1191,
+    "train_low": 238,
+    "valid": 397
+   },
+   "others": {
+    "test": 162,
+    "train": 488,
+    "train_low": 98,
+    "valid": 163
+   },
+   "an gambiae ss": {
+    "test": 147,
+    "train": 442,
+    "train_low": 88,
+    "valid": 148
+   },
+   "culex quinquefasciatus": {
+    "test": 136,
+    "train": 407,
+    "train_low": 81,
+    "valid": 135
+   },
+   "culex pipiens complex": {
+    "test": 109,
+    "train": 327,
+    "train_low": 65,
+    "valid": 109
+   },
+   "an funestus ss": {
+    "test": 76,
+    "train": 229,
+    "train_low": 46,
+    "valid": 76
+   },
+   "an squamosus": {
+    "test": 28,
+    "train": 85,
+    "train_low": 17,
+    "valid": 28
+   },
+   "ma uniformis": {
+    "test": 26,
+    "train": 79,
+    "train_low": 16,
+    "valid": 26
+   },
+   "an dirus": {
+    "test": 26,
+    "train": 77,
+    "train_low": 15,
+    "valid": 26
+   },
+   "an harrisoni": {
+    "test": 25,
+    "train": 74,
+    "train_low": 15,
+    "valid": 25
+   },
+   "ae aegypti": {
+    "test": 24,
+    "train": 74,
+    "train_low": 15,
+    "valid": 25
+   },
+   "an maculatus": {
+    "test": 24,
+    "train": 70,
+    "train_low": 14,
+    "valid": 23
+   },
+   "an funestus sl": {
+    "test": 21,
+    "train": 62,
+    "train_low": 13,
+    "valid": 21
+   }
+  },
+  "n_classes_by_split": {
+   "test": 14,
+   "train": 14,
+   "train_low": 14,
+   "valid": 14
+  }
+ },
+ "class_extra": {
+  "non-mosquito": {
+   "expanded(annot.)": "background / non-mosquito audio",
+   "genus": "-",
+   "rank(annot.)": "negative",
+   "median_dur_s": 4.86,
+   "hours": 18.7,
+   "n@8kHz": 796,
+   "n@44.1kHz": 2885
+  },
+  "an arabiensis": {
+   "expanded(annot.)": "Anopheles arabiensis",
+   "genus": "Anopheles",
+   "rank(annot.)": "species",
+   "median_dur_s": 2.56,
+   "hours": 5.94,
+   "n@8kHz": 1290,
+   "n@44.1kHz": 933
+  },
+  "others": {
+   "expanded(annot.)": "other / unidentified mosquito species",
+   "genus": "-",
+   "rank(annot.)": "catch-all",
+   "median_dur_s": 0.52,
+   "hours": 1.65,
+   "n@8kHz": 507,
+   "n@44.1kHz": 404
+  },
+  "an gambiae ss": {
+   "expanded(annot.)": "Anopheles gambiae sensu stricto",
+   "genus": "Anopheles",
+   "rank(annot.)": "species (s.s.)",
+   "median_dur_s": 2.5,
+   "hours": 0.77,
+   "n@8kHz": 825,
+   "n@44.1kHz": 0
+  },
+  "culex quinquefasciatus": {
+   "expanded(annot.)": "Culex quinquefasciatus",
+   "genus": "Culex",
+   "rank(annot.)": "species",
+   "median_dur_s": 9.7,
+   "hours": 2.32,
+   "n@8kHz": 92,
+   "n@44.1kHz": 667
+  },
+  "culex pipiens complex": {
+   "expanded(annot.)": "Culex pipiens complex",
+   "genus": "Culex",
+   "rank(annot.)": "species complex",
+   "median_dur_s": 10.24,
+   "hours": 2.57,
+   "n@8kHz": 0,
+   "n@44.1kHz": 610
+  },
+  "an funestus ss": {
+   "expanded(annot.)": "Anopheles funestus sensu stricto",
+   "genus": "Anopheles",
+   "rank(annot.)": "species (s.s.)",
+   "median_dur_s": 15.3,
+   "hours": 2.32,
+   "n@8kHz": 0,
+   "n@44.1kHz": 427
+  },
+  "an squamosus": {
+   "expanded(annot.)": "Anopheles squamosus",
+   "genus": "Anopheles",
+   "rank(annot.)": "species",
+   "median_dur_s": 12.8,
+   "hours": 0.67,
+   "n@8kHz": 0,
+   "n@44.1kHz": 158
+  },
+  "ma uniformis": {
+   "expanded(annot.)": "Mansonia uniformis",
+   "genus": "Mansonia",
+   "rank(annot.)": "species",
+   "median_dur_s": 7.68,
+   "hours": 0.49,
+   "n@8kHz": 0,
+   "n@44.1kHz": 147
+  },
+  "an dirus": {
+   "expanded(annot.)": "Anopheles dirus",
+   "genus": "Anopheles",
+   "rank(annot.)": "species (complex)",
+   "median_dur_s": 6.81,
+   "hours": 0.29,
+   "n@8kHz": 21,
+   "n@44.1kHz": 123
+  },
+  "an harrisoni": {
+   "expanded(annot.)": "Anopheles harrisoni",
+   "genus": "Anopheles",
+   "rank(annot.)": "species",
+   "median_dur_s": 6.66,
+   "hours": 0.3,
+   "n@8kHz": 0,
+   "n@44.1kHz": 139
+  },
+  "ae aegypti": {
+   "expanded(annot.)": "Aedes aegypti",
+   "genus": "Aedes",
+   "rank(annot.)": "species",
+   "median_dur_s": 5.12,
+   "hours": 0.43,
+   "n@8kHz": 39,
+   "n@44.1kHz": 99
+  },
+  "an maculatus": {
+   "expanded(annot.)": "Anopheles maculatus",
+   "genus": "Anopheles",
+   "rank(annot.)": "species (complex)",
+   "median_dur_s": 6.56,
+   "hours": 0.27,
+   "n@8kHz": 0,
+   "n@44.1kHz": 131
+  },
+  "an funestus sl": {
+   "expanded(annot.)": "Anopheles funestus sensu lato (species group)",
+   "genus": "Anopheles",
+   "rank(annot.)": "species complex (s.l.)",
+   "median_dur_s": 10.24,
+   "hours": 0.47,
+   "n@8kHz": 0,
+   "n@44.1kHz": 117
+  }
+ },
+ "n_mosquito_species_like_classes": 12,
+ "genera": {
+  "Anopheles": [
+   "an arabiensis",
+   "an gambiae ss",
+   "an funestus ss",
+   "an squamosus",
+   "an dirus",
+   "an harrisoni",
+   "an maculatus",
+   "an funestus sl"
+  ],
+  "Aedes": [
+   "ae aegypti"
+  ],
+  "Culex": [
+   "culex quinquefasciatus",
+   "culex pipiens complex"
+  ],
+  "Mansonia": [
+   "ma uniformis"
+  ]
+ },
+ "sample_rate_shortcut": {
+  "majority_label_accuracy_from_sr": 0.4010566762728146,
+  "chance_majority_class": 0.3536023054755043
+ },
+ "duplicates": {
+  "n_rows": 10410,
+  "n_unique_audio": 9294,
+  "dup_groups_by_split_combo": {
+   "train+train_low": 1115,
+   "test+valid": 1
+  },
+  "n_audio_with_conflicting_labels": 0
+ },
+ "split_overlap": [
+  {
+   "pair": "train_low/train",
+   "n_a": 1115,
+   "n_b": 5577,
+   "shared_unique_audio": 1115
+  },
+  {
+   "pair": "train/valid",
+   "n_a": 5577,
+   "n_b": 1859,
+   "shared_unique_audio": 0
+  },
+  {
+   "pair": "train/test",
+   "n_a": 5577,
+   "n_b": 1859,
+   "shared_unique_audio": 0
+  },
+  {
+   "pair": "valid/test",
+   "n_a": 1859,
+   "n_b": 1859,
+   "shared_unique_audio": 1
+  }
+ ],
+ "text_fields": [
+  "label: abbreviated lowercase binomials ('an' = Anopheles, 'ae' = Aedes, 'ma' = Mansonia), 'ss'/'sl' = sensu stricto/lato, plus 'others' and 'non-mosquito'",
+  "path: numeric wav name"
+ ]
+}

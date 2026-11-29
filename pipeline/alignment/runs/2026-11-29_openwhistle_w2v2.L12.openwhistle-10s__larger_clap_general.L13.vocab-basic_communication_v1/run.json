@@ -1,0 +1,53 @@
+{
+ "name": "openwhistle_w2v2.L12.openwhistle-10s__larger_clap_general.L13.vocab-basic_communication_v1",
+ "output": "~/alignments/openwhistle_w2v2.L12.openwhistle-10s__larger_clap_general.L13.vocab-basic_communication_v1",
+ "seeds": [
+  734796314,
+  576165995,
+  2197670066,
+  839703249,
+  2584932063
+ ],
+ "a": {
+  "modality": "audio",
+  "model": "openwhistle_w2v2",
+  "layer": 12,
+  "layer_requested": "last",
+  "sources": [
+   {
+    "modality": "audio",
+    "dataset": "openwhistle",
+    "unit": "10s",
+    "model": "openwhistle_w2v2",
+    "layer": 12,
+    "n_rows": 45784,
+    "dim": 768,
+    "meta_created": "2026-11-28T22:54:24+00:00",
+    "meta_git_commit": "d39f92d",
+    "layer_file": "~/embeddings/audio/openwhistle/10s/openwhistle_w2v2/layer_12.npy",
+    "row_table": "~/embeddings/audio/openwhistle/10s/windows.parquet"
+   }
+  ]
+ },
+ "b": {
+  "modality": "text",
+  "model": "larger_clap_general",
+  "layer": 13,
+  "layer_requested": "last",
+  "sources": [
+   {
+    "modality": "text",
+    "dataset": "vocab",
+    "unit": "basic_communication_v1",
+    "model": "larger_clap_general",
+    "layer": 13,
+    "n_rows": 200,
+    "dim": 512,
+    "meta_created": "2026-11-29T00:55:35+00:00",
+    "meta_git_commit": "1295b73",
+    "layer_file": "~/embeddings/text/vocab/basic_communication_v1/larger_clap_general/layer_13.npy",
+    "row_table": "~/embeddings/text/vocab/basic_communication_v1/texts.parquet"
+   }
+  ]
+ }
+}

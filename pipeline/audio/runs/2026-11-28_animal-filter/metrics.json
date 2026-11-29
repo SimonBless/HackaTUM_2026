@@ -1,0 +1,230 @@
+{
+ "results": {
+  "esc50 whole": {
+   "n_pos": 480,
+   "n_neg": 1520,
+   "note": "animal classes vs the other 38",
+   "p_animal_median_pos": 0.9901034832000732,
+   "p_animal_median_neg": 0.0706888809800148,
+   "p_animal_std_mean": 0.2152160406112671,
+   "auc_p_animal": 0.9664569627192983,
+   "auc_sim_diff": 0.9404865679824561,
+   "auc_animal_sim": 0.8573547149122807
+  },
+  "urbansound8k whole": {
+   "n_pos": 1000,
+   "n_neg": 7732,
+   "note": "dog_bark vs the other 9 classes",
+   "p_animal_median_pos": 0.9981226921081543,
+   "p_animal_median_neg": 0.08341620862483978,
+   "p_animal_std_mean": 0.22425977885723114,
+   "auc_p_animal": 0.9651677444386964,
+   "auc_sim_diff": 0.9375322038282462,
+   "auc_animal_sim": 0.6744382436627004
+  },
+  "humbugdb whole": {
+   "n_pos": 5195,
+   "n_neg": 3287,
+   "note": "mosquito vs non-mosquito background",
+   "p_animal_median_pos": 0.9671699404716492,
+   "p_animal_median_neg": 0.671514093875885,
+   "p_animal_std_mean": 0.28326132893562317,
+   "auc_p_animal": 0.6482693364620975,
+   "auc_sim_diff": 0.6848900193927546,
+   "auc_animal_sim": 0.6615520996909984
+  },
+  "humbugdb others": {
+   "n": 813,
+   "p_animal_median": 0.8982621431350708,
+   "frac_gt_0_5": 0.7687576875768758
+  },
+  "zebra_finch whole": {
+   "n_pos": 3433,
+   "n_neg": 0,
+   "note": "all windows are calls",
+   "p_animal_median_pos": 0.9038008451461792,
+   "p_animal_median_neg": null,
+   "p_animal_std_mean": 0.13769690692424774
+  },
+  "catmeows whole": {
+   "n_pos": 483,
+   "n_neg": 0,
+   "note": "all windows are calls",
+   "p_animal_median_pos": 0.9873085618019104,
+   "p_animal_median_neg": null,
+   "p_animal_std_mean": 0.08509929478168488
+  },
+  "meerkat 1s sample": {
+   "n_pos": 2000,
+   "n_neg": 2000,
+   "note": "annotated clips: vocal call event vs no event",
+   "p_animal_median_pos": 0.22762835025787354,
+   "p_animal_median_neg": 0.010946657508611679,
+   "p_animal_std_mean": 0.1940772384405136,
+   "auc_p_animal": 0.81449275,
+   "auc_sim_diff": 0.816431875,
+   "auc_animal_sim": 0.772604875
+  }
+ },
+ "best_threshold_balanced": 0.62,
+ "best_balanced_accuracy": 0.7655367588107942,
+ "thresholds": {
+  "0.1": {
+   "esc50 whole": {
+    "tpr": 0.9895833333333334,
+    "tnr": 0.5565789473684211
+   },
+   "urbansound8k whole": {
+    "tpr": 0.979,
+    "tnr": 0.533626487325401
+   },
+   "humbugdb whole": {
+    "tpr": 0.8743022136669875,
+    "tnr": 0.21965317919075145
+   },
+   "zebra_finch whole": {
+    "tpr": 0.9679580541800175,
+    "tnr": null
+   },
+   "catmeows whole": {
+    "tpr": 1.0,
+    "tnr": null
+   },
+   "meerkat 1s sample": {
+    "tpr": 0.6185,
+    "tnr": 0.8565
+   }
+  },
+  "0.3": {
+   "esc50 whole": {
+    "tpr": 0.9729166666666667,
+    "tnr": 0.7348684210526316
+   },
+   "urbansound8k whole": {
+    "tpr": 0.967,
+    "tnr": 0.7234868080703569
+   },
+   "humbugdb whole": {
+    "tpr": 0.8065447545717036,
+    "tnr": 0.35777304533008825
+   },
+   "zebra_finch whole": {
+    "tpr": 0.8826099621322459,
+    "tnr": null
+   },
+   "catmeows whole": {
+    "tpr": 1.0,
+    "tnr": null
+   },
+   "meerkat 1s sample": {
+    "tpr": 0.45,
+    "tnr": 0.9555
+   }
+  },
+  "0.5": {
+   "esc50 whole": {
+    "tpr": 0.95625,
+    "tnr": 0.8203947368421053
+   },
+   "urbansound8k whole": {
+    "tpr": 0.956,
+    "tnr": 0.8250129332643559
+   },
+   "humbugdb whole": {
+    "tpr": 0.7701636188642926,
+    "tnr": 0.43109218132035293
+   },
+   "zebra_finch whole": {
+    "tpr": 0.8048354209146519,
+    "tnr": null
+   },
+   "catmeows whole": {
+    "tpr": 0.9937888198757764,
+    "tnr": null
+   },
+   "meerkat 1s sample": {
+    "tpr": 0.352,
+    "tnr": 0.9765
+   }
+  },
+  "0.62": {
+   "esc50 whole": {
+    "tpr": 0.94375,
+    "tnr": 0.8605263157894737
+   },
+   "urbansound8k whole": {
+    "tpr": 0.939,
+    "tnr": 0.869244697361614
+   },
+   "humbugdb whole": {
+    "tpr": 0.7428296438883542,
+    "tnr": 0.4779434134469121
+   },
+   "zebra_finch whole": {
+    "tpr": 0.7529857267695893,
+    "tnr": null
+   },
+   "catmeows whole": {
+    "tpr": 0.9813664596273292,
+    "tnr": null
+   },
+   "meerkat 1s sample": {
+    "tpr": 0.307,
+    "tnr": 0.984
+   }
+  },
+  "0.7": {
+   "esc50 whole": {
+    "tpr": 0.91875,
+    "tnr": 0.881578947368421
+   },
+   "urbansound8k whole": {
+    "tpr": 0.924,
+    "tnr": 0.8957578892912571
+   },
+   "humbugdb whole": {
+    "tpr": 0.72223291626564,
+    "tnr": 0.5129297231518102
+   },
+   "zebra_finch whole": {
+    "tpr": 0.711331197203612,
+    "tnr": null
+   },
+   "catmeows whole": {
+    "tpr": 0.9710144927536232,
+    "tnr": null
+   },
+   "meerkat 1s sample": {
+    "tpr": 0.2765,
+    "tnr": 0.9885
+   }
+  },
+  "0.9": {
+   "esc50 whole": {
+    "tpr": 0.8083333333333333,
+    "tnr": 0.9480263157894737
+   },
+   "urbansound8k whole": {
+    "tpr": 0.872,
+    "tnr": 0.9573202276254527
+   },
+   "humbugdb whole": {
+    "tpr": 0.6173243503368624,
+    "tnr": 0.6753878916945543
+   },
+   "zebra_finch whole": {
+    "tpr": 0.507427905621905,
+    "tnr": null
+   },
+   "catmeows whole": {
+    "tpr": 0.9130434782608695,
+    "tnr": null
+   },
+   "meerkat 1s sample": {
+    "tpr": 0.1535,
+    "tnr": 0.994
+   }
+  }
+ },
+ "captions": "6c8a58e3c104"
+}

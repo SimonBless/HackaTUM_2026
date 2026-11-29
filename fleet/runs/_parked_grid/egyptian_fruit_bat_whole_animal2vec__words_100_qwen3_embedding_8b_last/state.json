@@ -1,0 +1,114 @@
+{
+ "run": "egyptian_fruit_bat_whole_animal2vec__words_100_qwen3_embedding_8b_last",
+ "config": "fleet/configs/egyptian_fruit_bat_whole_animal2vec__words_100_qwen3_embedding_8b_last.yaml",
+ "updated": "2026-11-28T19:10:21+00:00",
+ "agent": null,
+ "blockers": [],
+ "steps": {
+  "audio": {
+   "state": "todo",
+   "items": [
+    {
+     "entry": "audio/egyptian_fruit_bat/whole/animal2vec",
+     "state": "todo",
+     "detail": "87,986 recordings/windows: too large for one job, an audio feeder has to embed it in parts"
+    }
+   ],
+   "actions": [
+    {
+     "what": "egyptian_fruit_bat x animal2vec {'whole': 87986}: too large for one job. Only the audio feeder embeds it (in parts)",
+     "commands": [
+      "tail -8 ~/embeddings/coordination/NOTES.md; cat ~/embeddings/coordination/assignments.yaml     # whose scope is egyptian_fruit_bat x animal2vec?",
+      "# yours: PYTHONPATH=src:pipeline/audio $HK_PY_AUDIO -s -P pipeline/audio/scripts/submit_plan.py --run 2026-11-28_embed-grid --datasets egyptian_fruit_bat --models animal2vec",
+      "# another user's: add one line to ~/embeddings/coordination/NOTES.md asking for it, then wait (fleet run shows it as running once their feeder queued it)"
+     ]
+    }
+   ],
+   "detail": "87,986 recordings/windows: too large for one job, an audio feeder has to embed it in parts",
+   "progress": [
+    0,
+    1
+   ]
+  },
+  "text": {
+   "state": "blocked",
+   "items": [
+    {
+     "entry": "text/egyptian_fruit_bat/words_100/qwen3_embedding_8b_last",
+     "state": "blocked",
+     "detail": "the text stage in ~/HackaTUM2026 only knows gemma3_27b_mean, llama_13b_mean, qwen3_32b_mean, qwen3_8b_gen, qwen3_8b_mean. 'qwen3_embedding_8b_last' needs the general text stage (text_model.py, branch text/any-hf-model) merged into main and pulled there"
+    }
+   ],
+   "actions": [],
+   "detail": "the text stage in ~/HackaTUM2026 only knows gemma3_27b_mean, llama_13b_mean, qwen3_32b_mean, qwen3_8b_gen, qwen3_8b_mean. 'qwen3_embedding_8b_last' needs the general text stage (text_model.py, branch text/any-hf-model) merged into main and pulled there",
+   "progress": [
+    0,
+    1
+   ]
+  },
+  "align": {
+   "state": "waiting",
+   "detail": "needs the audio and text embeddings of steps 1 and 2",
+   "items": [],
+   "actions": [],
+   "name": null,
+   "progress": [
+    0,
+    5
+   ]
+  },
+  "validate": {
+   "state": "todo",
+   "detail": "scoring needs the stored alignment of step 3; the benchmarks' audio (embedded with this run's audio model) can be made meanwhile",
+   "items": [
+    {
+     "entry": "needs audio/egyptian_fruit_bat/whole/animal2vec",
+     "state": "todo",
+     "detail": "87,986 recordings/windows: too large for one job, an audio feeder has to embed it in parts"
+    }
+   ],
+   "actions": [
+    {
+     "what": "egyptian_fruit_bat x animal2vec {'whole': 87986}: too large for one job. Only the audio feeder embeds it (in parts)",
+     "commands": [
+      "tail -8 ~/embeddings/coordination/NOTES.md; cat ~/embeddings/coordination/assignments.yaml     # whose scope is egyptian_fruit_bat x animal2vec?",
+      "# yours: PYTHONPATH=src:pipeline/audio $HK_PY_AUDIO -s -P pipeline/audio/scripts/submit_plan.py --run 2026-11-28_embed-grid --datasets egyptian_fruit_bat --models animal2vec",
+      "# another user's: add one line to ~/embeddings/coordination/NOTES.md asking for it, then wait (fleet run shows it as running once their feeder queued it)"
+     ]
+    }
+   ],
+   "progress": [
+    0,
+    1
+   ]
+  }
+ },
+ "inputs": {
+  "audio": {
+   "datasets": [
+    "egyptian_fruit_bat"
+   ],
+   "unit": "whole",
+   "model": "animal2vec",
+   "layer": "last"
+  },
+  "text": {
+   "datasets": [
+    "egyptian_fruit_bat"
+   ],
+   "unit": "words_100",
+   "model": "qwen3_embedding_8b_last",
+   "layer": "last",
+   "spec": "qwen3_embedding_8b_last",
+   "pooling": null
+  },
+  "validation": [
+   "egyptian_fruit_bat_context"
+  ],
+  "note": ""
+ },
+ "percent": 0,
+ "overall": "todo",
+ "sha256": "178a20d482c2577ce7cf845695155f0907cdf4dc49217cafccf439d57f042309",
+ "projection": null
+}

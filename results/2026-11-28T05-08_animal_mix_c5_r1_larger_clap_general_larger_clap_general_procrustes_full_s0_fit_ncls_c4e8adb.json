@@ -1,0 +1,162 @@
+{
+  "run_id": "2026-11-28T05-08_animal_mix_c5_r1_larger_clap_general_larger_clap_general_procrustes_full_s0_fit_ncls_c4e8adb",
+  "dataset": "animal_mix_c5_r1",
+  "audio_encoder": "larger_clap_general",
+  "audio_variant": "resample",
+  "layer": 5,
+  "text_encoder": "larger_clap_general",
+  "text_set": "descriptions_v1",
+  "text_reduce": "none",
+  "method": "procrustes_full",
+  "seed": 0,
+  "params": {},
+  "split": "fit",
+  "tag": "ncls",
+  "oracle": true,
+  "oracle_level": "species",
+  "anchor_classes": [],
+  "n_anchor_classes": 0,
+  "anchors_per_class": null,
+  "n_fit_clips": 192,
+  "n_eval_clips": 192,
+  "n_texts": 26,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 512,
+    "d_y": 512,
+    "pca_dim": null,
+    "n_pairs": 192
+  },
+  "metrics": {
+    "species": {
+      "acc": 1.0,
+      "acc_top3": 1.0,
+      "acc_mean": 1.0,
+      "acc_mean_top3": 1.0,
+      "acc_csls": 1.0,
+      "acc_balanced": 0.8385416666666666,
+      "cluster_acc": 1.0,
+      "chance": 0.2,
+      "chance_top3": 0.6,
+      "majority": 0.3958333333333333,
+      "n_clips": 192,
+      "n_clips_unscored": 0,
+      "n_classes": 5,
+      "n_texts": 26,
+      "n_null": 20,
+      "cluster_oracle_acc": 1.0,
+      "p_value": 0.047619047619047616,
+      "p_shuffled_acc": 0.047619047619047616,
+      "p_acc_top3": 0.09523809523809523,
+      "p_shuffled_acc_top3": 0.09523809523809523,
+      "p_acc_mean": 0.047619047619047616,
+      "p_shuffled_acc_mean": 0.047619047619047616,
+      "p_acc_mean_top3": 0.047619047619047616,
+      "p_shuffled_acc_mean_top3": 0.047619047619047616,
+      "p_acc_csls": 0.047619047619047616,
+      "p_shuffled_acc_csls": 0.047619047619047616,
+      "p_acc_balanced": 0.047619047619047616,
+      "p_shuffled_acc_balanced": 0.047619047619047616,
+      "p_cluster_acc": 0.09523809523809523,
+      "p_shuffled_cluster_acc": 0.047619047619047616,
+      "per_class_acc": {
+        "birds chirping": 1.0,
+        "dog barking aggressively at a stranger": 1.0,
+        "hen clucking": 1.0,
+        "minke whale pulse trains": 1.0,
+        "rough-toothed dolphin whistling and clicking": 1.0
+      },
+      "gate": true
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "species": {
+        "acc": {
+          "mean": 0.2627604166666667,
+          "std": 0.20918105523012237,
+          "q95": 0.5893229166666668
+        },
+        "acc_top3": {
+          "mean": 0.6544270833333333,
+          "std": 0.20627416604005658,
+          "q95": 0.9158854166666668
+        },
+        "acc_mean": {
+          "mean": 0.25338541666666664,
+          "std": 0.2012889441593815,
+          "q95": 0.5471354166666669
+        },
+        "acc_mean_top3": {
+          "mean": 0.6539062499999999,
+          "std": 0.20215765251742057,
+          "q95": 0.9502604166666666
+        },
+        "acc_csls": {
+          "mean": 0.25364583333333335,
+          "std": 0.18883422858533003,
+          "q95": 0.5033854166666668
+        },
+        "acc_balanced": {
+          "mean": 0.2247395833333333,
+          "std": 0.13633776281198245,
+          "q95": 0.4419270833333334
+        },
+        "cluster_acc": {
+          "mean": 0.20937500000000003,
+          "std": 0.2859588448317345,
+          "q95": 0.7328125000000002
+        }
+      }
+    },
+    "shuffled_text": {
+      "species": {
+        "acc": {
+          "mean": 0.19505208333333332,
+          "std": 0.13832489110471746,
+          "q95": 0.46927083333333336
+        },
+        "acc_top3": {
+          "mean": 0.6380208333333334,
+          "std": 0.2020303033942763,
+          "q95": 0.9356770833333333
+        },
+        "acc_mean": {
+          "mean": 0.2333333333333333,
+          "std": 0.1922474782199872,
+          "q95": 0.5684895833333334
+        },
+        "acc_mean_top3": {
+          "mean": 0.64140625,
+          "std": 0.21567956108212105,
+          "q95": 0.9145833333333334
+        },
+        "acc_csls": {
+          "mean": 0.18619791666666669,
+          "std": 0.12842397156043014,
+          "q95": 0.43098958333333337
+        },
+        "acc_balanced": {
+          "mean": 0.21796875,
+          "std": 0.13819539864794803,
+          "q95": 0.4497395833333334
+        },
+        "cluster_acc": {
+          "mean": 0.2708333333333333,
+          "std": 0.17651563414389734,
+          "q95": 0.5609375
+        }
+      }
+    }
+  },
+  "seconds": 6.49,
+  "seconds_fit": 0.69,
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "species": false
+    }
+  }
+}

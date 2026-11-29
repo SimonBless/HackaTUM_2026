@@ -1,0 +1,57 @@
+# Audio version of Schnaus et al. 2026 (GeoWarP) on Clotho v2.1, the audio analogue of their MS COCO setting:
+# a captioning corpus with five human captions per clip. Runner: scripts/rosetta_audio.py (format: rosetta_esc50.yaml).
+#   training corpus  = development + validation (4,884 clips -> two disjoint halves of 2,442), like COCO train
+#   paired validation = evaluation (1,045 clips with their captions), like COCO val (FOSCTTM, mean rank)
+#   zero-shot         = ESC-50 (50 classes, all 2,000 clips) and UrbanSound8K (10 classes, 8,732 clips), in the role
+#                       of CIFAR-100 / ImageNet-100 and CIFAR-10; class prompts = 22 templates averaged per class
+name: clotho
+storage: $HK_WORK/rosetta
+
+items:
+  wds: clotho                          # ~/datasets/wbs/clotho/index.parquet (key = clip id, split = official split)
+  validation: {column: split, values: [evaluation]}
+
+audio:                                 # X; the paper's grid has 7 vision encoders, ours grows the same way
+  - name: beats                        # BEATs iter3 (SSL), whole clip (15-30 s), mean over patch tokens, last layer
+    dataset: clotho
+    model: beats
+    window: whole
+    variant: resample                  # for ESC-50 (older layout) in the zero-shot sets
+    layer: last
+  # next (same pipeline, hk-audio env): aves_bio, birdmae_large; eat_all (hk-eat env)
+
+text:                                  # Y: the paper's three language models (+ its mean-pooling variant, App. D)
+  models: [qwen3_8b_paper_gen, qwen3_emb_8b_paper, mpnet_paper, qwen3_8b_paper_mean]
+  layer: last
+  corpus:
+    dataset: clotho
+    list: captions                     # 5 captions per clip (embed_text_layers.py CAPTION_SOURCES["clotho"])
+    assign: by_item
+    texts_per_item: 0                  # all captions, normalised + averaged per item (the paper's reduce_texts)
+
+zero_shot:
+  - name: esc50
+    manifest: esc50
+    label: species
+    items: all
+    audio_dataset: esc50
+    prompts: {dataset: esc50, list: templates_v1}
+  - name: us8k
+    wds: urbansound8k
+    label_from_key: {field: 1, map: {0: air_conditioner, 1: car_horn, 2: children_playing, 3: dog_bark,
+                                     4: drilling, 5: engine_idling, 6: gun_shot, 7: jackhammer, 8: siren,
+                                     9: street_music}}
+    items: all
+    audio_dataset: urbansound8k
+    prompts: {dataset: urbansound8k, list: templates_v1}
+
+experiments:
+  seeds: 5
+  unpaired:                            # Sec. 4.1 grid (audio x text), with the paper's unpaired baseline
+    methods: [ours, mini-vec2vec]
+  few_pair:                            # Sec. 4.4: BEATs x Qwen3-8B gen, as DINOv2 x Qwen3-8B gen in the paper
+    models: [qwen3_8b_paper_gen]
+    num_pairs: [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
+    methods: [ours, linear, orthogonal, ASIF, LocalCKA]
+  supervised:                          # reference: all 4,884 training pairs (the paper quotes CLIP)
+    methods: [orthogonal, linear]

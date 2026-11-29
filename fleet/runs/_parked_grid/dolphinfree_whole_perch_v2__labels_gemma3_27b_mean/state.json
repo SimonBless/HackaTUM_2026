@@ -1,0 +1,96 @@
+{
+ "run": "dolphinfree_whole_perch_v2__labels_gemma3_27b_mean",
+ "config": "fleet/configs/dolphinfree_whole_perch_v2__labels_gemma3_27b_mean.yaml",
+ "updated": "2026-11-28T19:10:21+00:00",
+ "agent": null,
+ "blockers": [],
+ "steps": {
+  "audio": {
+   "state": "done",
+   "items": [
+    {
+     "entry": "audio/dolphinfree/whole/perch_v2",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "detail": "",
+   "progress": [
+    1,
+    1
+   ]
+  },
+  "text": {
+   "state": "blocked",
+   "items": [
+    {
+     "entry": "text/dolphinfree/labels/gemma3_27b_mean",
+     "state": "blocked",
+     "detail": "no bag of words configs/bag_of_words/dolphinfree/labels.yaml: the data stage has to write it"
+    }
+   ],
+   "actions": [],
+   "detail": "no bag of words configs/bag_of_words/dolphinfree/labels.yaml: the data stage has to write it",
+   "progress": [
+    0,
+    1
+   ]
+  },
+  "align": {
+   "state": "waiting",
+   "detail": "needs the audio and text embeddings of steps 1 and 2",
+   "items": [],
+   "actions": [],
+   "name": null,
+   "progress": [
+    0,
+    5
+   ]
+  },
+  "validate": {
+   "state": "waiting",
+   "detail": "scoring needs the stored alignment of step 3; the benchmarks' audio (embedded with this run's audio model) can be made meanwhile",
+   "items": [
+    {
+     "entry": "needs audio/dolphinfree/whole/perch_v2",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "progress": [
+    0,
+    1
+   ]
+  }
+ },
+ "inputs": {
+  "audio": {
+   "datasets": [
+    "dolphinfree"
+   ],
+   "unit": "whole",
+   "model": "perch_v2",
+   "layer": "last"
+  },
+  "text": {
+   "datasets": [
+    "dolphinfree"
+   ],
+   "unit": "labels",
+   "model": "gemma3_27b_mean",
+   "layer": "last",
+   "spec": "gemma3_27b_mean",
+   "pooling": null
+  },
+  "validation": [
+   "dolphinfree_behaviour"
+  ],
+  "note": ""
+ },
+ "percent": 25,
+ "overall": "blocked",
+ "sha256": "1927bbc972605a0ddda1fe02dbb216142acb0a7be134c84d8303092dc632f168",
+ "projection": null
+}

@@ -1,0 +1,24 @@
+# animal2vec via the pure-PyTorch port a2v2 (julian-carpenter/a2v2 @ 3ed55ac8e2d867cf089c1f5bae7ca3fa16cc7495).
+# Create:  CONDA_PKGS_DIRS=<private dir> conda env create -f environments/hk-a2v.yml   (shared pkg cache got corrupted by parallel creates)
+# Then:    git clone https://github.com/julian-carpenter/a2v2 ~/hk-external/a2v2
+#          git -C ~/hk-external/a2v2 checkout 3ed55ac8e2d867cf089c1f5bae7ca3fa16cc7495
+#          conda run -n hk-a2v pip install --no-deps -e ~/hk-external/a2v2
+#          conda run -n hk-a2v pip install -e .        # this repo
+# No fairseq / omegaconf needed: the released pretrained checkpoint pickles only plain dicts and tensors.
+name: hk-a2v
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.8.0
+      - numpy>=1.24,<2.3
+      - soundfile>=0.12
+      - h5py>=3.8
+      - PyYAML>=6.0
+      - tensorboard>=2.14
+      - pandas
+      - pyarrow
+      - pytest>=8

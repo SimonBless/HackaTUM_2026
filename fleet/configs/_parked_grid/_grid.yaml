@@ -1,0 +1,26 @@
+# The grid the run configs in this folder are generated from (fleet/scripts/make_configs.py). Decided 2026-11-28.
+# One run per  audio pair x text list x text model.  Edit here and regenerate; do not hand-edit generated files.
+#
+# Training audio: dataset -> audio model(s). The text side uses the bag of words of the same dataset.
+audio:
+  - {dataset: zebra_finch,        models: [birdmae_huge]}
+  - {dataset: meerkat,            models: [animal2vec]}
+  - {dataset: dolphinfree,        models: [dolph2vec, perch_v2]}
+  - {dataset: egyptian_fruit_bat, models: [animal2vec]}
+window: whole            # ASSUMPTION (not specified): whole recordings. Other choices: 1s, 5s, 10s
+
+# Training text: configs/bag_of_words/<dataset>/<list>.yaml
+lists: [labels, words_100]
+text_models:             # store names of the text stage (configs/text_models.yaml there); a repo id (org/name) also works
+  - gemma3_27b_mean          # google/gemma-3-27b-pt, mean pooling
+  - qwen3_embedding_8b_last  # Qwen/Qwen3-Embedding-8B, last-token pooling (the model card's)
+  - word2vec_mean            # NeuML/word2vec (Google News, 300-d), mean of the word vectors; CPU
+
+layer: last              # alignment on the last layer of both sides
+
+# Validation: each projection is tested on the benchmark of the dataset it was trained on.
+validation:
+  zebra_finch: [zebra_finch_call_types]
+  meerkat: [meerkat_call_types]
+  dolphinfree: [dolphinfree_behaviour]
+  egyptian_fruit_bat: [egyptian_fruit_bat_context]

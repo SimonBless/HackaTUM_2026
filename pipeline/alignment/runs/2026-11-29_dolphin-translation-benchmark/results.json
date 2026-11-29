@@ -1,0 +1,478 @@
+{
+ "name": "2026-11-29_dolphin-translation-benchmark",
+ "judge": "gpt-5.5-2026-04-23",
+ "audio_model": "openwhistle_w2v2",
+ "fit": "openwhistle (10 s windows)",
+ "vocabulary": "basic_communication_v1, 200 words",
+ "states": {
+  "travelling": "the group moves steadily in one direction",
+  "foraging": "the group searches for or feeds on prey",
+  "socialising": "the animals interact with each other: chasing, touching, playing, mating",
+  "milling": "the group stays in one area and moves without a clear direction",
+  "attraction to the boat": "the animals approach the boat and stay with it, for example riding its bow wave"
+ },
+ "rows": [
+  {
+   "kind": "random_words",
+   "map": "res_nce_only",
+   "window": 5,
+   "stride": 5,
+   "n": 187,
+   "accuracy": 0.16042780748663102,
+   "balanced_accuracy": 0.20685453331130024,
+   "chance": 0.2,
+   "majority": 0.5133689839572193,
+   "accuracy_shuffled_labels": 0.14944491978609625,
+   "p_accuracy": 0.3442,
+   "score_true_state": 2.8128342245989306,
+   "score_other_states": 3.177807486631016,
+   "score_gap": -0.3649732620320856,
+   "p_score_gap": 0.5731,
+   "answers": {
+    "travelling": 22,
+    "foraging": 34,
+    "socialising": 108,
+    "milling": 13,
+    "attraction to the boat": 10
+   },
+   "truth": {
+    "travelling": 96,
+    "foraging": 13,
+    "socialising": 19,
+    "milling": 10,
+    "attraction to the boat": 49
+   },
+   "mean_words": 7.711229946524064
+  },
+  {
+   "kind": "translation",
+   "map": "res_nce_only",
+   "window": 2,
+   "stride": 1,
+   "n": 187,
+   "accuracy": 0.08021390374331551,
+   "balanced_accuracy": 0.14586707152496625,
+   "chance": 0.2,
+   "majority": 0.5133689839572193,
+   "accuracy_shuffled_labels": 0.12646310160427807,
+   "p_accuracy": 0.9962,
+   "score_true_state": 3.0427807486631018,
+   "score_other_states": 4.208556149732621,
+   "score_gap": -1.1657754010695187,
+   "p_score_gap": 1.0,
+   "answers": {
+    "travelling": 16,
+    "foraging": 31,
+    "socialising": 111,
+    "milling": 27,
+    "attraction to the boat": 2
+   },
+   "truth": {
+    "travelling": 96,
+    "foraging": 13,
+    "socialising": 19,
+    "milling": 10,
+    "attraction to the boat": 49
+   },
+   "mean_words": 31.18716577540107
+  },
+  {
+   "kind": "translation",
+   "map": "res_nce_only",
+   "window": 2,
+   "stride": 2,
+   "n": 187,
+   "accuracy": 0.10695187165775401,
+   "balanced_accuracy": 0.1900556680161943,
+   "chance": 0.2,
+   "majority": 0.5133689839572193,
+   "accuracy_shuffled_labels": 0.12342032085561498,
+   "p_accuracy": 0.8426,
+   "score_true_state": 2.978609625668449,
+   "score_other_states": 3.921122994652406,
+   "score_gap": -0.9425133689839572,
+   "p_score_gap": 0.9944,
+   "answers": {
+    "travelling": 16,
+    "foraging": 27,
+    "socialising": 109,
+    "milling": 35,
+    "attraction to the boat": 0
+   },
+   "truth": {
+    "travelling": 96,
+    "foraging": 13,
+    "socialising": 19,
+    "milling": 10,
+    "attraction to the boat": 49
+   },
+   "mean_words": 20.32085561497326
+  },
+  {
+   "kind": "translation",
+   "map": "res_nce_only",
+   "window": 5,
+   "stride": 1,
+   "n": 187,
+   "accuracy": 0.1711229946524064,
+   "balanced_accuracy": 0.21917847503373816,
+   "chance": 0.2,
+   "majority": 0.5133689839572193,
+   "accuracy_shuffled_labels": 0.18319679144385026,
+   "p_accuracy": 0.7372,
+   "score_true_state": 3.518716577540107,
+   "score_other_states": 3.764705882352941,
+   "score_gap": -0.24598930481283424,
+   "p_score_gap": 0.8613,
+   "answers": {
+    "travelling": 42,
+    "foraging": 18,
+    "socialising": 94,
+    "milling": 32,
+    "attraction to the boat": 1
+   },
+   "truth": {
+    "travelling": 96,
+    "foraging": 13,
+    "socialising": 19,
+    "milling": 10,
+    "attraction to the boat": 49
+   },
+   "mean_words": 17.86096256684492
+  },
+  {
+   "kind": "translation",
+   "map": "res_nce_only",
+   "window": 5,
+   "stride": 5,
+   "n": 187,
+   "accuracy": 0.19786096256684493,
+   "balanced_accuracy": 0.26925607287449393,
+   "chance": 0.2,
+   "majority": 0.5133689839572193,
+   "accuracy_shuffled_labels": 0.18854866310160429,
+   "p_accuracy": 0.3888,
+   "score_true_state": 3.1016042780748663,
+   "score_other_states": 3.2606951871657754,
+   "score_gap": -0.1590909090909091,
+   "p_score_gap": 0.8159,
+   "answers": {
+    "travelling": 45,
+    "foraging": 19,
+    "socialising": 90,
+    "milling": 33,
+    "attraction to the boat": 0
+   },
+   "truth": {
+    "travelling": 96,
+    "foraging": 13,
+    "socialising": 19,
+    "milling": 10,
+    "attraction to the boat": 49
+   },
+   "mean_words": 7.711229946524064
+  },
+  {
+   "kind": "translation",
+   "map": "res_nce_only",
+   "window": 10,
+   "stride": 1,
+   "n": 187,
+   "accuracy": 0.17647058823529413,
+   "balanced_accuracy": 0.19284075573549259,
+   "chance": 0.2,
+   "majority": 0.5133689839572193,
+   "accuracy_shuffled_labels": 0.1689951871657754,
+   "p_accuracy": 0.4096,
+   "score_true_state": 3.165775401069519,
+   "score_other_states": 3.620320855614973,
+   "score_gap": -0.45454545454545453,
+   "p_score_gap": 0.9743,
+   "answers": {
+    "travelling": 34,
+    "foraging": 20,
+    "socialising": 109,
+    "milling": 22,
+    "attraction to the boat": 2
+   },
+   "truth": {
+    "travelling": 96,
+    "foraging": 13,
+    "socialising": 19,
+    "milling": 10,
+    "attraction to the boat": 49
+   },
+   "mean_words": 11.18716577540107
+  },
+  {
+   "kind": "translation",
+   "map": "res_nce_only",
+   "window": 10,
+   "stride": 10,
+   "n": 187,
+   "accuracy": 0.23529411764705882,
+   "balanced_accuracy": 0.2571737379162191,
+   "chance": 0.2,
+   "majority": 0.5133689839572193,
+   "accuracy_shuffled_labels": 0.19572727272727275,
+   "p_accuracy": 0.0639,
+   "score_true_state": 2.946524064171123,
+   "score_other_states": 3.0066844919786098,
+   "score_gap": -0.06016042780748663,
+   "p_score_gap": 0.5109,
+   "answers": {
+    "travelling": 45,
+    "foraging": 17,
+    "socialising": 100,
+    "milling": 21,
+    "attraction to the boat": 4
+   },
+   "truth": {
+    "travelling": 96,
+    "foraging": 13,
+    "socialising": 19,
+    "milling": 10,
+    "attraction to the boat": 49
+   },
+   "mean_words": 4.2994652406417115
+  }
+ ],
+ "map_quality": {
+  "ridge": {
+   "title": "Ridge",
+   "openwhistle_heldout": {
+    "r2": 0.5668160915374756,
+    "cos": 0.7393325567245483,
+    "top1": 0.168,
+    "top10": 0.532,
+    "n": 9198,
+    "n_retrieval": 3000
+   },
+   "dolphinfree_10s": {
+    "r2": -0.5793279409408569,
+    "cos": 0.3062240779399872,
+    "top1": 0.0011372251705837756,
+    "top10": 0.011751326762699014,
+    "n": 2638,
+    "n_retrieval": 2638
+   }
+  },
+  "res_nce_only": {
+   "title": "Ridge + MLP correction, contrastive only",
+   "openwhistle_heldout": {
+    "r2": -11.287725448608398,
+    "cos": 0.5904600024223328,
+    "top1": 0.458,
+    "top10": 0.8756666666666667,
+    "n": 9198,
+    "n_retrieval": 3000
+   },
+   "dolphinfree_10s": {
+    "r2": -37.807701110839844,
+    "cos": 0.2768743932247162,
+    "top1": 0.00265352539802881,
+    "top10": 0.0200909780136467,
+    "n": 2638,
+    "n_retrieval": 2638
+   }
+  }
+ },
+ "generated": "2026-11-29T03:06:13+0100",
+ "examples": [
+  {
+   "key": "single_SCW1807_20200711_082700",
+   "label": "foraging",
+   "text": "walk \u00b7 teach \u00b7 walk \u00b7 refuse \u00b7 think \u00b7 they \u00b7 big \u00b7 more \u00b7 big",
+   "best": "travelling",
+   "scores": {
+    "travelling": 6,
+    "foraging": 1,
+    "socialising": 3,
+    "milling": 4,
+    "attraction to the boat": 1
+   }
+  },
+  {
+   "key": "single_SCW1807_20200711_083600",
+   "label": "attraction to the boat",
+   "text": "help \u00b7 meet \u00b7 dive \u00b7 safe \u00b7 help \u00b7 some \u00b7 help",
+   "best": "socialising",
+   "scores": {
+    "travelling": 2,
+    "foraging": 4,
+    "socialising": 7,
+    "milling": 3,
+    "attraction to the boat": 1
+   }
+  },
+  {
+   "key": "single_SCW1807_20200711_123400",
+   "label": "attraction to the boat",
+   "text": "find \u00b7 take \u00b7 find \u00b7 short \u00b7 answer \u00b7 find \u00b7 they \u00b7 stay \u00b7 fast \u00b7 who \u00b7 war",
+   "best": "foraging",
+   "scores": {
+    "travelling": 4,
+    "foraging": 8,
+    "socialising": 5,
+    "milling": 3,
+    "attraction to the boat": 2
+   }
+  },
+  {
+   "key": "single_SCW1807_20200712_090300",
+   "label": "attraction to the boat",
+   "text": "help \u00b7 big \u00b7 help \u00b7 find \u00b7 yes \u00b7 safe \u00b7 help",
+   "best": "socialising",
+   "scores": {
+    "travelling": 1,
+    "foraging": 5,
+    "socialising": 6,
+    "milling": 2,
+    "attraction to the boat": 3
+   }
+  },
+  {
+   "key": "single_SCW1807_20200712_130900",
+   "label": "travelling",
+   "text": "they \u00b7 yes \u00b7 find \u00b7 safe \u00b7 help \u00b7 safe \u00b7 birth \u00b7 path",
+   "best": "travelling",
+   "scores": {
+    "travelling": 6,
+    "foraging": 3,
+    "socialising": 5,
+    "milling": 2,
+    "attraction to the boat": 1
+   }
+  },
+  {
+   "key": "single_SCW1807_20200712_132000",
+   "label": "travelling",
+   "text": "hot \u00b7 dance \u00b7 name \u00b7 dance \u00b7 path \u00b7 dance \u00b7 run",
+   "best": "socialising",
+   "scores": {
+    "travelling": 6,
+    "foraging": 1,
+    "socialising": 8,
+    "milling": 4,
+    "attraction to the boat": 2
+   }
+  },
+  {
+   "key": "single_SCW1807_20200712_135500",
+   "label": "travelling",
+   "text": "find \u00b7 thanks \u00b7 safe \u00b7 take \u00b7 birth",
+   "best": "foraging",
+   "scores": {
+    "travelling": 1,
+    "foraging": 6,
+    "socialising": 4,
+    "milling": 2,
+    "attraction to the boat": 2
+   }
+  },
+  {
+   "key": "single_SCW1807_20200713_075400",
+   "label": "socialising",
+   "text": "help \u00b7 safe \u00b7 yes \u00b7 find \u00b7 they \u00b7 help",
+   "best": "foraging",
+   "scores": {
+    "travelling": 2,
+    "foraging": 7,
+    "socialising": 5,
+    "milling": 3,
+    "attraction to the boat": 2
+   }
+  },
+  {
+   "key": "single_SCW1807_20200713_081800",
+   "label": "socialising",
+   "text": "answer \u00b7 help \u00b7 safe \u00b7 help \u00b7 quiet \u00b7 walk \u00b7 dance",
+   "best": "socialising",
+   "scores": {
+    "travelling": 5,
+    "foraging": 1,
+    "socialising": 7,
+    "milling": 4,
+    "attraction to the boat": 2
+   }
+  },
+  {
+   "key": "single_SCW1807_20200713_081900",
+   "label": "socialising",
+   "text": "birth \u00b7 walk \u00b7 wait \u00b7 run \u00b7 small \u00b7 elder \u00b7 small \u00b7 run \u00b7 wait",
+   "best": "milling",
+   "scores": {
+    "travelling": 4,
+    "foraging": 1,
+    "socialising": 5,
+    "milling": 6,
+    "attraction to the boat": 0
+   }
+  },
+  {
+   "key": "single_SCW1807_20200716_083200",
+   "label": "foraging",
+   "text": "big \u00b7 help \u00b7 big \u00b7 safe \u00b7 meet \u00b7 safe \u00b7 teach \u00b7 birth",
+   "best": "socialising",
+   "scores": {
+    "travelling": 2,
+    "foraging": 1,
+    "socialising": 8,
+    "milling": 2,
+    "attraction to the boat": 1
+   }
+  },
+  {
+   "key": "single_SCW1807_20200717_094100",
+   "label": "milling",
+   "text": "group \u00b7 few \u00b7 always \u00b7 now \u00b7 sky \u00b7 stay \u00b7 path \u00b7 sky \u00b7 lead \u00b7 war \u00b7 different",
+   "best": "travelling",
+   "scores": {
+    "travelling": 6,
+    "foraging": 1,
+    "socialising": 3,
+    "milling": 4,
+    "attraction to the boat": 1
+   }
+  },
+  {
+   "key": "single_SCW1807_20200717_094200",
+   "label": "milling",
+   "text": "sky \u00b7 small \u00b7 different \u00b7 path \u00b7 walk \u00b7 fast \u00b7 stay \u00b7 few \u00b7 land \u00b7 never \u00b7 soon",
+   "best": "travelling",
+   "scores": {
+    "travelling": 7,
+    "foraging": 2,
+    "socialising": 1,
+    "milling": 4,
+    "attraction to the boat": 2
+   }
+  },
+  {
+   "key": "single_SCW1807_20200717_094300",
+   "label": "milling",
+   "text": "few \u00b7 lead \u00b7 soon \u00b7 moon \u00b7 gather \u00b7 sky \u00b7 soon \u00b7 stay \u00b7 different \u00b7 sky",
+   "best": "milling",
+   "scores": {
+    "travelling": 4,
+    "foraging": 2,
+    "socialising": 3,
+    "milling": 6,
+    "attraction to the boat": 2
+   }
+  },
+  {
+   "key": "single_SCW6070_20220717_174700",
+   "label": "foraging",
+   "text": "meet \u00b7 birth \u00b7 teach \u00b7 sun \u00b7 birth \u00b7 safe \u00b7 birth \u00b7 home \u00b7 who \u00b7 birth \u00b7 season",
+   "best": "socialising",
+   "scores": {
+    "travelling": 2,
+    "foraging": 0,
+    "socialising": 8,
+    "milling": 3,
+    "attraction to the boat": 0
+   }
+  }
+ ]
+}

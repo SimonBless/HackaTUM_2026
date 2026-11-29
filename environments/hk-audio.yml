@@ -1,0 +1,28 @@
+# Audio encoders (BEATs, BirdMAE, AVES; animal2vec/a2v2 may join here). Create with:
+#   bash environments/install_hk_audio.sh
+# (= conda env create -f environments/hk-audio.yml + pip install -e . ; puts TMPDIR on NFS because / and /tmp are full)
+# Pins from docs/audio-encoders-deep-research.md Part B §3: torch/torchaudio 2.8 cu128 (runs on driver 580),
+# transformers 4.56.2 for BirdMAE's remote code (untested on transformers 5.x).
+name: hk-audio
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.8.0
+      - torchaudio==2.8.0
+      - transformers==4.56.2
+      - safetensors
+      - huggingface-hub
+      - soundfile
+      - soxr
+      - numpy<2.3
+      - scipy
+      - pandas
+      - pyarrow
+      - h5py
+      - pyyaml
+      - tqdm
+      - pytest

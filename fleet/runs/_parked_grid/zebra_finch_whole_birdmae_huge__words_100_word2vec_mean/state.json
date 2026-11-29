@@ -1,0 +1,96 @@
+{
+ "run": "zebra_finch_whole_birdmae_huge__words_100_word2vec_mean",
+ "config": "fleet/configs/zebra_finch_whole_birdmae_huge__words_100_word2vec_mean.yaml",
+ "updated": "2026-11-28T19:10:21+00:00",
+ "agent": null,
+ "blockers": [],
+ "steps": {
+  "audio": {
+   "state": "done",
+   "items": [
+    {
+     "entry": "audio/zebra_finch/whole/birdmae_huge",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "detail": "",
+   "progress": [
+    1,
+    1
+   ]
+  },
+  "text": {
+   "state": "blocked",
+   "items": [
+    {
+     "entry": "text/zebra_finch/words_100/word2vec_mean",
+     "state": "blocked",
+     "detail": "the text stage in ~/HackaTUM2026 only knows gemma3_27b_mean, llama_13b_mean, qwen3_32b_mean, qwen3_8b_gen, qwen3_8b_mean. 'word2vec_mean' needs the general text stage (text_model.py, branch text/any-hf-model) merged into main and pulled there"
+    }
+   ],
+   "actions": [],
+   "detail": "the text stage in ~/HackaTUM2026 only knows gemma3_27b_mean, llama_13b_mean, qwen3_32b_mean, qwen3_8b_gen, qwen3_8b_mean. 'word2vec_mean' needs the general text stage (text_model.py, branch text/any-hf-model) merged into main and pulled there",
+   "progress": [
+    0,
+    1
+   ]
+  },
+  "align": {
+   "state": "waiting",
+   "detail": "needs the audio and text embeddings of steps 1 and 2",
+   "items": [],
+   "actions": [],
+   "name": null,
+   "progress": [
+    0,
+    5
+   ]
+  },
+  "validate": {
+   "state": "waiting",
+   "detail": "scoring needs the stored alignment of step 3; the benchmarks' audio (embedded with this run's audio model) can be made meanwhile",
+   "items": [
+    {
+     "entry": "needs audio/zebra_finch/whole/birdmae_huge",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "progress": [
+    0,
+    1
+   ]
+  }
+ },
+ "inputs": {
+  "audio": {
+   "datasets": [
+    "zebra_finch"
+   ],
+   "unit": "whole",
+   "model": "birdmae_huge",
+   "layer": "last"
+  },
+  "text": {
+   "datasets": [
+    "zebra_finch"
+   ],
+   "unit": "words_100",
+   "model": "word2vec_mean",
+   "layer": "last",
+   "spec": "word2vec_mean",
+   "pooling": null
+  },
+  "validation": [
+   "zebra_finch_call_types"
+  ],
+  "note": ""
+ },
+ "percent": 25,
+ "overall": "blocked",
+ "sha256": "5ae0f4cc669f3b2b7ec9fa552d8823f0c5f5e3136220aeca29ba66bb4eb5fdd9",
+ "projection": null
+}

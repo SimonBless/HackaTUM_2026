@@ -1,0 +1,1 @@
+- 2026-11-29 02:13 orchestrator-a teammate: Per-map label-shuffle p-values (judge_summary.json) are small for two seeds (margin +0.40, +0.34) but random map control_1 reaches +0.65: any fixed map sends different-sounding recordings to different words, so a single map can look related to the labels by luck. Compare fitted with random maps, not one map with shuffled labels.

@@ -1,0 +1,184 @@
+{
+  "run_id": "2026-11-28T05-38_animal_mix_c20_r1_beats_qwen3-emb-4b_geowarp_s0_fit_ncls_c28f7d9",
+  "dataset": "animal_mix_c20_r1",
+  "audio_encoder": "beats",
+  "audio_variant": "resample",
+  "layer": 12,
+  "text_encoder": "qwen3-emb-4b",
+  "text_set": "descriptions_v1",
+  "text_reduce": "none",
+  "method": "geowarp",
+  "seed": 0,
+  "params": {
+    "num_clusters": 20,
+    "num_restarts": 10,
+    "num_workers": 2
+  },
+  "split": "fit",
+  "tag": "ncls",
+  "oracle": false,
+  "oracle_level": null,
+  "anchor_classes": [],
+  "n_anchor_classes": 0,
+  "anchors_per_class": null,
+  "n_fit_clips": 949,
+  "n_eval_clips": 949,
+  "n_texts": 116,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 768,
+    "d_y": 2560,
+    "pca_dim": null,
+    "num_clusters": 20,
+    "num_restarts": 10,
+    "num_iterations": 100,
+    "batch_size": 10000
+  },
+  "metrics": {
+    "species": {
+      "acc": 0.011591148577449948,
+      "acc_top3": 0.030558482613277135,
+      "acc_mean": 0.012644889357218124,
+      "acc_mean_top3": 0.02845100105374078,
+      "acc_csls": 0.020021074815595362,
+      "acc_balanced": 0.0273972602739726,
+      "cluster_acc": 0.02528977871443625,
+      "chance": 0.05,
+      "chance_top3": 0.15,
+      "majority": 0.08535300316122234,
+      "n_clips": 949,
+      "n_clips_unscored": 0,
+      "n_classes": 20,
+      "n_texts": 116,
+      "n_null": 20,
+      "cluster_oracle_acc": 0.660695468914647,
+      "p_value": 1.0,
+      "p_shuffled_acc": 1.0,
+      "p_acc_top3": 1.0,
+      "p_shuffled_acc_top3": 1.0,
+      "p_acc_mean": 1.0,
+      "p_shuffled_acc_mean": 1.0,
+      "p_acc_mean_top3": 1.0,
+      "p_shuffled_acc_mean_top3": 1.0,
+      "p_acc_csls": 0.9523809523809523,
+      "p_shuffled_acc_csls": 0.9523809523809523,
+      "p_acc_balanced": 0.9523809523809523,
+      "p_shuffled_acc_balanced": 0.8095238095238095,
+      "p_cluster_acc": 0.6666666666666666,
+      "p_shuffled_cluster_acc": 0.6666666666666666,
+      "per_class_acc": {
+        "North Atlantic right whale upcalls and moans": 0.0,
+        "Risso's dolphin clicking and buzzing": 0.0,
+        "Ross seal siren call": 0.0,
+        "bottlenose dolphin whistling and clicking": 0.0,
+        "dog barking": 0.0,
+        "giant otter alarm bark": 0.0,
+        "giant otter close call": 0.0,
+        "giant otter contact call": 0.0,
+        "giant otter whine": 0.0,
+        "harp seal calling underwater": 0.0,
+        "meerkat alarm call": 0.0,
+        "meerkat close call": 0.0,
+        "meerkat lead call": 0.0,
+        "sheep bleating": 0.0,
+        "southern right whale moaning": 0.0,
+        "white-beaked dolphin whistling and clicking": 0.0,
+        "zebra finch aggressive wsst call": 0.0,
+        "zebra finch chick begging call": 0.125,
+        "zebra finch juvenile long tonal call": 0.0,
+        "zebra finch thuk alarm call": 0.01282051282051282
+      },
+      "gate": false
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "species": {
+        "acc": {
+          "mean": 0.06085353003161222,
+          "std": 0.023991701420746518,
+          "q95": 0.10658587987355111
+        },
+        "acc_top3": {
+          "mean": 0.17539515279241308,
+          "std": 0.05341901961967049,
+          "q95": 0.25621707060063226
+        },
+        "acc_mean": {
+          "mean": 0.05542676501580612,
+          "std": 0.027632129361017655,
+          "q95": 0.09625922023182298
+        },
+        "acc_mean_top3": {
+          "mean": 0.16006322444678608,
+          "std": 0.05794798300382793,
+          "q95": 0.24488935721812438
+        },
+        "acc_csls": {
+          "mean": 0.060326659641728134,
+          "std": 0.02352669508040635,
+          "q95": 0.10569020021074817
+        },
+        "acc_balanced": {
+          "mean": 0.057797681770284506,
+          "std": 0.019192189602799028,
+          "q95": 0.0875131717597471
+        },
+        "cluster_acc": {
+          "mean": 0.0547418335089568,
+          "std": 0.043148690626314205,
+          "q95": 0.13192834562697578
+        }
+      }
+    },
+    "shuffled_text": {
+      "species": {
+        "acc": {
+          "mean": 0.05605900948366701,
+          "std": 0.0220546711726201,
+          "q95": 0.08714436248682826
+        },
+        "acc_top3": {
+          "mean": 0.16080084299262382,
+          "std": 0.04801914191662141,
+          "q95": 0.21554267650158065
+        },
+        "acc_mean": {
+          "mean": 0.04920969441517387,
+          "std": 0.027986886953820577,
+          "q95": 0.10179135932560592
+        },
+        "acc_mean_top3": {
+          "mean": 0.15163329820864066,
+          "std": 0.049394373023476226,
+          "q95": 0.23408851422550053
+        },
+        "acc_csls": {
+          "mean": 0.05463645943097998,
+          "std": 0.021233007448995724,
+          "q95": 0.08967334035827189
+        },
+        "acc_balanced": {
+          "mean": 0.04920969441517387,
+          "std": 0.022722961560641842,
+          "q95": 0.08345626975763963
+        },
+        "cluster_acc": {
+          "mean": 0.04610115911485775,
+          "std": 0.03171720362858449,
+          "q95": 0.11174920969441517
+        }
+      }
+    }
+  },
+  "seconds": 197.14,
+  "seconds_fit": 179.36,
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "species": false
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "run_id": "2026-11-28T05-45_esc50_animal2vec_larger_clap_general_procrustes_full_s0_fit_txt_c2a6aaa",
+  "dataset": "esc50",
+  "audio_encoder": "animal2vec",
+  "audio_variant": "resample",
+  "layer": 24,
+  "text_encoder": "larger_clap_general",
+  "text_set": "context_v2",
+  "text_reduce": "none",
+  "method": "procrustes_full",
+  "seed": 0,
+  "params": {},
+  "split": "fit",
+  "tag": "txt",
+  "oracle": true,
+  "oracle_level": "species",
+  "anchor_classes": [],
+  "n_anchor_classes": 0,
+  "anchors_per_class": null,
+  "n_fit_clips": 1587,
+  "n_eval_clips": 1587,
+  "n_texts": 400,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 512,
+    "d_y": 512,
+    "pca_dim": null,
+    "n_pairs": 1587
+  },
+  "metrics": {
+    "species": {
+      "acc": 0.33081285444234404,
+      "acc_top3": 0.5532451165721487,
+      "acc_mean": 0.37366099558916194,
+      "acc_mean_top3": 0.5904221802142408,
+      "acc_csls": 0.35853812224322623,
+      "acc_balanced": 0.3579080025204789,
+      "cluster_acc": 0.18588531821045998,
+      "chance": 0.02,
+      "chance_top3": 0.06,
+      "majority": 0.020163831127914304,
+      "n_clips": 1587,
+      "n_clips_unscored": 0,
+      "n_classes": 50,
+      "n_texts": 400,
+      "n_null": 20,
+      "cluster_oracle_acc": 0.2180214240705734,
+      "p_value": 0.047619047619047616,
+      "p_shuffled_acc": 0.047619047619047616,
+      "p_acc_top3": 0.047619047619047616,
+      "p_shuffled_acc_top3": 0.047619047619047616,
+      "p_acc_mean": 0.047619047619047616,
+      "p_shuffled_acc_mean": 0.047619047619047616,
+      "p_acc_mean_top3": 0.047619047619047616,
+      "p_shuffled_acc_mean_top3": 0.047619047619047616,
+      "p_acc_csls": 0.047619047619047616,
+      "p_shuffled_acc_csls": 0.047619047619047616,
+      "p_acc_balanced": 0.047619047619047616,
+      "p_shuffled_acc_balanced": 0.047619047619047616,
+      "p_cluster_acc": 0.047619047619047616,
+      "p_shuffled_cluster_acc": 0.047619047619047616,
+      "per_class_acc": {
+        "airplane": 0.15625,
+        "breathing": 0.0625,
+        "brushing_teeth": 0.28125,
+        "can_opening": 0.125,
+        "car_horn": 0.28125,
+        "cat": 0.2903225806451613,
+        "chainsaw": 0.46875,
+        "chirping_birds": 0.41935483870967744,
+        "church_bells": 0.65625,
+        "clapping": 0.25,
+        "clock_alarm": 0.25,
+        "clock_tick": 0.0625,
+        "coughing": 0.03125,
+        "cow": 0.4375,
+        "crackling_fire": 0.71875,
+        "crickets": 0.3125,
+        "crow": 0.28125,
+        "crying_baby": 0.78125,
+        "dog": 0.21875,
+        "door_wood_creaks": 0.2903225806451613,
+        "door_wood_knock": 0.5,
+        "drinking_sipping": 0.1875,
+        "engine": 0.375,
+        "fireworks": 0.03225806451612903,
+        "footsteps": 0.15625,
+        "frog": 0.5625,
+        "glass_breaking": 0.125,
+        "hand_saw": 0.7741935483870968,
+        "helicopter": 0.3,
+        "hen": 0.12903225806451613,
+        "insects": 0.28125,
+        "keyboard_typing": 0.4375,
+        "laughing": 0.1935483870967742,
+        "mouse_click": 0.03225806451612903,
+        "pig": 0.1875,
+        "pouring_water": 0.46875,
+        "rain": 0.53125,
+        "rooster": 0.625,
+        "sea_waves": 0.3225806451612903,
+        "sheep": 0.5483870967741935,
+        "siren": 0.5161290322580645,
+        "sneezing": 0.25,
+        "snoring": 0.65625,
+        "thunderstorm": 0.53125,
+        "toilet_flush": 0.46875,
+        "train": 0.25,
+        "vacuum_cleaner": 0.3125,
+        "washing_machine": 0.0625,
+        "water_drops": 0.0,
+        "wind": 0.34375
+      },
+      "gate": true
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "species": {
+        "acc": {
+          "mean": 0.01956521739130435,
+          "std": 0.005174948136625253,
+          "q95": 0.026654064272211724
+        },
+        "acc_top3": {
+          "mean": 0.059924385633270315,
+          "std": 0.008964325103786164,
+          "q95": 0.07507876496534342
+        },
+        "acc_mean": {
+          "mean": 0.0204473850031506,
+          "std": 0.006009224870492657,
+          "q95": 0.030434782608695657
+        },
+        "acc_mean_top3": {
+          "mean": 0.05724637681159419,
+          "std": 0.013473773575898306,
+          "q95": 0.0802142407057341
+        },
+        "acc_csls": {
+          "mean": 0.018777567737870194,
+          "std": 0.00565916272698619,
+          "q95": 0.029174543163201012
+        },
+        "acc_balanced": {
+          "mean": 0.018777567737870197,
+          "std": 0.005415364889695122,
+          "q95": 0.026055450535601765
+        },
+        "cluster_acc": {
+          "mean": 0.018651543793320728,
+          "std": 0.005523530434987051,
+          "q95": 0.02835538752362949
+        }
+      }
+    },
+    "shuffled_text": {
+      "species": {
+        "acc": {
+          "mean": 0.018777567737870194,
+          "std": 0.006507645139402116,
+          "q95": 0.028197857592942667
+        },
+        "acc_top3": {
+          "mean": 0.05526149968494015,
+          "std": 0.011589921403379458,
+          "q95": 0.0694391934467549
+        },
+        "acc_mean": {
+          "mean": 0.01962822936357908,
+          "std": 0.007906119468426079,
+          "q95": 0.03295526149968494
+        },
+        "acc_mean_top3": {
+          "mean": 0.054694391934467554,
+          "std": 0.01434487996786284,
+          "q95": 0.08182104599873977
+        },
+        "acc_csls": {
+          "mean": 0.01890359168241966,
+          "std": 0.005446071943624928,
+          "q95": 0.025677378701953378
+        },
+        "acc_balanced": {
+          "mean": 0.018588531821045997,
+          "std": 0.00536712588406486,
+          "q95": 0.02432262129804663
+        },
+        "cluster_acc": {
+          "mean": 0.020856962822936358,
+          "std": 0.0050129182364710275,
+          "q95": 0.028386893509766857
+        }
+      }
+    }
+  },
+  "seconds": 27.29,
+  "seconds_fit": 1.43,
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "species": false
+    }
+  }
+}

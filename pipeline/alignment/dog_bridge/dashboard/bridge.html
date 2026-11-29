@@ -1,0 +1,251 @@
+<title>Bridge experiments</title>
+<style>
+  /* Same visual language as the fleet page (fleet/dashboard/index.html): the variables and component classes are
+     copied from it. Layout: plan grid (dataset rows x audio model columns) -> results -> shared inputs -> every run. */
+  :root {
+    --bg:#f4f6f6; --surface:#ffffff; --ink:#172024; --muted:#5d6b70; --line:#dbe1e2; --accent:#0d6b73;
+    --done:#18794e; --done-bg:#dff3e8; --running:#1d5fd1; --running-bg:#e1ebfd; --todo:#9a5b00; --todo-bg:#fdeed2;
+    --waiting:#6b777b; --waiting-bg:#e7ebec; --blocked:#b3261e; --blocked-bg:#fbe3e1;
+    --display:system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif; --text:system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#0e1416; --surface:#161e21; --ink:#e4eaeb; --muted:#94a3a7; --line:#28343a; --accent:#56c2c9;
+    --done:#5bd197; --done-bg:#12372a; --running:#7fb0ff; --running-bg:#162c52; --todo:#f0b354; --todo-bg:#40300f;
+    --waiting:#93a0a4; --waiting-bg:#242e32; --blocked:#ff8c82; --blocked-bg:#4a1c19; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg:#0e1416; --surface:#161e21; --ink:#e4eaeb; --muted:#94a3a7; --line:#28343a; --accent:#56c2c9;
+    --done:#5bd197; --done-bg:#12372a; --running:#7fb0ff; --running-bg:#162c52; --todo:#f0b354; --todo-bg:#40300f;
+    --waiting:#93a0a4; --waiting-bg:#242e32; --blocked:#ff8c82; --blocked-bg:#4a1c19; color-scheme: dark }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 var(--text); }
+  main { max-width:1240px; margin:0 auto; padding-block:24px 56px;
+         padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+         display:flex; flex-direction:column; gap:28px; }
+  h1 { font:600 24px/1.2 var(--display); margin:0; text-wrap:balance; }
+  h2 { font:600 16px/1.3 var(--display); margin:0 0 4px; text-wrap:balance; }
+  p { margin:0; } .lead { color:var(--muted); max-width:78ch; }
+  .mono { font-family:var(--mono); font-size:12.5px; overflow-wrap:anywhere; } .muted { color:var(--muted); }
+  .num { font-variant-numeric:tabular-nums; }
+  section { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .pill { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .s-done { color:var(--done); background:var(--done-bg); } .s-running { color:var(--running); background:var(--running-bg); }
+  .s-todo { color:var(--todo); background:var(--todo-bg); } .s-waiting { color:var(--waiting); background:var(--waiting-bg); }
+  .s-blocked { color:var(--blocked); background:var(--blocked-bg); }
+  .f-done { background:var(--done); } .f-running { background:var(--running); } .f-todo { background:var(--todo); }
+  .f-waiting { background:var(--line); } .f-blocked { background:var(--blocked); }
+  .summary { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; }
+  .summary b { font:600 20px/1 var(--display); font-variant-numeric:tabular-nums; margin-right:5px; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--muted); font-size:12.5px; align-items:center; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+  .causes { display:grid; grid-template-columns:auto minmax(0,1fr); }
+  .causes > div { padding:10px 14px; border-top:1px solid var(--line); min-width:0; }
+  .causes > div:nth-child(-n+2) { border-top:0; }
+  .causes .n { font:600 18px/1.3 var(--display); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  .causes .n small { display:block; font:400 11.5px/1.2 var(--text); color:var(--muted); }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-top:1px solid var(--line); }
+  thead th { border-top:0; font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+  thead tr.grp th { text-transform:uppercase; letter-spacing:.06em; font-size:11px; padding-bottom:0; }
+  th.row { font-weight:500; min-width:190px; } th.row small { display:block; color:var(--muted); font-weight:400; }
+  .cell { display:flex; flex-direction:column; gap:5px; min-width:118px; background:none; border:0; padding:2px; margin:-2px;
+          color:inherit; font:inherit; text-align:left; cursor:pointer; border-radius:6px; width:100%; }
+  .cell:hover { background:var(--bg); } .cell:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .track { display:grid; grid-template-columns:repeat(4, 1fr); gap:3px; }
+  .track i { height:8px; border-radius:2px; }
+  .cell .why { font-size:12px; color:var(--muted); line-height:1.3; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+  details.run { border-top:1px solid var(--line); } details.run:first-child { border-top:0; }
+  details.run > summary { display:grid; grid-template-columns:minmax(0,1fr) 120px auto; gap:6px 14px; align-items:center;
+                          padding:9px 14px; cursor:pointer; list-style:none; }
+  details.run > summary::-webkit-details-marker { display:none; }
+  details.run[open] > summary { background:var(--bg); }
+  .body { padding:6px 14px 16px; display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .steps { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+  .step { border:1px solid var(--line); border-radius:6px; padding:8px 10px; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .step .t { font-size:12px; color:var(--muted); } .step .d { font-size:12.5px; color:var(--muted); overflow-wrap:anywhere; }
+  ul { margin:0; padding-left:18px; }
+  @media (max-width:760px) { .steps { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    details.run > summary { grid-template-columns:minmax(0,1fr) auto; } details.run > summary .track { display:none; } }
+  a { color:var(--accent); } nav { font-size:13px; }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:11px; color:var(--muted); }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .words { display:flex; flex-wrap:wrap; gap:4px 6px; }
+  .words span { border:1px solid var(--line); border-radius:4px; padding:0 6px; font-size:12.5px; }
+  .best { font-weight:600; }
+  h3 { font:600 13px/1.3 var(--display); margin:6px 0 0; }
+  details.howto > summary { padding:9px 14px; cursor:pointer; font-weight:600; } details.howto p { max-width:92ch; }
+</style>
+<main>
+  <section>
+    <nav><a href="./">← Fleet progress</a> · <a href="whale">Sperm whale dashboard (preview, quality, vocabulary) →</a> · <a href="dolphin">Dolphin dashboard (preview, LLM benchmark) →</a> · <a href="bridge_maps">Map reports →</a></nav>
+    <h1>Bridge experiments: audio model → CLAP → words</h1>
+    <p class="lead">Each run takes an animal-sound model, learns a map from its embeddings into the CLAP space on clips embedded by both, and then looks for the words of WordNet that cover the mapped sounds. Labels are only used to score the result.</p>
+    <p class="lead" id="meta">Loading the snapshot…</p>
+    <div class="summary" id="summary"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section>
+    <h2>The plan: one cell is one run</h2>
+    <p class="lead">Rows are the recordings, columns the audio model. The four segments of a cell are the run's steps in order; the line below names the first step that is not done. Select a cell to open the run.</p>
+    <div class="panel scroll" id="grid"></div>
+  </section>
+  <section id="results-sec" hidden>
+    <h2>Results of the finished runs</h2>
+    <p class="lead" id="results-lead"></p>
+    <div class="panel scroll" id="results"></div>
+    <details class="panel howto"><summary>How each number is made</summary>
+      <div class="body">
+        <p><b>Preparation.</b> Recordings are cut into windows. Every window is embedded twice: by the audio model (one vector per layer) and by CLAP's audio encoder. Individuals or recordings are split 70 / 10 / 20 into fit, tune and held out; every score comes from the held-out part.</p>
+        <p><b>Best layer.</b> A ridge map is fitted from every layer of the audio model; the layer that works best on the tuning part is used for everything else.</p>
+        <p><b>Map: own clip found.</b> A map is fitted from the audio-model vector to the CLAP vector of the same window. 3,000 held-out windows are projected, and the number is how often a window's nearest CLAP vector among those 3,000 is its own (guessing: 0.03 %). Ridge is a free linear map; Procrustes only rotates and rescales, so it keeps the audio model's own geometry.</p>
+        <p><b>Labels from the embedding.</b> A linear classifier predicts the dataset's labels and is tested on unseen individuals or recordings; the number is its accuracy. "Audio model" trains it on the raw audio-model vectors, "CLAP" on CLAP's own vectors, "Mapped" on the projected vectors that are later matched to words. "Chance / majority" is one over the number of classes and the score of always answering the most common class; the second is the baseline to beat. If "Mapped" is below "Audio model", the projection lost label information.</p>
+        <p><b>NMI, 10 clusters.</b> The audio-model vectors are grouped into 10 clusters without labels. NMI compares cluster membership of held-out windows with their labels: 0 is unrelated, 1 is identical.</p>
+        <p><b>Coverage by words.</b> WordNet words are embedded by CLAP's text encoder as "the sound of {word}"; the 2,000 closest to the audio are the candidates. Each method picks 100 of them from the fit windows. For every held-out projected window the similarity to its nearest chosen word is taken, and the number is the average. "Facility location" picks words to maximise exactly this; "Source k-means" makes 100 clusters in the audio model's space and names each by its nearest word; "Hand-made" is a fixed hand-written list; "Random" is 100 random candidates, the floor. Coverage shows that words lie near the sounds, not that they mean what the animal means.</p>
+      </div></details>
+  </section>
+  <section>
+    <h2>What has to be computed, once for all runs</h2>
+    <p class="lead">Runs share embeddings: an entry several runs need is made once and then found in the store.</p>
+    <div class="panel scroll" id="work"></div>
+  </section>
+  <section>
+    <h2>Every run</h2>
+    <div class="panel" id="runs"></div>
+  </section>
+</main>
+<script>
+// Data: bridge.json, written by pipeline/alignment/scripts/bridge_plan.py publish and served by the fleet dashboard
+// app; the copy inlined below is the fallback so the page also opens from the folder. No external resources.
+window.BRIDGE = /*__BRIDGE_JSON__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pill = (s, text) => `<span class="pill s-${esc(s)}">${esc(text ?? s)}</span>`;
+const f3 = x => x == null ? "–" : Number(x).toFixed(3);
+const pct = x => x == null ? "–" : (100 * x).toFixed(1) + " %";
+const STATES = [["done", "in the store"], ["running", "a job is queued or running"], ["todo", "ready to submit"],
+                ["waiting", "needs an earlier step"], ["blocked", "needs a person"]];
+const FITS = {native: "model trained on this species or group", general: "multi-taxon model", control: "model of another group"};
+function ago(iso) {
+  const m = (Date.now() - new Date(iso).getTime()) / 60000;
+  return !isFinite(m) ? "?" : m < 90 ? Math.round(m) + " min ago" : m < 2880 ? (m / 60).toFixed(1) + " h ago" : Math.round(m / 1440) + " days ago";
+}
+const track = r => `<span class="track">${r.steps.map(s => `<i class="f-${esc(s.state)}" title="${esc(s.title + ": " + s.state)}"></i>`).join("")}</span>`;
+const firstOpen = r => r.steps.find(x => x.state !== "done");
+const rowKey = r => `${r.inputs.fit}|${r.inputs.test}|${r.inputs.window}|${r.inputs.rows}`;
+const dsName = i => i.fit === i.test ? i.fit : `${i.fit} → ${i.test}`;
+function shortWhy(s) {
+  const d = s.detail || "";
+  const m = d.match(/(\d+ parts finished; )?(\d+ running)?(, )?(\d+ queued)?/);
+  if (s.state === "running" && m && m[0]) return m[0].replace(/; $/, "");
+  if (/ready to submit/.test(d)) return "ready to submit";
+  if (/last job failed/.test(d)) return "last job failed";
+  return d.length > 34 ? d.slice(0, 32) + "…" : d;
+}
+function grid(d) {
+  const rows = [...new Set(d.runs.map(rowKey))], cols = [...new Set(d.runs.map(r => r.inputs.src))];
+  const body = rows.map(rk => {
+    const first = d.runs.find(r => rowKey(r) === rk).inputs;
+    const cells = cols.map(c => {
+      const r = d.runs.find(x => rowKey(x) === rk && x.inputs.src === c);
+      if (!r) return `<td><span class="muted">–</span></td>`;
+      const o = firstOpen(r);
+      const why = o ? `${o.title.replace(/^(\d) .*/, "step $1")} ${o.state}${o.detail ? ": " + shortWhy(o) : ""}` : "complete";
+      return `<td><button class="cell" data-run="${esc(r.run)}" title="${esc(r.run)}">${track(r)}<span class="why">${esc(why)}</span>
+        <span class="tag" title="${esc(FITS[r.inputs.fits] || "")}">${esc(r.inputs.fits)}</span></button></td>`;
+    }).join("");
+    return `<tr><th class="row"><span class="mono">${esc(dsName(first))}</span><small>${esc(first.window)} windows${first.rows === "calls" ? " with a call" : ""} · ${esc(first.animal)}</small></th>${cells}</tr>`;
+  }).join("");
+  $("grid").innerHTML = `<table><thead><tr><th>Recordings</th>${cols.map(c => `<th class="mono">${esc(c)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
+  $("grid").querySelectorAll(".cell").forEach(b => b.addEventListener("click", () => {
+    const el = document.querySelector(`details.run[data-run="${CSS.escape(b.dataset.run)}"]`);
+    if (el) { el.open = true; el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }
+  }));
+}
+const algo = (res, name) => res.table.find(t => t.algo === name) || {};
+function results(d) {
+  const done = d.runs.filter(r => r.result);
+  $("results-sec").hidden = !done.length;
+  if (!done.length) return;
+  const f = done[0].result.focus;
+  $("results-lead").innerHTML = `<b>Map</b>: does the mapped embedding find its own clip's CLAP embedding among 3,000 clips of individuals it was not fitted on (chance 0.03 %). `
+    + `<b>Labels from the embedding</b>: accuracy of a linear probe on individuals or recordings it has not seen. `
+    + `<b>Coverage</b>: mean similarity of a clip to its nearest chosen word, for ${done[0].result.k} words (prompt "${esc(f.prompt)}", candidates ${esc(f.cands)}, ${esc(f.y)} map).`;
+  const row = r => {
+    const x = r.result, i = r.inputs, src = Object.keys(x.probe).find(k => k.startsWith(i.src));
+    const km = Object.keys(x.source_clusters_nmi).sort((a, b) => a - b)[0];
+    return `<tr><td class="mono">${esc(dsName(i))}</td><td class="mono">${esc(i.src)} <span class="tag">${esc(i.fits)}</span></td>
+      <td class="num">${esc(x.best_layer)} / ${x.n_layers - 1 || 1}</td>
+      <td class="num">${pct(x.maps.ridge?.heldout_top1)}</td><td class="num">${pct(x.maps.procrustes?.heldout_top1)}</td>
+      <td class="num">${pct(x.probe[src]?.acc)}</td><td class="num">${pct(x.probe.clap?.acc)}</td><td class="num">${pct(x.probe.ridge?.acc)}</td>
+      <td class="num muted">${pct(x.chance)} / ${pct(x.majority)}</td>
+      <td class="num">${f3(x.source_clusters_nmi[km])}</td>
+      <td class="num">${f3(algo(x, "facility").coverage_test)}</td><td class="num">${f3(algo(x, "src_kmeans").coverage_test)}</td>
+      <td class="num">${f3(algo(x, "handmade").coverage_test)}</td><td class="num muted">${f3(algo(x, "random").coverage_test)}</td></tr>`;
+  };
+  $("results").innerHTML = `<table><thead>
+    <tr class="grp"><th colspan="3"></th><th colspan="2">Map: own clip found</th><th colspan="4">Labels from the embedding</th><th>Clusters</th><th colspan="4">Coverage by words</th></tr>
+    <tr><th>Recordings</th><th>Audio model</th><th class="num">Best layer</th><th class="num">Ridge</th><th class="num">Procrustes</th>
+        <th class="num">Audio model</th><th class="num">CLAP</th><th class="num">Mapped</th><th class="num">Chance / majority</th>
+        <th class="num">NMI, 10 clusters</th><th class="num">Facility location</th><th class="num">Source k-means</th><th class="num">Hand-made</th><th class="num">Random</th></tr>
+    </thead><tbody>${done.map(row).join("")}</tbody></table>`;
+}
+function work(d) {
+  const row = x => `<tr><td class="mono" style="white-space:nowrap">${esc(x.entry)}</td><td>${pill(x.state)}</td><td class="num">${x.runs}</td><td class="muted">${esc(x.detail)}</td></tr>`;
+  const part = (title, p) => { const xs = d.shared.filter(x => x.entry.startsWith(p)); return `<tr><th colspan="4">${title}: ${xs.length} entries (${xs.filter(x => x.state === "done").length} done)</th></tr>${xs.map(row).join("")}`; };
+  $("work").innerHTML = `<table><thead><tr><th>Store entry</th><th>State</th><th class="num">Runs that need it</th><th>What is happening</th></tr></thead><tbody>
+    ${part("Audio embeddings", "audio/")}${part("Word vocabularies (CLAP text tower)", "vocab/")}</tbody></table>`;
+}
+function resultBlock(r) {
+  const x = r.result;
+  if (!x) return "";
+  const maps = Object.entries(x.maps).map(([k, m]) => `<tr><td class="mono">${esc(k)}</td><td class="num">${f3(m.heldout_r2)}</td><td class="num">${pct(m.heldout_top1)}</td><td class="num">${pct(m.heldout_top10)}</td><td class="num">${pct(m.test_top1)}</td></tr>`).join("");
+  const probes = Object.entries(x.probe).map(([k, p]) => `<tr><td class="mono">${esc(k === "clap" ? "CLAP(x)" : k)}</td><td class="num">${pct(p.acc)}</td><td class="num">${pct(p.cv)}</td></tr>`).join("");
+  const bestCov = Math.max(...x.table.filter(t => !["all_candidates"].includes(t.algo)).map(t => t.coverage_test ?? 0));
+  const algos = x.table.map(t => `<tr><td class="mono">${esc(t.algo)}</td><td class="num">${esc(t.k)}</td><td class="num ${t.coverage_test === bestCov ? "best" : ""}">${f3(t.coverage_test)}</td><td class="num">${t.words_used ?? "–"}</td><td class="num">${f3(t.nmi)}</td><td class="num">${pct(t.probe_acc)}</td><td class="num">${t.stability == null ? "–" : pct(t.stability)}</td></tr>`).join("");
+  const clusters = x.words_src_kmeans.map(c => `<tr><td class="num">${esc(c.n)}</td><td><b>${esc(c.word)}</b> <span class="muted">· ${c.near.filter(w => w !== c.word).map(esc).join(", ")}</span></td><td>${c.top_label == null ? '<span class="muted">no labels</span>' : `${esc(c.top_label)} <span class="muted num">${pct(c.share)}</span>`}</td></tr>`).join("");
+  const labelled = x.classes.length > 0;
+  const scoredOn = labelled ? `scored on ${x.classes.length} classes (${x.classes.map(esc).join(", ")}), ${esc(x.n_probe[0])} + ${esc(x.n_probe[1])} labelled windows` : `the recordings have no labels, so only the map and the word coverage are measured`;
+  const probeBlock = labelled ? `<h3>Labels from the embeddings (linear probe; chance ${pct(x.chance)}, majority class ${pct(x.majority)})</h3><div class="scroll"><table><thead><tr><th>Embedding</th><th class="num">Unseen individuals or recordings</th><th class="num">Random folds</th></tr></thead><tbody>${probes}</tbody></table></div>` : "";
+  return `<p class="muted">Best layer ${esc(x.best_layer)} of ${x.n_layers} tried · ${esc(x.n_fit_windows)} windows of ${esc(x.n_fit_groups)} individuals or recordings · ${scoredOn}.</p>
+    <h3>Maps into the CLAP space</h3><div class="scroll"><table><thead><tr><th>Map</th><th class="num">R², unseen individuals</th><th class="num">Own clip found, top 1</th><th class="num">Top 10</th><th class="num">Top 1 on the scored recordings</th></tr></thead><tbody>${maps}</tbody></table></div>
+    ${probeBlock}
+    <h3>Word selection, ${x.k} words (prompt "${esc(x.focus.prompt)}", candidates ${esc(x.focus.cands)}, ${esc(x.focus.y)} map)</h3>
+    <div class="scroll"><table><thead><tr><th>Algorithm</th><th class="num">Words</th><th class="num">Coverage</th><th class="num">Words in use</th><th class="num">NMI of nearest word with labels</th><th class="num">Probe on word scores</th><th class="num">Same words from two halves of the data</th></tr></thead><tbody>${algos}</tbody></table></div>
+    <h3>Ten clusters of the audio model, named by their nearest words</h3><div class="scroll"><table><thead><tr><th class="num">Clips</th><th>Assigned word · next nearest</th><th>Most frequent label in the cluster</th></tr></thead><tbody>${clusters}</tbody></table></div>
+    <h3>First words chosen by facility location</h3><div class="words">${x.words_facility.map(w => `<span>${esc(w)}</span>`).join("")}</div>`;
+}
+function runCard(r) {
+  const o = firstOpen(r), i = r.inputs;
+  const inputs = `<table><tbody>
+    <tr><th>Recordings</th><td class="mono">${esc(dsName(i))} / ${esc(i.window)}${i.rows === "calls" ? " / windows with a call" : ""}</td></tr>
+    <tr><th>Audio model → target</th><td class="mono">${esc(i.src)} → ${esc(i.dst)} <span class="tag">${esc(i.fits)}: ${esc(FITS[i.fits] || "")}</span></td></tr>
+    <tr><th>Words</th><td class="mono">${esc(i.vocab)} (prompts ${esc(i.prompts.join(", "))}) · hand-made baseline ${esc(i.baseline_vocab)}</td></tr></tbody></table>`;
+  const steps = r.steps.map(s => `<div class="step"><span class="t">${esc(s.title)}</span><span><b class="num">${s.done}/${s.total}</b> ${pill(s.state)}</span><span class="d">${esc(s.detail || "")}</span></div>`).join("");
+  return `<details class="run" data-run="${esc(r.run)}"><summary><span class="mono">${esc(r.run)}</span>${track(r)}
+      <span>${pill(r.overall)} <span class="muted num">${esc(r.percent)} % · ${o ? esc(o.title.replace(/^(\d) .*/, "step $1") + " " + o.state) : "complete"}</span></span></summary>
+    <div class="body">${inputs}<div class="steps">${steps}</div>${resultBlock(r)}${r.log ? `<p class="muted mono">log ${esc(r.log)}</p>` : ""}</div></details>`;
+}
+function show(d) {
+  $("meta").innerHTML = `Snapshot of <b>${esc(d.generated.replace("T", " ").slice(0, 16))} UTC</b> (${esc(ago(d.generated))}) from ${esc(d.host)}, checkout <span class="mono">${esc(d.checkout.branch)} @ ${esc(d.checkout.head)}</span>. `
+    + `Not live: it changes when the plan is published. Slurm: ${d.slurm.running} jobs running, ${d.slurm.queued} queued.`;
+  $("summary").innerHTML = `<span><b>${d.summary.runs}</b>runs</span>` + ["done", "running", "todo", "blocked"].map(k => `<span><b>${d.summary[k] || 0}</b>${pill(k)}</span>`).join("");
+  $("legend").innerHTML = `<span>Steps in a track, left to right: ${d.steps.map(s => esc(s.title)).join(" · ")}</span>` + STATES.map(([s, t]) => `<span><i class="dot f-${s}"></i>${s}: ${t}</span>`).join("");
+  grid(d); results(d); work(d);
+  const rank = {blocked: 0, todo: 1, running: 2, done: 3};
+  $("runs").innerHTML = d.runs.slice().sort((a, b) => (rank[a.overall] ?? 9) - (rank[b.overall] ?? 9) || a.run.localeCompare(b.run)).map(runCard).join("");
+}
+const openRuns = () => new Set([...document.querySelectorAll("details.run[open]")].map(e => e.dataset.run));
+function render(d) {
+  const was = openRuns();
+  show(d);
+  document.querySelectorAll("details.run").forEach(e => { if (was.has(e.dataset.run)) e.open = true; });
+}
+const load = () => fetch("bridge.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render);
+if (window.BRIDGE) show(window.BRIDGE);
+if (location.protocol.startsWith("http")) {
+  load().catch(e => { if (!window.BRIDGE) $("meta").textContent = "Could not load bridge.json: " + e; });
+  setInterval(() => load().catch(() => {}), 120000);
+} else if (!window.BRIDGE) $("meta").textContent = "No snapshot in this page: run bridge_plan.py publish.";
+</script>

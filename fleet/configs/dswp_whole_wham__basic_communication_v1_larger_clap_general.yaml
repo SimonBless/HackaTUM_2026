@@ -1,0 +1,14 @@
+# Training only (2026-11-29): sperm-whale recordings (DSWP) embedded with WhAM, against the hand-made
+# "first contact" vocabulary basic_communication_v1 (200 words) embedded with the CLAP text tower.
+audio:
+  dataset: dswp
+  window: whole
+  model: wham
+  layer: last          # block 20 of 20; WhAM's authors embed with block 11
+text:
+  dataset: vocab       # species-independent lists (configs/bag_of_words/vocab/)
+  list: basic_communication_v1
+  model: larger_clap_general
+  layer: last
+validation: []         # no benchmark: the result is the stored projection
+note: "One training run asked for on 2026-11-29: WhAM audio, basic_communication_v1 text, no benchmarking."

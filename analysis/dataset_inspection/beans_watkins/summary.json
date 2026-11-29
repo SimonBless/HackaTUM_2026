@@ -1,0 +1,877 @@
+{
+ "dataset": "beans_watkins",
+ "source": {
+  "hf_repo": "DBD-research-group/beans_watkins",
+  "revision": "e57b7eb6e0868ceec03f75b31e6d7bac28dbd98a",
+  "licence": "not stated on HF card; Watkins MMSD 'best of' cuts are free for personal/academic use (WHOI) -- check before redistribution",
+  "local": "~/datasets/beans_watkins"
+ },
+ "schema": {
+  "split": "str",
+  "shard": "str",
+  "row_group": "int64",
+  "Unnamed: 0": "int64",
+  "label": "str",
+  "audio_path": "str",
+  "nbytes": "int64",
+  "duration_s": "float64",
+  "sr": "int64",
+  "channels": "int64",
+  "frames": "int64",
+  "fmt": "str",
+  "subtype": "str",
+  "decode_err": "float64",
+  "md5": "str"
+ },
+ "rows_total": 1898,
+ "rows_per_split": {
+  "test": 339,
+  "train": 1017,
+  "train_low": 203,
+  "valid": 339
+ },
+ "duration_all": {
+  "n": 1898,
+  "min": 0.0536865234375,
+  "p5": 0.5086468505859375,
+  "p25": 1.1346648034213684,
+  "median": 1.7274375,
+  "mean": 10.65555482281699,
+  "p75": 3.287451171875,
+  "p95": 35.17599999999998,
+  "max": 1260.0,
+  "total_hours": 5.61784529269629
+ },
+ "per_split": {
+  "test": {
+   "rows": 339,
+   "duration": {
+    "n": 339,
+    "min": 0.0536865234375,
+    "p5": 0.49354823092603395,
+    "p25": 1.0979125,
+    "median": 1.6862745098039216,
+    "mean": 11.958280030092796,
+    "p75": 2.9253,
+    "p95": 38.6325201342281,
+    "max": 1179.21537414966,
+    "total_hours": 1.126071369500405
+   }
+  },
+  "train": {
+   "rows": 1017,
+   "duration": {
+    "n": 1017,
+    "min": 0.065625,
+    "p5": 0.46912841796875,
+    "p25": 1.14686279296875,
+    "median": 1.7214521452145215,
+    "mean": 9.833385047995266,
+    "p75": 3.3323125,
+    "p95": 36.24199999999979,
+    "max": 1260.0,
+    "total_hours": 2.7779312760586627
+   }
+  },
+  "train_low": {
+   "rows": 203,
+   "duration": {
+    "n": 203,
+    "min": 0.12445068359375,
+    "p5": 0.59772216796875,
+    "p25": 1.1828587458745874,
+    "median": 1.89061279296875,
+    "mean": 12.647185957695099,
+    "p75": 3.654975,
+    "p95": 35.06500825082495,
+    "max": 1260.0,
+    "total_hours": 0.7131607637255848
+   }
+  },
+  "valid": {
+   "rows": 339,
+   "duration": {
+    "n": 339,
+    "min": 0.10078125,
+    "p5": 0.58282958984375,
+    "p25": 1.08998962541376,
+    "median": 1.67811279296875,
+    "mean": 10.626710266318286,
+    "p75": 3.2884140331841403,
+    "p95": 27.754455445544533,
+    "max": 1220.1006802721088,
+    "total_hours": 1.0006818834116387
+   }
+  }
+ },
+ "duration_unique_audio": {
+  "n": 1670,
+  "min": 0.0536865234375,
+  "p5": 0.5123302292021195,
+  "p25": 1.1371215820312501,
+  "median": 1.6999755859375,
+  "mean": 9.652952216737,
+  "p75": 3.206,
+  "p95": 32.59499999999999,
+  "max": 1260.0,
+  "total_hours": 4.477897278319665
+ },
+ "audio_format": {
+  "sample_rates": {
+   "600": 48,
+   "640": 8,
+   "1280": 19,
+   "5000": 11,
+   "5120": 53,
+   "8000": 5,
+   "10000": 70,
+   "10200": 18,
+   "10240": 92,
+   "14900": 77,
+   "16000": 13,
+   "18000": 6,
+   "20000": 70,
+   "20480": 18,
+   "21900": 29,
+   "30000": 60,
+   "40000": 42,
+   "40960": 53,
+   "41600": 7,
+   "42100": 1,
+   "43900": 24,
+   "44100": 6,
+   "55500": 15,
+   "60600": 198,
+   "80000": 254,
+   "81600": 111,
+   "81920": 517,
+   "148100": 9,
+   "160000": 4,
+   "166600": 60
+  },
+  "channels": {
+   "1": 1898
+  },
+  "container_subtype": {
+   "WAV/PCM_16": 1887,
+   "WAV/PCM_U8": 11
+  },
+  "n_decode_errors": 0,
+  "total_encoded_GB": 1.553481538,
+  "combos": [
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 600,
+    "channels": 1,
+    "n": 48
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 640,
+    "channels": 1,
+    "n": 8
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 1280,
+    "channels": 1,
+    "n": 19
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 5000,
+    "channels": 1,
+    "n": 11
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 5120,
+    "channels": 1,
+    "n": 53
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 8000,
+    "channels": 1,
+    "n": 5
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 10000,
+    "channels": 1,
+    "n": 70
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 10200,
+    "channels": 1,
+    "n": 18
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 10240,
+    "channels": 1,
+    "n": 92
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 14900,
+    "channels": 1,
+    "n": 77
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 16000,
+    "channels": 1,
+    "n": 13
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 18000,
+    "channels": 1,
+    "n": 6
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 20000,
+    "channels": 1,
+    "n": 70
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 20480,
+    "channels": 1,
+    "n": 18
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 21900,
+    "channels": 1,
+    "n": 29
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 30000,
+    "channels": 1,
+    "n": 60
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 40000,
+    "channels": 1,
+    "n": 42
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 40960,
+    "channels": 1,
+    "n": 53
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 41600,
+    "channels": 1,
+    "n": 7
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 42100,
+    "channels": 1,
+    "n": 1
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 43900,
+    "channels": 1,
+    "n": 24
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 44100,
+    "channels": 1,
+    "n": 6
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 55500,
+    "channels": 1,
+    "n": 15
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 60600,
+    "channels": 1,
+    "n": 198
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 80000,
+    "channels": 1,
+    "n": 254
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 81600,
+    "channels": 1,
+    "n": 111
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 81920,
+    "channels": 1,
+    "n": 506
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 148100,
+    "channels": 1,
+    "n": 9
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 160000,
+    "channels": 1,
+    "n": 4
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 166600,
+    "channels": 1,
+    "n": 60
+   },
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_U8",
+    "sr": 81920,
+    "channels": 1,
+    "n": 11
+   }
+  ]
+ },
+ "labels": {
+  "label_column": "label",
+  "n_classes": 31,
+  "per_class_min": 11,
+  "per_class_median": 62.0,
+  "per_class_max": 128,
+  "imbalance_max_over_min": 11.636363636363637,
+  "n_classes_ge20": 29,
+  "n_classes_ge100": 1,
+  "n_classes_ge1000": 0,
+  "counts": {
+   "Spinner_Dolphin": 128,
+   "Frasers_Dolphin": 97,
+   "Striped_Dolphin": 91,
+   "Sperm_Whale": 84,
+   "Long-Finned_Pilot_Whale": 78,
+   "Grampus,_Rissos_Dolphin": 75,
+   "Short-Finned_Pacific_Pilot_Whale": 75,
+   "Pantropical_Spotted_Dolphin": 74,
+   "Humpback_Whale": 72,
+   "Clymene_Dolphin": 71,
+   "Melon_Headed_Whale": 70,
+   "Bowhead_Whale": 67,
+   "False_Killer_Whale": 66,
+   "Atlantic_Spotted_Dolphin": 65,
+   "White-beaked_Dolphin": 64,
+   "White-sided_Dolphin": 62,
+   "Northern_Right_Whale": 60,
+   "Common_Dolphin": 58,
+   "Beluga,_White_Whale": 56,
+   "Narwhal": 56,
+   "Fin,_Finback_Whale": 56,
+   "Ross_Seal": 56,
+   "Rough-Toothed_Dolphin": 56,
+   "Harp_Seal": 53,
+   "Walrus": 43,
+   "Bearded_Seal": 41,
+   "Killer_Whale": 39,
+   "Southern_Right_Whale": 28,
+   "Bottlenose_Dolphin": 27,
+   "Minke_Whale": 19,
+   "Leopard_Seal": 11
+  },
+  "counts_by_split": {
+   "Spinner_Dolphin": {
+    "test": 22,
+    "train": 69,
+    "train_low": 14,
+    "valid": 23
+   },
+   "Frasers_Dolphin": {
+    "test": 17,
+    "train": 52,
+    "train_low": 10,
+    "valid": 18
+   },
+   "Striped_Dolphin": {
+    "test": 16,
+    "train": 49,
+    "train_low": 10,
+    "valid": 16
+   },
+   "Sperm_Whale": {
+    "test": 15,
+    "train": 45,
+    "train_low": 9,
+    "valid": 15
+   },
+   "Long-Finned_Pilot_Whale": {
+    "test": 14,
+    "train": 42,
+    "train_low": 8,
+    "valid": 14
+   },
+   "Grampus,_Rissos_Dolphin": {
+    "test": 14,
+    "train": 40,
+    "train_low": 8,
+    "valid": 13
+   },
+   "Short-Finned_Pacific_Pilot_Whale": {
+    "test": 14,
+    "train": 40,
+    "train_low": 8,
+    "valid": 13
+   },
+   "Pantropical_Spotted_Dolphin": {
+    "test": 13,
+    "train": 40,
+    "train_low": 8,
+    "valid": 13
+   },
+   "Humpback_Whale": {
+    "test": 13,
+    "train": 38,
+    "train_low": 8,
+    "valid": 13
+   },
+   "Clymene_Dolphin": {
+    "test": 13,
+    "train": 38,
+    "train_low": 8,
+    "valid": 12
+   },
+   "Melon_Headed_Whale": {
+    "test": 12,
+    "train": 38,
+    "train_low": 7,
+    "valid": 13
+   },
+   "Bowhead_Whale": {
+    "test": 12,
+    "train": 36,
+    "train_low": 7,
+    "valid": 12
+   },
+   "False_Killer_Whale": {
+    "test": 12,
+    "train": 35,
+    "train_low": 7,
+    "valid": 12
+   },
+   "Atlantic_Spotted_Dolphin": {
+    "test": 11,
+    "train": 35,
+    "train_low": 7,
+    "valid": 12
+   },
+   "White-beaked_Dolphin": {
+    "test": 12,
+    "train": 34,
+    "train_low": 7,
+    "valid": 11
+   },
+   "White-sided_Dolphin": {
+    "test": 11,
+    "train": 33,
+    "train_low": 7,
+    "valid": 11
+   },
+   "Northern_Right_Whale": {
+    "test": 11,
+    "train": 32,
+    "train_low": 6,
+    "valid": 11
+   },
+   "Common_Dolphin": {
+    "test": 11,
+    "train": 31,
+    "train_low": 6,
+    "valid": 10
+   },
+   "Beluga,_White_Whale": {
+    "test": 10,
+    "train": 30,
+    "train_low": 6,
+    "valid": 10
+   },
+   "Narwhal": {
+    "test": 10,
+    "train": 30,
+    "train_low": 6,
+    "valid": 10
+   },
+   "Fin,_Finback_Whale": {
+    "test": 10,
+    "train": 30,
+    "train_low": 6,
+    "valid": 10
+   },
+   "Ross_Seal": {
+    "test": 10,
+    "train": 30,
+    "train_low": 6,
+    "valid": 10
+   },
+   "Rough-Toothed_Dolphin": {
+    "test": 10,
+    "train": 30,
+    "train_low": 6,
+    "valid": 10
+   },
+   "Harp_Seal": {
+    "test": 10,
+    "train": 28,
+    "train_low": 6,
+    "valid": 9
+   },
+   "Walrus": {
+    "test": 7,
+    "train": 23,
+    "train_low": 5,
+    "valid": 8
+   },
+   "Bearded_Seal": {
+    "test": 8,
+    "train": 22,
+    "train_low": 4,
+    "valid": 7
+   },
+   "Killer_Whale": {
+    "test": 7,
+    "train": 21,
+    "train_low": 4,
+    "valid": 7
+   },
+   "Southern_Right_Whale": {
+    "test": 5,
+    "train": 15,
+    "train_low": 3,
+    "valid": 5
+   },
+   "Bottlenose_Dolphin": {
+    "test": 4,
+    "train": 15,
+    "train_low": 3,
+    "valid": 5
+   },
+   "Minke_Whale": {
+    "test": 3,
+    "train": 10,
+    "train_low": 2,
+    "valid": 4
+   },
+   "Leopard_Seal": {
+    "test": 2,
+    "train": 6,
+    "train_low": 1,
+    "valid": 2
+   }
+  },
+  "n_classes_by_split": {
+   "test": 31,
+   "train": 31,
+   "train_low": 31,
+   "valid": 31
+  }
+ },
+ "class_extra": {
+  "Spinner_Dolphin": {
+   "sci_name(annot.)": "Stenella longirostris",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.41,
+   "sample_rates": "60600,80000,81920"
+  },
+  "Frasers_Dolphin": {
+   "sci_name(annot.)": "Lagenodelphis hosei",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.89,
+   "sample_rates": "60600,81920"
+  },
+  "Striped_Dolphin": {
+   "sci_name(annot.)": "Stenella coeruleoalba",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.35,
+   "sample_rates": "60600,81600,81920,166600"
+  },
+  "Sperm_Whale": {
+   "sci_name(annot.)": "Physeter macrocephalus",
+   "group(annot.)": "Odontoceti/Physeteridae",
+   "median_dur_s": 2.83,
+   "sample_rates": "40000,40960,44100,60600,81600,81920,160000"
+  },
+  "Long-Finned_Pilot_Whale": {
+   "sci_name(annot.)": "Globicephala melas",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.37,
+   "sample_rates": "30000,60600,80000,81600,81920"
+  },
+  "Grampus,_Rissos_Dolphin": {
+   "sci_name(annot.)": "Grampus griseus",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 0.59,
+   "sample_rates": "30000,40000,40960,81920"
+  },
+  "Short-Finned_Pacific_Pilot_Whale": {
+   "sci_name(annot.)": "Globicephala macrorhynchus",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.42,
+   "sample_rates": "30000,40000,40960,44100,60600,80000"
+  },
+  "Pantropical_Spotted_Dolphin": {
+   "sci_name(annot.)": "Stenella attenuata",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.05,
+   "sample_rates": "40960,55500,60600,80000,81920,148100"
+  },
+  "Humpback_Whale": {
+   "sci_name(annot.)": "Megaptera novaeangliae",
+   "group(annot.)": "Mysticeti/Balaenopteridae",
+   "median_dur_s": 11.2,
+   "sample_rates": "5120,10240,14900"
+  },
+  "Clymene_Dolphin": {
+   "sci_name(annot.)": "Stenella clymene",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 2.01,
+   "sample_rates": "41600,42100,43900,60600,81920,166600"
+  },
+  "Melon_Headed_Whale": {
+   "sci_name(annot.)": "Peponocephala electra",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 0.85,
+   "sample_rates": "60600,81920"
+  },
+  "Bowhead_Whale": {
+   "sci_name(annot.)": "Balaena mysticetus",
+   "group(annot.)": "Mysticeti/Balaenidae",
+   "median_dur_s": 4.08,
+   "sample_rates": "10000,10240"
+  },
+  "False_Killer_Whale": {
+   "sci_name(annot.)": "Pseudorca crassidens",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 0.88,
+   "sample_rates": "30000,80000,81920"
+  },
+  "Atlantic_Spotted_Dolphin": {
+   "sci_name(annot.)": "Stenella frontalis",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.46,
+   "sample_rates": "43900,60600,80000"
+  },
+  "White-beaked_Dolphin": {
+   "sci_name(annot.)": "Lagenorhynchus albirostris",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 2.34,
+   "sample_rates": "60600,80000"
+  },
+  "White-sided_Dolphin": {
+   "sci_name(annot.)": "Lagenorhynchus acutus",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 2.18,
+   "sample_rates": "60600,80000,81920,148100,166600"
+  },
+  "Northern_Right_Whale": {
+   "sci_name(annot.)": "Eubalaena glacialis",
+   "group(annot.)": "Mysticeti/Balaenidae",
+   "median_dur_s": 2.16,
+   "sample_rates": "5120,8000,10000,10200,14900,20480"
+  },
+  "Common_Dolphin": {
+   "sci_name(annot.)": "Delphinus delphis",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.85,
+   "sample_rates": "43900,60600,81600,81920"
+  },
+  "Beluga,_White_Whale": {
+   "sci_name(annot.)": "Delphinapterus leucas",
+   "group(annot.)": "Odontoceti/Monodontidae",
+   "median_dur_s": 2.04,
+   "sample_rates": "10240,16000,20000,30000,40000,40960,80000,81920"
+  },
+  "Narwhal": {
+   "sci_name(annot.)": "Monodon monoceros",
+   "group(annot.)": "Odontoceti/Monodontidae",
+   "median_dur_s": 1.42,
+   "sample_rates": "60600,81920"
+  },
+  "Fin,_Finback_Whale": {
+   "sci_name(annot.)": "Balaenoptera physalus",
+   "group(annot.)": "Mysticeti/Balaenopteridae",
+   "median_dur_s": 43.85,
+   "sample_rates": "600,640"
+  },
+  "Ross_Seal": {
+   "sci_name(annot.)": "Ommatophoca rossii",
+   "group(annot.)": "Pinnipedia/Phocidae",
+   "median_dur_s": 3.11,
+   "sample_rates": "16000,20000,30000"
+  },
+  "Rough-Toothed_Dolphin": {
+   "sci_name(annot.)": "Steno bredanensis",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.29,
+   "sample_rates": "81920"
+  },
+  "Harp_Seal": {
+   "sci_name(annot.)": "Pagophilus groenlandicus",
+   "group(annot.)": "Pinnipedia/Phocidae",
+   "median_dur_s": 1.42,
+   "sample_rates": "10240,43900"
+  },
+  "Walrus": {
+   "sci_name(annot.)": "Odobenus rosmarus",
+   "group(annot.)": "Pinnipedia/Odobenidae",
+   "median_dur_s": 4.24,
+   "sample_rates": "5120,10240,20000,20480,30000,40960"
+  },
+  "Bearded_Seal": {
+   "sci_name(annot.)": "Erignathus barbatus",
+   "group(annot.)": "Pinnipedia/Phocidae",
+   "median_dur_s": 2.84,
+   "sample_rates": "5120,10240,18000,20480,30000"
+  },
+  "Killer_Whale": {
+   "sci_name(annot.)": "Orcinus orca",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 2.09,
+   "sample_rates": "20480,21900,40960"
+  },
+  "Southern_Right_Whale": {
+   "sci_name(annot.)": "Eubalaena australis",
+   "group(annot.)": "Mysticeti/Balaenidae",
+   "median_dur_s": 1.76,
+   "sample_rates": "5120"
+  },
+  "Bottlenose_Dolphin": {
+   "sci_name(annot.)": "Tursiops truncatus",
+   "group(annot.)": "Odontoceti/Delphinidae",
+   "median_dur_s": 1.3,
+   "sample_rates": "30000,60600,81920"
+  },
+  "Minke_Whale": {
+   "sci_name(annot.)": "Balaenoptera acutorostrata",
+   "group(annot.)": "Mysticeti/Balaenopteridae",
+   "median_dur_s": 1.34,
+   "sample_rates": "1280"
+  },
+  "Leopard_Seal": {
+   "sci_name(annot.)": "Hydrurga leptonyx",
+   "group(annot.)": "Pinnipedia/Phocidae",
+   "median_dur_s": 5.17,
+   "sample_rates": "5000"
+  }
+ },
+ "labels_missing_sci_annotation": [],
+ "groups_annotated": {
+  "Odontoceti": 20,
+  "Mysticeti": 6,
+  "Pinnipedia": 5
+ },
+ "duplicates": {
+  "n_rows": 1898,
+  "n_unique_audio": 1670,
+  "dup_groups_by_split_combo": {
+   "train+train_low": 197,
+   "test+train": 7,
+   "train+train+train_low": 4,
+   "train+train": 4,
+   "valid+valid": 3,
+   "train+valid": 3,
+   "test+test": 1,
+   "test+valid": 1,
+   "train+train_low+valid": 1,
+   "test+train+train_low": 1
+  },
+  "n_audio_with_conflicting_labels": 25,
+  "conflicting_label_pairs": {
+   "Bearded_Seal | Bowhead_Whale": 10,
+   "Melon_Headed_Whale | Sperm_Whale": 7,
+   "Long-Finned_Pilot_Whale | Sperm_Whale": 5,
+   "Short-Finned_Pacific_Pilot_Whale | Sperm_Whale": 2,
+   "Pantropical_Spotted_Dolphin | Sperm_Whale": 1
+  }
+ },
+ "split_overlap": [
+  {
+   "pair": "train_low/train",
+   "n_a": 203,
+   "n_b": 1009,
+   "shared_unique_audio": 203
+  },
+  {
+   "pair": "train/valid",
+   "n_a": 1009,
+   "n_b": 336,
+   "shared_unique_audio": 4
+  },
+  {
+   "pair": "train/test",
+   "n_a": 1009,
+   "n_b": 338,
+   "shared_unique_audio": 8
+  },
+  {
+   "pair": "valid/test",
+   "n_a": 336,
+   "n_b": 338,
+   "shared_unique_audio": 1
+  }
+ ],
+ "unnamed0": {
+  "n_unique": 1695,
+  "note": "original BEANS row index; train_low rows reuse train indices"
+ },
+ "sample_rate_shortcut": {
+  "majority_label_accuracy_from_sr": 0.42992623814541625,
+  "chance_majority_class": 0.06743940990516333,
+  "n_distinct_sr": 30,
+  "note": "accuracy of predicting the species from the WAV sample rate alone (all rows)"
+ },
+ "text_fields": [
+  "label: English common name (underscores, some with synonyms e.g. 'Grampus,_Rissos_Dolphin')",
+  "path: Watkins cut filename (e.g. 8300604C.wav) -- no call-type / behaviour info"
+ ]
+}

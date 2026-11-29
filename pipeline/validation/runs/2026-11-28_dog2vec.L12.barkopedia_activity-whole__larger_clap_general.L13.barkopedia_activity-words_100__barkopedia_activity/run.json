@@ -1,0 +1,71 @@
+{
+ "command": "~/miniconda3/envs/hk-align/bin/python pipeline/validation/scripts/validate.py --projection dog2vec.L12.barkopedia_activity-whole__larger_clap_general.L13.barkopedia_activity-words_100 --benchmark barkopedia_activity",
+ "git_commit": "607d375bbe67fb5abba6071ed0e941a47a0a6585",
+ "finished": "2026-11-28T21:13:42+00:00",
+ "agent": "barkopedia_activity_whol-f596",
+ "projection_dir": "~/alignments/dog2vec.L12.barkopedia_activity-whole__larger_clap_general.L13.barkopedia_activity-words_100",
+ "output": "~/embeddings/validation/dog2vec.L12.barkopedia_activity-whole__larger_clap_general.L13.barkopedia_activity-words_100/barkopedia_activity",
+ "seeds": [
+  576165995,
+  734796314,
+  839703249,
+  2197670066,
+  2584932063
+ ],
+ "slurm_job_id": null,
+ "state": "done",
+ "summary": {
+  "projection": "dog2vec.L12.barkopedia_activity-whole__larger_clap_general.L13.barkopedia_activity-words_100",
+  "benchmark": "barkopedia_activity",
+  "seeds": [
+   576165995,
+   734796314,
+   839703249,
+   2197670066,
+   2584932063
+  ],
+  "written": "2026-11-28T21:13:42+00:00",
+  "modes": {
+   "whole": {
+    "chance_top1": 0.125,
+    "chance_top5": 0.625,
+    "n_scored": 4000,
+    "n_recordings": 4000,
+    "n_classes": 8,
+    "in_fit_share": 1.0,
+    "n_seeds": 5,
+    "top1": {
+     "mean": 0.10495000000000002,
+     "std": 0.003997655562951864,
+     "per_seed": [
+      0.10525,
+      0.099,
+      0.10475,
+      0.11025,
+      0.1055
+     ]
+    },
+    "top5": {
+     "mean": 0.58055,
+     "std": 0.01985997860018988,
+     "per_seed": [
+      0.55925,
+      0.59275,
+      0.59475,
+      0.5975,
+      0.5585
+     ]
+    },
+    "control_top1": 0.12495500000000001,
+    "control_top1_std": 0.009907349004761888,
+    "p_top1_per_seed": [
+     0.9504950495049505,
+     0.9900990099009901,
+     0.9801980198019802,
+     0.9207920792079208,
+     0.9900990099009901
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,33 @@
+# Text encoders (Qwen3-Embedding) + CLAP / CLAP2 text and audio towers.
+# Separate env because transformers 5.x clashes with the audio env.
+# CLAP2: the HF `Clap2Model` (config says transformers 5.23.0.dev0) is NOT in any transformers release or main
+# (only in the unmerged PR huggingface/transformers#50661), so CLAP2 runs via open_clip_torch (model card code)
+# from the open_clip_model.safetensors in the same checkpoint folders.
+# Create (use a private pkgs cache; the shared one got corrupted by parallel creates):
+#   CONDA_PKGS_DIRS=<own dir> conda env create -f environments/hk-text.yml
+#   conda activate hk-text && PYTHONNOUSERSITE=1 pip install -e .
+# Note: if ~/.local has packages, use PYTHONNOUSERSITE=1 for pip so deps (e.g. wcwidth) land in the env.
+name: hk-text
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - numpy
+  - pandas
+  - pyarrow
+  - pyyaml
+  - scipy
+  - pysoundfile
+  - tqdm
+  - pytest
+  - pip:
+      - torch==2.15.0
+      - transformers==5.24.1
+      - accelerate
+      - safetensors
+      - bitsandbytes
+      - open_clip_torch==4.2.2
+      - wordfreq==3.1.1        # vocab wordfreq_en50k (embed_vocab.py)
+      - tiktoken
+      - wcwidth

@@ -1,0 +1,58 @@
+# What the embedding store should contain. scripts/status.py compares this with what exists on disk.
+# Order = priority (top first). A model with `wrapper: false` has weights but no encoder wrapper yet;
+# `postponed: true` = not submitted for now (shown as postponed on the status page);
+# `run_on_postponed: true` = this model also runs on postponed datasets (after the core ones: they come last in the list).
+# `env`: an env name under HK_ENV_ROOT, or an absolute env path; `extra_path`: prepended to PYTHONPATH for that model;
+# `gpu_mem`: minimum GPU memory in GB (default: any Turing-or-newer card).
+windows: [whole, 1s, 5s, 10s]
+
+models:
+  # CORE (focus 2026-11-28 17:45): run where it makes sense on the core datasets
+  - {name: clap2_large,    env: hk-text,  group: text-trained, gpu_mem: 24, run_on_postponed: true}  # ALL datasets (core first, additional ones later at lowest priority); needed for the animal-sound filter; > 30 s as 30 s chunks
+  - {name: perch_v2,       env: hk-perch, group: bird, framework: tensorflow, datasets: [zebra_finch, meerkat, dolphinfree, egyptian_fruit_bat]}  # multi-taxa; out-of-training baseline for bats
+  - {name: birdmae_huge,   env: hk-audio, group: bird, datasets: [zebra_finch, meerkat, dolphinfree, egyptian_fruit_bat]}  # all 4 core datasets (user 2026-11-28)
+  - {name: animal2vec,     env: hk-a2v,   group: general, gpu_mem: 48, datasets: [zebra_finch, meerkat, dolphinfree, egyptian_fruit_bat]}  # all 4 core datasets; pretrained on MeerKAT
+  - {name: dolph2vec,      env: hk-audio, group: species, datasets: [dolphinfree]}         # dolphin model -> dolphin dataset
+  # ADDITIONAL (postponed for now): finished runs stay, nothing new is submitted; delete `postponed` to resume
+  - {name: aves_bio,       env: hk-audio, group: general, postponed: true}
+  - {name: beats,          env: hk-audio, group: general, gpu_mem: 48, postponed: true}
+  - {name: eat_all,        env: ~/miniconda3/envs/hk-eat, extra_path: ~/miniconda3/overlays/hk-eat, group: general, postponed: true}
+  - {name: eat_all_ft_meerkat, env: ~/miniconda3/envs/hk-eat, extra_path: ~/miniconda3/overlays/hk-eat, group: species, datasets: [meerkat], postponed: true}
+  - {name: aves2_sl_beats, env: hk-audio, group: general, postponed: true}
+  - {name: birdmae_base,   env: hk-audio, group: bird, postponed: true}
+  - {name: birdmae_large,  env: hk-audio, group: bird, postponed: true}
+  - {name: birdaves_large, env: hk-audio, group: bird, postponed: true}
+  - {name: biolingual,     env: hk-text,  group: text-trained, postponed: true}
+  - {name: dog2vec,        env: hk-audio, group: species, datasets: [barkopedia_activity, animal_sounds], postponed: true}
+
+# window-level annotations computed from a finished model (CPU Slurm job `ann_<name>_<dataset>`, submitted by
+# submit_plan.py when `model` is done for a (dataset, window) and annotations/<name>.parquet is missing)
+annotations:
+  - {name: animal_clap2l, model: clap2_large, env: hk-text, script: annotate_animal.py}
+
+# webdatasets in priority order; `status: pending` = downloaded but no converter yet,
+# `status: postponed` = bonus for now (finished runs stay, nothing new is submitted)
+datasets:
+  # CORE, in priority order
+  - zebra_finch
+  - meerkat            # biggest (384,592 clips; 3.85M 1 s windows), run in parts (a teammate's feeder)
+  - dolphinfree
+  - egyptian_fruit_bat
+  # ADDITIONAL (postponed for now)
+  - {name: catmeows, status: postponed}
+  - {name: soundwel, status: postponed}
+  - {name: goat_bleatings, status: postponed}
+  - {name: barkopedia_activity, status: postponed}
+  - {name: beans_next_t2_behavior, status: postponed}
+  - {name: animal_sounds, status: postponed}
+  - {name: watkins, status: postponed}
+  - {name: inat_mini, status: postponed}
+  - {name: humbugdb, status: postponed}
+  - {name: esc50, status: postponed}
+  - {name: urbansound8k, status: postponed}
+
+# runs held back on purpose (status "held: <reason>" in the status page); remove an entry to release it
+# datasets that only the Slurm feeder runs (in parts), never the workstation runner
+cluster_only: [meerkat]
+
+hold: []   # e.g. - {dataset: meerkat, windows: [1s], reason: "..."}

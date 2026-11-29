@@ -1,0 +1,51 @@
+# Captions for the window-level "does this window contain an animal sound?" score (annotation `animal_clap2l`,
+# scripts/annotate_animal.py, audio_pipeline/animal.py). Scored with the CLAP2-Large text tower against the projected
+# clap2_large audio embeddings.
+#
+# Style follows the CLAP2 model card: short full sentences like the training captions, several per class, no bare
+# labels, no negations. The two classes get equal prior weight however many captions each has.
+#
+# Changing any caption changes the hash written to annotations/animal_clap2l.json; bump `version` too and rerun
+# annotate_animal.py --overwrite so all windows use the same captions.
+version: 2   # v2: + human non-speech sounds, siren, power tools (v1 scored crying/laughing/snoring and sirens as animal on ESC-50)
+name: animal_clap2l
+model: clap2_large
+
+animal:
+  - An animal makes a vocalization.
+  - An animal calls repeatedly.
+  - A bird is singing.
+  - Birds are chirping and tweeting.
+  - A dog is barking.
+  - A cat meows.
+  - A mammal makes grunting and squeaking sounds.
+  - Insects are chirping.
+  - A mosquito is buzzing.
+  - A frog is croaking.
+  - Whales or dolphins whistle and click underwater.
+  - Bats make high-pitched echolocation calls.
+  - A pig is grunting.
+  - A goat is bleating.
+  - A small animal squeaks and chatters.
+  - A monkey is screeching.
+
+non_animal:
+  - Background noise is heard.
+  - A recording of static noise.
+  - Silence with faint hiss.
+  - Wind is blowing into the microphone.
+  - Rain is falling.
+  - Water is flowing and waves are crashing.
+  - A car engine runs and traffic passes by.
+  - Someone handles the microphone and it rustles.
+  - A man is speaking.
+  - Music is playing.
+  - Machinery hums and clanks.
+  - Footsteps and doors in a room.
+  - A low electrical hum.
+  - Electronic beeps.
+  - A baby is crying.
+  - People are laughing and coughing.
+  - A person is snoring and breathing heavily.
+  - A siren wails.
+  - A chainsaw or power tool is running.

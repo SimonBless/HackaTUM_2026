@@ -1,0 +1,71 @@
+{
+ "command": "~/miniconda3/envs/hk-align/bin/python pipeline/validation/scripts/validate.py --projection birdmae_large.L24.zebra_finch-whole__qwen3_8b_mean.L36.zebra_finch-labels --benchmark meerkat_call_types",
+ "git_commit": "607d375bbe67fb5abba6071ed0e941a47a0a6585",
+ "finished": "2026-11-28T18:10:04+00:00",
+ "agent": "a teammate-validation-build",
+ "projection_dir": "~/alignments/birdmae_large.L24.zebra_finch-whole__qwen3_8b_mean.L36.zebra_finch-labels",
+ "output": "~/embeddings/validation/birdmae_large.L24.zebra_finch-whole__qwen3_8b_mean.L36.zebra_finch-labels/meerkat_call_types",
+ "seeds": [
+  576165995,
+  734796314,
+  839703249,
+  2197670066,
+  2584932063
+ ],
+ "slurm_job_id": null,
+ "state": "done",
+ "summary": {
+  "projection": "birdmae_large.L24.zebra_finch-whole__qwen3_8b_mean.L36.zebra_finch-labels",
+  "benchmark": "meerkat_call_types",
+  "seeds": [
+   576165995,
+   734796314,
+   839703249,
+   2197670066,
+   2584932063
+  ],
+  "written": "2026-11-28T18:10:04+00:00",
+  "modes": {
+   "whole": {
+    "chance_top1": 0.14285714285714285,
+    "chance_top5": 0.7142857142857143,
+    "n_scored": 735,
+    "n_recordings": 735,
+    "n_classes": 7,
+    "in_fit_share": 0.0,
+    "n_seeds": 5,
+    "top1": {
+     "mean": 0.1548299319727891,
+     "std": 0.016422619730075003,
+     "per_seed": [
+      0.14285714285714285,
+      0.17142857142857143,
+      0.14285714285714285,
+      0.17414965986394557,
+      0.14285714285714285
+     ]
+    },
+    "top5": {
+     "mean": 0.7077551020408164,
+     "std": 0.011680095799365865,
+     "per_seed": [
+      0.7142857142857143,
+      0.710204081632653,
+      0.7129251700680272,
+      0.6870748299319728,
+      0.7142857142857143
+     ]
+    },
+    "control_top1": 0.14331428571428567,
+    "control_top1_std": 0.016125519089027412,
+    "p_top1_per_seed": [
+     0.7623762376237624,
+     0.0594059405940594,
+     0.6633663366336634,
+     0.0297029702970297,
+     0.693069306930693
+    ]
+   }
+  }
+ }
+}

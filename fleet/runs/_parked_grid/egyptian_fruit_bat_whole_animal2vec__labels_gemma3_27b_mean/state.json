@@ -1,0 +1,125 @@
+{
+ "run": "egyptian_fruit_bat_whole_animal2vec__labels_gemma3_27b_mean",
+ "config": "fleet/configs/egyptian_fruit_bat_whole_animal2vec__labels_gemma3_27b_mean.yaml",
+ "updated": "2026-11-28T19:10:21+00:00",
+ "agent": null,
+ "blockers": [],
+ "steps": {
+  "audio": {
+   "state": "todo",
+   "items": [
+    {
+     "entry": "audio/egyptian_fruit_bat/whole/animal2vec",
+     "state": "todo",
+     "detail": "87,986 recordings/windows: too large for one job, an audio feeder has to embed it in parts"
+    }
+   ],
+   "actions": [
+    {
+     "what": "egyptian_fruit_bat x animal2vec {'whole': 87986}: too large for one job. Only the audio feeder embeds it (in parts)",
+     "commands": [
+      "tail -8 ~/embeddings/coordination/NOTES.md; cat ~/embeddings/coordination/assignments.yaml     # whose scope is egyptian_fruit_bat x animal2vec?",
+      "# yours: PYTHONPATH=src:pipeline/audio $HK_PY_AUDIO -s -P pipeline/audio/scripts/submit_plan.py --run 2026-11-28_embed-grid --datasets egyptian_fruit_bat --models animal2vec",
+      "# another user's: add one line to ~/embeddings/coordination/NOTES.md asking for it, then wait (fleet run shows it as running once their feeder queued it)"
+     ]
+    }
+   ],
+   "detail": "87,986 recordings/windows: too large for one job, an audio feeder has to embed it in parts",
+   "progress": [
+    0,
+    1
+   ]
+  },
+  "text": {
+   "state": "todo",
+   "items": [
+    {
+     "entry": "text/egyptian_fruit_bat/labels/gemma3_27b_mean",
+     "state": "todo",
+     "detail": ""
+    }
+   ],
+   "actions": [
+    {
+     "what": "embed the bags of words with gemma3_27b_mean: one job that loads the model once and embeds every dataset's lists (finished ones are skipped), so it serves all runs with this text model",
+     "commands": [
+      "git -C ~/HackaTUM2026 status --short -- src slurm pipeline/preprocessing configs; git -C ~/HackaTUM2026 log --oneline -1     # must be clean, on main",
+      "fleet claim text/gemma3_27b_mean --run egyptian_fruit_bat_whole_animal2vec__labels_gemma3_27b_mean     # exit 3: another run is on it, wait",
+      "sbatch --test-only fleet/runs/egyptian_fruit_bat_whole_animal2vec__labels_gemma3_27b_mean/sbatch/text_gemma3_27b_mean.sbatch && sbatch --parsable fleet/runs/egyptian_fruit_bat_whole_animal2vec__labels_gemma3_27b_mean/sbatch/text_gemma3_27b_mean.sbatch",
+      "fleet log egyptian_fruit_bat_whole_animal2vec__labels_gemma3_27b_mean 'submitted text_gemma3_27b_mean' --step text --jobs <id>",
+      "# when it finished: fleet unclaim text/gemma3_27b_mean"
+     ]
+    }
+   ],
+   "detail": "",
+   "progress": [
+    0,
+    1
+   ]
+  },
+  "align": {
+   "state": "waiting",
+   "detail": "needs the audio and text embeddings of steps 1 and 2",
+   "items": [],
+   "actions": [],
+   "name": null,
+   "progress": [
+    0,
+    5
+   ]
+  },
+  "validate": {
+   "state": "todo",
+   "detail": "scoring needs the stored alignment of step 3; the benchmarks' audio (embedded with this run's audio model) can be made meanwhile",
+   "items": [
+    {
+     "entry": "needs audio/egyptian_fruit_bat/whole/animal2vec",
+     "state": "todo",
+     "detail": "87,986 recordings/windows: too large for one job, an audio feeder has to embed it in parts"
+    }
+   ],
+   "actions": [
+    {
+     "what": "egyptian_fruit_bat x animal2vec {'whole': 87986}: too large for one job. Only the audio feeder embeds it (in parts)",
+     "commands": [
+      "tail -8 ~/embeddings/coordination/NOTES.md; cat ~/embeddings/coordination/assignments.yaml     # whose scope is egyptian_fruit_bat x animal2vec?",
+      "# yours: PYTHONPATH=src:pipeline/audio $HK_PY_AUDIO -s -P pipeline/audio/scripts/submit_plan.py --run 2026-11-28_embed-grid --datasets egyptian_fruit_bat --models animal2vec",
+      "# another user's: add one line to ~/embeddings/coordination/NOTES.md asking for it, then wait (fleet run shows it as running once their feeder queued it)"
+     ]
+    }
+   ],
+   "progress": [
+    0,
+    1
+   ]
+  }
+ },
+ "inputs": {
+  "audio": {
+   "datasets": [
+    "egyptian_fruit_bat"
+   ],
+   "unit": "whole",
+   "model": "animal2vec",
+   "layer": "last"
+  },
+  "text": {
+   "datasets": [
+    "egyptian_fruit_bat"
+   ],
+   "unit": "labels",
+   "model": "gemma3_27b_mean",
+   "layer": "last",
+   "spec": "gemma3_27b_mean",
+   "pooling": null
+  },
+  "validation": [
+   "egyptian_fruit_bat_context"
+  ],
+  "note": ""
+ },
+ "percent": 0,
+ "overall": "todo",
+ "sha256": "fddde14d075482df8fe1351532edd5b8d357bf669a2deae8e8efcfba9c73eef5",
+ "projection": null
+}

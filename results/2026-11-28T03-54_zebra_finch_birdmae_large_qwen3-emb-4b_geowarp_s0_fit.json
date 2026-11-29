@@ -1,0 +1,148 @@
+{
+  "run_id": "2026-11-28T03-54_zebra_finch_birdmae_large_qwen3-emb-4b_geowarp_s0_fit",
+  "dataset": "zebra_finch",
+  "audio_encoder": "birdmae_large",
+  "audio_variant": "resample",
+  "layer": 24,
+  "text_encoder": "qwen3-emb-4b",
+  "text_set": "combined_v1",
+  "method": "geowarp",
+  "seed": 0,
+  "params": {
+    "num_clusters": 11,
+    "num_restarts": 10,
+    "num_workers": 4
+  },
+  "split": "fit",
+  "oracle": false,
+  "oracle_level": null,
+  "n_fit_clips": 2703,
+  "n_eval_clips": 2703,
+  "n_texts": 315,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 1024,
+    "d_y": 2560,
+    "pca_dim": null,
+    "num_clusters": 11,
+    "num_restarts": 10,
+    "num_iterations": 100,
+    "batch_size": 10000
+  },
+  "metrics": {
+    "call_type": {
+      "acc": 0.0928597854236034,
+      "acc_top3": 0.2833888272290048,
+      "acc_mean": 0.08509064002959675,
+      "acc_mean_top3": 0.2715501294857566,
+      "cluster_acc": 0.09100998890122086,
+      "chance": 0.09090909090909091,
+      "chance_top3": 0.2727272727272727,
+      "majority": 0.18238993710691823,
+      "n_clips": 2703,
+      "n_clips_unscored": 0,
+      "n_classes": 11,
+      "n_texts": 315,
+      "n_null": 50,
+      "cluster_oracle_acc": 0.4002959674435812,
+      "p_value": 0.43137254901960786,
+      "p_shuffled_acc": 0.5882352941176471,
+      "p_acc_top3": 0.4117647058823529,
+      "p_shuffled_acc_top3": 0.5294117647058824,
+      "p_acc_mean": 0.37254901960784315,
+      "p_shuffled_acc_mean": 0.5686274509803921,
+      "p_acc_mean_top3": 0.39215686274509803,
+      "p_shuffled_acc_mean_top3": 0.5294117647058824,
+      "p_cluster_acc": 0.37254901960784315,
+      "p_shuffled_cluster_acc": 0.43137254901960786,
+      "per_class_acc": {
+        "Ag": 0.00625,
+        "Be": 0.09047619047619047,
+        "DC": 0.334020618556701,
+        "Di": 0.0,
+        "LT": 0.0,
+        "Ne": 0.06578947368421052,
+        "So": 0.0,
+        "Te": 0.02231237322515213,
+        "Th": 0.017699115044247787,
+        "Tu": 0.12105263157894737,
+        "Wh": 0.0070921985815602835
+      },
+      "gate": false
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "call_type": {
+        "acc": {
+          "mean": 0.08814650388457271,
+          "std": 0.038570404260526735,
+          "q95": 0.15207177210506845
+        },
+        "acc_top3": {
+          "mean": 0.2742656307806141,
+          "std": 0.07277367946191372,
+          "q95": 0.40899001109877914
+        },
+        "acc_mean": {
+          "mean": 0.08551239363669996,
+          "std": 0.03921149853040567,
+          "q95": 0.15786163522012572
+        },
+        "acc_mean_top3": {
+          "mean": 0.26756196818349987,
+          "std": 0.07359654999402691,
+          "q95": 0.3823714391416944
+        },
+        "cluster_acc": {
+          "mean": 0.08190159082500927,
+          "std": 0.05079927308400249,
+          "q95": 0.167055123936367
+        }
+      }
+    },
+    "shuffled_text": {
+      "call_type": {
+        "acc": {
+          "mean": 0.09789863115057341,
+          "std": 0.02495839793225183,
+          "q95": 0.14200887902330742
+        },
+        "acc_top3": {
+          "mean": 0.2872586015538291,
+          "std": 0.048288077651615434,
+          "q95": 0.3583240843507214
+        },
+        "acc_mean": {
+          "mean": 0.09412504624491307,
+          "std": 0.05310740185288923,
+          "q95": 0.19100998890122087
+        },
+        "acc_mean_top3": {
+          "mean": 0.27061043285238623,
+          "std": 0.08665430074830152,
+          "q95": 0.40514243433222347
+        },
+        "cluster_acc": {
+          "mean": 0.0864520902700703,
+          "std": 0.04754588478124564,
+          "q95": 0.16722160562338143
+        }
+      }
+    }
+  },
+  "seconds": 97.6,
+  "seconds_fit": 65.78,
+  "per_clip": "per_clip/2026-11-28T03-54_zebra_finch_birdmae_large_qwen3-emb-4b_geowarp_s0_fit.parquet",
+  "mapped": "per_clip/2026-11-28T03-54_zebra_finch_birdmae_large_qwen3-emb-4b_geowarp_s0_fit_mapped.npz",
+  "gate_over_seeds": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pass": {
+      "call_type": false
+    }
+  }
+}

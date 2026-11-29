@@ -1,0 +1,14 @@
+# Zebra finch whole files (Bird-MAE-Large, last layer) into the zebra finch label texts (Qwen3-8B mean pooling,
+# last layer). Paper hyperparameters and seeds. Only 12 texts: the fit is underdetermined (see PRD section 4).
+a:
+  modality: audio
+  model: birdmae_large
+  layer: default
+  sources:
+    - {dataset: zebra_finch, unit: whole}
+b:
+  modality: text
+  model: qwen3_8b_mean
+  layer: default
+  sources:
+    - {dataset: zebra_finch, unit: labels}

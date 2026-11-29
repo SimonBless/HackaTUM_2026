@@ -1,0 +1,40 @@
+# WhAM audio encoder (Project CETI's VampNet fork; src/hackatum/encoders/audio/wham.py). Create with:
+#   bash environments/install_hk_wham.sh
+# (= conda env create -f environments/hk-wham.yml, then the three git packages with --no-deps)
+# torch/torchaudio 2.8 cu128 as in hk-audio (runs on driver 580). The lower block is the part of the declared
+# dependencies of descript-audiotools, lac and vampnet that loading the codec and the coarse model and running
+# Interface.preprocess / encode really imports. Left out on purpose: vampnet's `numpy<1.24`, wavebeat, gradio,
+# pyharp, torch_pitch_shift, plotly, pydantic, Cython, madmom (generation and the Gradio app) and audiotools'
+# pystoi, torch_stoi, ipython, matplotlib, markdown2 (metrics, notebooks); `pip check` reports the last group.
+name: hk-wham
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.8.0
+      - torchaudio==2.8.0
+      - numpy==2.2.6
+      - scipy==1.17.1
+      - pandas==3.1.1
+      - pyarrow==26.0.1
+      - soundfile==0.14.0
+      - soxr==1.1.0
+      - pyyaml==6.0.4
+      - tqdm==4.70.1
+      # imported by vampnet / lac / audiotools
+      - einops==0.8.2
+      - loralib==0.1.2
+      - argbind==0.3.9
+      - flatten-dict==0.6.0
+      - julius==0.2.8
+      - ffmpy==1.0.0
+      - importlib-resources==7.1.0
+      - rich==15.0.0
+      - tensorboard==2.21.0
+      - randomname==0.2.1
+      - pytorch-ignite==0.5.5
+      - librosa==0.11.0
+      - pyloudnorm==0.2.0

@@ -1,0 +1,46 @@
+# The bridge experiments: Y = projection(audio model(x)) into the CLAP space, then choose the words that cover Y.
+# One entry = one run of pipeline/alignment/scripts/dog_bridge.py. Read by scripts/bridge_plan.py (status, submit,
+# publish the dashboard page). Decided with a teammate on 2026-11-28: CLAP = larger_clap_general, vocabulary = WordNet 3.0.
+#
+# `fits`: how the audio model relates to the species. native = trained on this species or its group,
+# general = multi-taxon bioacoustic model, control = a model of another group (expected to do worse).
+defaults:
+  dst: larger_clap_general
+  vocab: wordnet
+  prompts: [word, sound]
+  baseline_vocab: animal_translator_v1
+  window: whole
+  rows: all
+  date: "2026-11-28"
+
+# datasets too large for one embedding job: bridge_plan.py does not submit their embeddings (run in parts by hand)
+manual_embedding: [meerkat]
+
+runs:
+  # dogs: fitted on DogSpeak (no labels), tested on Barkopedia (8 activities)
+  - {name: 2026-11-28_dog-bridge, job: align_dog_bridge, fit: dogspeak, test: barkopedia_activity, src: dog2vec,
+     animal: dog, fits: native, prompts: [word, sound, dog], baseline_vocab: dog_translator_v1}
+  # zebra finch: 3,433 calls of 45 birds, 11 call types; fitted on 70 % of the birds, scored on the others
+  - {fit: zebra_finch, src: birdmae_huge, animal: zebra finch, fits: native}
+  - {fit: zebra_finch, src: perch_v2,     animal: zebra finch, fits: native}
+  - {fit: zebra_finch, src: animal2vec,   animal: zebra finch, fits: control}
+  # MeerKAT: the 66k ten-second clips with an annotated vocalisation (rows: calls), 7 call types
+  - {fit: meerkat, src: animal2vec,   animal: meerkat, rows: calls, fits: native}
+  - {fit: meerkat, src: perch_v2,     animal: meerkat, rows: calls, fits: general}
+  - {fit: meerkat, src: birdmae_huge, animal: meerkat, rows: calls, fits: control}
+  # DOLPHINFREE: 392 recordings as 2,638 ten-second windows, 5 behavioural states of the group
+  - {fit: dolphinfree, src: dolph2vec,    animal: dolphin, window: 10s, fits: native}
+  - {fit: dolphinfree, src: perch_v2,     animal: dolphin, window: 10s, fits: general}
+  - {fit: dolphinfree, src: animal2vec,   animal: dolphin, window: 10s, fits: control}
+  - {fit: dolphinfree, src: birdmae_huge, animal: dolphin, window: 10s, fits: control}
+  # added 2026-11-28 (a teammate): WhAM (sperm whale, Project CETI) and OpenWhistle wav2vec2 (bottlenose dolphin whistles)
+  # DSWP: 1,501 sperm whale codas, no labels, so only the map and the word coverage are measured
+  - {fit: dswp, src: wham,             animal: sperm whale, fits: native}
+  - {fit: dswp, src: openwhistle_w2v2, animal: sperm whale, fits: control}
+  - {fit: dolphinfree, src: openwhistle_w2v2, animal: dolphin, window: 10s, fits: native}
+  - {fit: dolphinfree, src: wham,             animal: dolphin, window: 10s, fits: control}
+  # dolphins, trained on other recordings than they are tested on: fitted on the OpenWhistle pretraining audio
+  # (bottlenose dolphin, unlabelled, 10 s windows), tested on DOLPHINFREE (common dolphin, 5 behavioural states)
+  - {fit: openwhistle, test: dolphinfree, src: openwhistle_w2v2, animal: dolphin, window: 10s, fits: native}
+  - {fit: openwhistle, test: dolphinfree, src: dolph2vec,        animal: dolphin, window: 10s, fits: native}
+  - {fit: openwhistle, test: dolphinfree, src: perch_v2,         animal: dolphin, window: 10s, fits: general}

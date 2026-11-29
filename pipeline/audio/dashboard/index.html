@@ -1,0 +1,382 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .aps { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .aps h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .aps h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .aps .lede { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; max-width: 70ch; }
+  .aps .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .aps section { display: grid; gap: var(--cds-gap-md); min-width: 0; }
+  .aps .tiles { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .aps .tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); min-width: 0; }
+  .aps .tile .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+  .aps .tile .label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); letter-spacing: .02em; }
+  .aps .scroll { overflow-x: auto; min-width: 0; }
+  .aps table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); }
+  .aps th, .aps td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .aps th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); }
+  .aps td.num, .aps th.num { text-align: right; }
+  .aps .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); }
+  .aps .pill.built, .aps .pill.done { color: var(--color-ok); border-color: currentColor; }
+  .aps .pill.building, .aps .pill.running { color: var(--color-warn); border-color: currentColor; }
+  .aps .pill.pending, .aps .pill.todo { color: var(--color-fg-muted); }
+  .aps .matrix-box { position: relative; min-height: 220px; }
+  .aps .matrix th.model { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; padding: var(--cds-pad-sm) 2px; vertical-align: bottom; }
+  .aps .matrix td.cell { padding: 4px 6px; text-align: center; }
+  .aps .quad { display: inline-grid; grid-template-columns: repeat(4, 9px); gap: 2px; vertical-align: middle; }
+  .aps .sq { width: 9px; height: 14px; border-radius: 2px; border: 1px solid var(--color-border-line); box-sizing: border-box; }
+  .aps .sq.done { background: var(--color-ok); border-color: var(--color-ok); }
+  .aps .sq.running { background: var(--color-warn); border-color: var(--color-warn); }
+  .aps .sq.blocked { background: repeating-linear-gradient(45deg, var(--cds-chart-muted) 0 2px, transparent 2px 4px); }
+  .aps .sq.bad { background: var(--color-bad); border-color: var(--color-bad); }
+  .aps .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; }
+  .aps .legend span { display: inline-flex; gap: 6px; align-items: center; }
+  .aps .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); z-index: 5; max-width: 260px; }
+  .aps .tip b { display: block; margin-bottom: 4px; }
+  .aps .example { display: grid; gap: var(--cds-gap-md); grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
+  @media (max-width: 720px) { .aps .example { grid-template-columns: 1fr; } }
+  .aps .example .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); min-width: 0; }
+  .aps .example audio { width: 100%; }
+  .aps .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--cds-gap-md); font-size: var(--cds-font-size-body); }
+  .aps .kv dt { color: var(--color-fg-muted); }
+  .aps .kv dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .aps pre.json { margin: 0; max-height: 420px; overflow: auto; font-size: 12px; line-height: 1.45; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); white-space: pre; }
+  .aps .row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; }
+  .aps details summary { cursor: pointer; color: var(--color-fg-muted); }
+  .aps code { font-size: 0.92em; }
+  .aps td.wrap { white-space: normal; min-width: 260px; max-width: 60ch; }
+  .aps .todo-list { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+</style>
+
+<div class="aps">
+  <header id="top">
+    <h1>Audio Pipeline Status</h1>
+    <p class="lede"><span data-draw="lede" class="dash-skeleton"></span></p>
+    <p class="muted">Snapshot of <code>~/datasets/wbs</code> and <code>~/embeddings/audio</code>, written by <code>pipeline/audio/scripts/status.py</code>. The time of the snapshot is on each source in Sources.</p>
+  </header>
+
+  <section id="tiles" class="tiles">
+    <div class="tile"><span class="label">Webdatasets built</span><span class="big"><span data-draw="t-built" data-source="summary" data-field="built" data-row="0" class="dash-skeleton"></span> <span class="muted">of <span data-draw="t-planned" data-source="summary" data-field="planned_datasets" data-row="0">—</span></span></span></div>
+    <div class="tile"><span class="label">Audio in webdatasets</span><span class="big"><span data-draw="t-hours" data-source="summary" data-field="hours" data-row="0" class="dash-skeleton"></span> <span class="muted">hours</span></span></div>
+    <div class="tile"><span class="label">Embedding runs done</span><span class="big"><span data-draw="t-done" data-source="summary" data-field="done" data-row="0" class="dash-skeleton"></span> <span class="muted">of <span data-draw="t-total" data-source="summary" data-field="total" data-row="0">—</span></span></span></div>
+    <div class="tile"><span class="label">Embeddings on disk</span><span class="big"><span data-draw="t-gb" data-source="summary" data-field="gb" data-row="0" class="dash-skeleton"></span> <span class="muted">GB</span></span></div>
+  </section>
+
+  <section id="embedding-progress">
+    <h2>Embedding progress: dataset × model × window</h2>
+    <p class="muted">One run = one dataset, one window, one model, with every layer stored. Each cell has four squares, one per window: whole file, 1 s, 5 s, 10 s. Point at a cell for details.</p>
+    <div class="legend muted">
+      <span><i class="sq done"></i> done</span>
+      <span><i class="sq running"></i> running</span>
+      <span><i class="sq"></i> to do</span>
+      <span><i class="sq blocked"></i> blocked or held (no wrapper or env yet, webdataset not built, or held for a size decision)</span>
+      <span><i class="sq bad"></i> format check failed</span>
+    </div>
+    <div class="matrix-box" data-source="embeddings" data-draw="matrix"></div>
+  </section>
+
+  <section id="workers">
+    <h2>Workers and notes</h2>
+    <p class="muted">Each Slurm user runs a feeder that writes a heartbeat every minute; notes come from <code>embeddings/coordination/NOTES.md</code>. Who runs what is set in <code>coordination/assignments.yaml</code> (see <code>pipeline/audio/docs/RUN_ON_SLURM.md</code>).</p>
+    <div class="scroll">
+      <table data-source="workers">
+        <thead><tr>
+          <th data-field="kind">Type</th>
+          <th data-field="user">User</th>
+          <th data-field="at">Time</th>
+          <th class="num" data-field="running">Running</th>
+          <th class="num" data-field="pending">Pending</th>
+          <th class="num" data-field="waiting">Left in scope</th>
+          <th data-field="text">Scope / message</th>
+        </tr></thead>
+        <tbody data-draw="workers"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="next-up">
+    <h2>Next runs</h2>
+    <p class="muted">The first runs still to do, in plan order (datasets and models from <code>pipeline/audio/configs/embedding_plan.yaml</code>).</p>
+    <ol class="todo-list" data-draw="next" data-source="embeddings"></ol>
+  </section>
+
+  <section id="webdatasets">
+    <h2>Webdatasets</h2>
+    <p class="muted">One FLAC + one JSON per original file, native sample rate, channels and bit depth. <code>behavior_label_kind</code> says what the label is: context, activity, call type.</p>
+    <div class="scroll">
+      <table data-source="webdatasets" data-row-key="dataset">
+        <thead><tr>
+          <th data-field="dataset">Dataset</th>
+          <th data-field="status">Status</th>
+          <th class="num" data-field="samples">Files</th>
+          <th class="num" data-field="hours">Hours</th>
+          <th class="num" data-field="flac_gb">GB</th>
+          <th data-field="sample_rates">Sample rates</th>
+          <th class="num" data-field="n_behavior_labels">Behaviour labels</th>
+          <th data-field="behavior_label_kinds">Label kinds (files)</th>
+        </tr></thead>
+        <tbody data-draw="wds"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="example">
+    <h2>Example sample</h2>
+    <div class="row">
+      <label class="muted" for="example-pick">Dataset</label>
+      <select id="example-pick" class="dash-select" data-draw="example-pick" data-source="examples" aria-label="Example dataset"></select>
+    </div>
+    <div class="example">
+      <div class="card">
+        <audio controls preload="none" data-draw="example-audio"></audio>
+        <p class="muted" data-draw="example-note"></p>
+        <dl class="kv" data-draw="example-kv" data-source="examples"></dl>
+      </div>
+      <pre class="json" data-draw="example-json" data-source="examples"></pre>
+    </div>
+  </section>
+
+  <details id="how-to">
+    <summary>Where things live and how to use them</summary>
+    <div class="muted" style="display:grid;gap:6px;margin-top:8px">
+      <p>Webdatasets: <code>~/datasets/wbs/&lt;dataset&gt;/</code> (tar shards, <code>index.parquet</code>, <code>info.json</code>).</p>
+      <p>Embeddings: <code>~/embeddings/audio/&lt;dataset&gt;/&lt;window&gt;/&lt;model&gt;/layer_XX.npy</code>, row-aligned with <code>&lt;dataset&gt;/&lt;window&gt;/windows.parquet</code>.</p>
+      <p>Load in Python: <code>from audio_pipeline import emb_store as es; X, df = es.load("zebra_finch", "whole", "birdmae_large", layer=6)</code>; all layers: <code>es.load_layers(...)</code>.</p>
+      <p>Docs for agents: <code>pipeline/audio/docs/STATUS.md</code> and <code>USAGE.md</code> in the repo.</p>
+    </div>
+  </details>
+</div>
+
+<script>
+  const WINDOWS = ['whole', '1s', '5s', '10s'];
+  const fmt = d3.format(',');
+  const fmt1 = d3.format(',.1f');
+
+  dash.calc('summary', {
+    title: 'Pipeline totals',
+    description: 'Counts and sums over the webdataset and embedding snapshots.',
+    inputs: ['webdatasets', 'embeddings'],
+    fn: (webdatasets, embeddings) => {
+      const built = webdatasets.filter((r) => r.status === 'built');
+      return [{
+        built: built.length,
+        planned_datasets: webdatasets.length,
+        hours: Math.round(d3.sum(built, (r) => +r.hours || 0)),
+        done: embeddings.filter((r) => r.status === 'done').length,
+        running: embeddings.filter((r) => r.status === 'running').length,
+        todo: embeddings.filter((r) => r.status === 'todo').length,
+        blocked: embeddings.filter((r) => String(r.status).startsWith('blocked')).length,
+        total: embeddings.length,
+        gb: Math.round(d3.sum(embeddings, (r) => +r.gb || 0) * 100) / 100,
+      }];
+    },
+  });
+
+  function summaryRow() {
+    const s = dash.data('summary');
+    return s.status === 'ok' && s.data && s.data[0] ? s.data[0] : null;
+  }
+  function tile(name, field, f) {
+    dash.draw(name, (el) => {
+      const r = summaryRow();
+      el.textContent = r ? f(r[field]) : '—';
+      if (dash.data('summary').status !== 'loading') el.classList.remove('dash-skeleton');
+    });
+  }
+  tile('t-built', 'built', fmt);
+  tile('t-planned', 'planned_datasets', fmt);
+  tile('t-hours', 'hours', fmt);
+  tile('t-done', 'done', fmt);
+  tile('t-total', 'total', fmt);
+  tile('t-gb', 'gb', (v) => fmt1(v));
+
+  dash.draw('lede', (el) => {
+    const r = summaryRow();
+    if (!r) { el.textContent = '—'; return; }
+    el.classList.remove('dash-skeleton');
+    const parts = [
+      `${r.built} of ${r.planned_datasets} webdatasets are built.`,
+      `${r.done} of ${r.total} planned embedding runs are done` + (r.running ? `, ${r.running} running` : '') + `; ${r.todo} are ready to run and ${r.blocked} wait on a wrapper or a webdataset.`,
+    ];
+    el.textContent = parts.join(' ');
+  });
+
+  dash.draw('matrix', (box) => {
+    const e = dash.data('embeddings');
+    box.replaceChildren();
+    const scroll = document.createElement('div');
+    scroll.className = 'scroll';
+    const el = document.createElement('table');
+    el.className = 'matrix';
+    const tip = document.createElement('div');
+    tip.className = 'tip';
+    tip.hidden = true;
+    scroll.appendChild(el);
+    box.append(scroll, tip);
+    if (e.status !== 'ok') {
+      const tr = el.insertRow();
+      tr.insertCell().textContent = e.status === 'error' ? 'Embedding status failed to load.' : '—';
+      return;
+    }
+    const rows = e.data;
+    const models = Array.from(new Set(rows.map((r) => r.model)));
+    const datasets = Array.from(new Set(rows.map((r) => r.dataset)));
+    const by = d3.index(rows, (r) => r.dataset, (r) => r.model, (r) => r.window);
+    const head = el.createTHead().insertRow();
+    const th0 = document.createElement('th');
+    th0.textContent = 'dataset \\ model';
+    head.appendChild(th0);
+    models.forEach((m) => { const th = document.createElement('th'); th.className = 'model'; th.textContent = m; head.appendChild(th); });
+    const body = el.createTBody();
+    datasets.forEach((ds) => {
+      const tr = body.insertRow();
+      tr.insertCell().textContent = ds;
+      models.forEach((m) => {
+        const td = tr.insertCell();
+        td.className = 'cell';
+        const cell = by.get(ds) && by.get(ds).get(m);
+        if (!cell) { td.textContent = '·'; td.classList.add('muted'); return; }
+        const q = document.createElement('span');
+        q.className = 'quad';
+        WINDOWS.forEach((w) => {
+          const r = cell.get(w);
+          const s = document.createElement('i');
+          let cls = 'todo';
+          if (r) {
+            if (r.status === 'done') cls = r.format_ok === false ? 'bad' : 'done';
+            else if (r.status === 'running') cls = 'running';
+            else if (String(r.status).startsWith('blocked') || String(r.status).startsWith('held')) cls = 'blocked';
+          }
+          s.className = 'sq ' + cls;
+          q.appendChild(s);
+        });
+        td.appendChild(q);
+        td.onmouseenter = () => {
+          const b0 = box.getBoundingClientRect();
+          const c = td.getBoundingClientRect();
+          tip.replaceChildren();
+          const b = document.createElement('b');
+          b.textContent = `${ds} · ${m}`;
+          tip.appendChild(b);
+          WINDOWS.forEach((w) => {
+            const r = cell.get(w);
+            const line = document.createElement('div');
+            let txt = `${w}: ${r ? r.status : 'not planned'}`;
+            if (r && r.status === 'done') txt += ` · ${fmt(r.n_windows)} windows · ${r.n_layers} layers × ${r.dim} · ${r.gb} GB`;
+            if (r && r.problems) txt += ` · ${r.problems}`;
+            line.textContent = txt;
+            tip.appendChild(line);
+          });
+          tip.hidden = false;
+          tip.style.left = Math.max(0, Math.min(c.left - b0.left, b0.width - 270)) + 'px';
+          tip.style.top = (c.bottom - b0.top + 6) + 'px';
+        };
+        td.onmouseleave = () => { tip.hidden = true; };
+      });
+    });
+  });
+
+  dash.draw('next', (el) => {
+    const e = dash.data('embeddings');
+    el.replaceChildren();
+    if (e.status !== 'ok') { const li = document.createElement('li'); li.textContent = '—'; el.appendChild(li); return; }
+    const todo = e.data.filter((r) => r.status === 'todo' || r.status === 'running').slice(0, 12);
+    if (!todo.length) { const li = document.createElement('li'); li.textContent = 'Nothing ready to run: every planned run is done or blocked.'; el.appendChild(li); return; }
+    todo.forEach((r) => {
+      const li = document.createElement('li');
+      const p = document.createElement('span');
+      p.className = 'pill ' + r.status;
+      p.textContent = r.status;
+      li.append(`${r.dataset} / ${r.window} / ${r.model} `, p, ` env ${r.env}`);
+      el.appendChild(li);
+    });
+  });
+
+  dash.draw('workers', (el) => {
+    const w = dash.data('workers');
+    el.replaceChildren();
+    if (w.status !== 'ok') { const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = w.status === 'error' ? 'Worker status failed to load.' : '—'; return; }
+    if (!w.data.length) { const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = 'No feeder has reported yet.'; return; }
+    w.data.forEach((r) => {
+      const tr = el.insertRow();
+      const k = tr.insertCell();
+      const p = document.createElement('span');
+      p.className = 'pill ' + (r.kind === 'worker' ? 'running' : 'todo');
+      p.textContent = r.kind;
+      k.appendChild(p);
+      tr.insertCell().textContent = r.user || '—';
+      tr.insertCell().textContent = r.at ? String(r.at).replace('T', ' ').replace('+00:00', ' UTC') : '—';
+      const num = (v) => { const td = tr.insertCell(); td.className = 'num'; td.textContent = v == null ? '' : fmt(v); };
+      num(r.running); num(r.pending); num(r.waiting);
+      const t = tr.insertCell(); t.className = 'wrap'; t.textContent = r.text || '';
+    });
+  });
+
+  dash.draw('wds', (el) => {
+    const w = dash.data('webdatasets');
+    el.replaceChildren();
+    if (w.status !== 'ok') { const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = 8; td.textContent = w.status === 'error' ? 'Webdataset status failed to load.' : '—'; return; }
+    w.data.forEach((r) => {
+      const tr = el.insertRow();
+      tr.insertCell().textContent = r.dataset;
+      const st = tr.insertCell();
+      const p = document.createElement('span');
+      p.className = 'pill ' + r.status;
+      p.textContent = r.status;
+      st.appendChild(p);
+      const num = (v, f) => { const td = tr.insertCell(); td.className = 'num'; td.textContent = v == null ? '—' : f(v); };
+      num(r.samples, fmt);
+      num(r.hours, fmt1);
+      num(r.flac_gb, (v) => d3.format(',.2f')(v));
+      tr.insertCell().textContent = r.sample_rates || '—';
+      num(r.n_behavior_labels, fmt);
+      tr.insertCell().textContent = r.behavior_label_kinds || '—';
+    });
+  });
+
+  let pickedDataset = null;
+  function exampleRow() {
+    const x = dash.data('examples');
+    if (x.status !== 'ok' || !x.data.length) return null;
+    return x.data.find((r) => r.dataset === pickedDataset) || x.data.find((r) => r.dataset === 'zebra_finch') || x.data[0];
+  }
+
+  dash.draw('example-pick', (sel) => {
+    const x = dash.data('examples');
+    const rows = x.status === 'ok' ? x.data : [];
+    sel.replaceChildren(...rows.map((r) => new Option(r.dataset, r.dataset)));
+    const cur = exampleRow();
+    if (cur) sel.value = cur.dataset;
+    sel.onchange = () => { pickedDataset = sel.value; ['example-audio', 'example-note', 'example-kv', 'example-json'].forEach((n) => dash.draw(n)); };
+  });
+
+  dash.draw('example-audio', (el) => {
+    const r = exampleRow();
+    if (!r) { el.removeAttribute('src'); return; }
+    if (el.getAttribute('src') !== r.audio_data_url) el.setAttribute('src', r.audio_data_url);
+  });
+
+  dash.draw('example-note', (el) => {
+    const r = exampleRow();
+    if (!r) { el.textContent = '—'; return; }
+    el.textContent = `Stored FLAC of ${r.key}` + (r.clipped_to_s ? `, first ${r.clipped_to_s} s of ${r.duration_s} s.` : `, ${r.duration_s} s.`);
+  });
+
+  dash.draw('example-kv', (el) => {
+    const r = exampleRow();
+    el.replaceChildren();
+    if (!r) return;
+    [['behavior_label', r.behavior_label], ['behavior_label_kind', r.behavior_label_kind], ['species', r.species],
+     ['sample rate', r.sample_rate ? fmt(r.sample_rate) + ' Hz' : null], ['channels', r.channels], ['duration', r.duration_s + ' s']]
+      .forEach(([k, v]) => {
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v == null ? 'null' : String(v);
+        el.append(dt, dd);
+      });
+  });
+
+  dash.draw('example-json', (el) => {
+    const r = exampleRow();
+    el.textContent = r ? r.json : '—';
+  });
+</script>

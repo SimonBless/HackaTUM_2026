@@ -1,0 +1,1373 @@
+{
+ "run": "2026-11-28_bridge_dswp_openwhistle_w2v2",
+ "dataset": "dswp",
+ "animal": "sperm whale",
+ "window": "whole",
+ "rows": "all",
+ "src": "openwhistle_w2v2",
+ "dst": "larger_clap_general",
+ "fits": "control",
+ "layer": 0,
+ "n_layers": 13,
+ "d_src": 768,
+ "d_dst": 512,
+ "n_train": 1050,
+ "n_validation": 150,
+ "n_held_out": 301,
+ "n_scored": 301,
+ "chance_top1": 0.0033222591362126247,
+ "maps": [
+  {
+   "key": "ridge",
+   "title": "Ridge",
+   "kind": "linear",
+   "pairs": true,
+   "note": "least squares with an L2 penalty",
+   "top1": 0.26578073089701,
+   "top5": 0.7275747508305648,
+   "top10": 0.8604651162790697,
+   "median_rank": 3.0,
+   "mrr": 0.46269552763874344,
+   "cos": 0.7017773389816284,
+   "r2": 0.5062093138694763,
+   "cdf": {
+    "1": 0.26578073089701,
+    "2": 0.4584717607973422,
+    "5": 0.7275747508305648,
+    "10": 0.8604651162790697,
+    "20": 0.9368770764119602,
+    "50": 0.9833887043189369,
+    "100": 0.9933554817275747
+   },
+   "val_top1": 0.44666666666666666,
+   "best_epoch": null,
+   "epochs": null,
+   "seconds": 0.3
+  },
+  {
+   "key": "rrr32",
+   "title": "Reduced rank 32",
+   "kind": "linear",
+   "pairs": true,
+   "note": "ridge restricted to its 32 strongest output directions",
+   "top1": 0.24916943521594684,
+   "top5": 0.6710963455149501,
+   "top10": 0.8172757475083057,
+   "median_rank": 3.0,
+   "mrr": 0.4328510745872887,
+   "cos": 0.7026355266571045,
+   "r2": 0.5127137899398804,
+   "cdf": {
+    "1": 0.24916943521594684,
+    "2": 0.4152823920265781,
+    "5": 0.6710963455149501,
+    "10": 0.8172757475083057,
+    "20": 0.9302325581395349,
+    "50": 0.9833887043189369,
+    "100": 0.9933554817275747
+   },
+   "val_top1": 0.42,
+   "best_epoch": null,
+   "epochs": null,
+   "seconds": 0.2
+  },
+  {
+   "key": "rrr128",
+   "title": "Reduced rank 128",
+   "kind": "linear",
+   "pairs": true,
+   "note": "ridge restricted to 128 output directions",
+   "top1": 0.2691029900332226,
+   "top5": 0.7242524916943521,
+   "top10": 0.8604651162790697,
+   "median_rank": 3.0,
+   "mrr": 0.46402428284505814,
+   "cos": 0.7027161121368408,
+   "r2": 0.5083181858062744,
+   "cdf": {
+    "1": 0.2691029900332226,
+    "2": 0.45514950166112955,
+    "5": 0.7242524916943521,
+    "10": 0.8604651162790697,
+    "20": 0.9401993355481728,
+    "50": 0.9833887043189369,
+    "100": 0.9933554817275747
+   },
+   "val_top1": 0.4533333333333333,
+   "best_epoch": null,
+   "epochs": null,
+   "seconds": 0.1
+  },
+  {
+   "key": "procrustes",
+   "title": "Rotation (Procrustes)",
+   "kind": "linear",
+   "pairs": true,
+   "note": "rotation and one scale only: keeps the audio model's geometry",
+   "top1": 0.14285714285714285,
+   "top5": 0.4219269102990033,
+   "top10": 0.6212624584717608,
+   "median_rank": 7.0,
+   "mrr": 0.2857935550885802,
+   "cos": 0.5191751718521118,
+   "r2": 0.2693386673927307,
+   "cdf": {
+    "1": 0.14285714285714285,
+    "2": 0.25249169435215946,
+    "5": 0.4219269102990033,
+    "10": 0.6212624584717608,
+    "20": 0.770764119601329,
+    "50": 0.9302325581395349,
+    "100": 0.9767441860465116
+   },
+   "val_top1": 0.22666666666666666,
+   "best_epoch": null,
+   "epochs": null,
+   "seconds": 0.3
+  },
+  {
+   "key": "mlp2",
+   "title": "Two-layer MLP",
+   "kind": "non-linear",
+   "pairs": true,
+   "note": "from scratch, width 4096, regression loss",
+   "top1": 0.24916943521594684,
+   "top5": 0.6578073089700996,
+   "top10": 0.8205980066445183,
+   "median_rank": 3.0,
+   "mrr": 0.43369313667454473,
+   "cos": 0.71681147813797,
+   "r2": 0.5290437340736389,
+   "cdf": {
+    "1": 0.24916943521594684,
+    "2": 0.42857142857142855,
+    "5": 0.6578073089700996,
+    "10": 0.8205980066445183,
+    "20": 0.9235880398671097,
+    "50": 0.9767441860465116,
+    "100": 1.0
+   },
+   "val_top1": 0.4,
+   "best_epoch": 167,
+   "epochs": 223,
+   "seconds": 6.6
+  },
+  {
+   "key": "mlp2_nce",
+   "title": "Two-layer MLP + contrastive",
+   "kind": "non-linear",
+   "pairs": true,
+   "note": "from scratch, width 4096, regression + contrastive loss",
+   "top1": 0.26578073089701,
+   "top5": 0.7009966777408638,
+   "top10": 0.8471760797342193,
+   "median_rank": 3.0,
+   "mrr": 0.45336930987567836,
+   "cos": 0.6493908762931824,
+   "r2": 0.4141334295272827,
+   "cdf": {
+    "1": 0.26578073089701,
+    "2": 0.4485049833887043,
+    "5": 0.7009966777408638,
+    "10": 0.8471760797342193,
+    "20": 0.9335548172757475,
+    "50": 0.9767441860465116,
+    "100": 1.0
+   },
+   "val_top1": 0.44,
+   "best_epoch": 105,
+   "epochs": 223,
+   "seconds": 8.1
+  },
+  {
+   "key": "res",
+   "title": "Ridge + MLP correction",
+   "kind": "non-linear",
+   "pairs": true,
+   "note": "MLP learns a correction to the ridge map, regression loss",
+   "top1": 0.30564784053156147,
+   "top5": 0.7375415282392026,
+   "top10": 0.8538205980066446,
+   "median_rank": 3.0,
+   "mrr": 0.49096272263335117,
+   "cos": 0.6934125423431396,
+   "r2": 0.45765358209609985,
+   "cdf": {
+    "1": 0.30564784053156147,
+    "2": 0.4983388704318937,
+    "5": 0.7375415282392026,
+    "10": 0.8538205980066446,
+    "20": 0.946843853820598,
+    "50": 0.9867109634551495,
+    "100": 0.9933554817275747
+   },
+   "val_top1": 0.5,
+   "best_epoch": 134,
+   "epochs": 223,
+   "seconds": 4.9
+  },
+  {
+   "key": "res_nce",
+   "title": "Ridge + MLP correction + contrastive",
+   "kind": "non-linear",
+   "pairs": true,
+   "note": "correction to ridge, regression + contrastive loss (strongest recipe of the sweep)",
+   "top1": 0.3521594684385382,
+   "top5": 0.7441860465116279,
+   "top10": 0.8604651162790697,
+   "median_rank": 2.0,
+   "mrr": 0.5201731922245012,
+   "cos": 0.685514509677887,
+   "r2": 0.4487721920013428,
+   "cdf": {
+    "1": 0.3521594684385382,
+    "2": 0.521594684385382,
+    "5": 0.7441860465116279,
+    "10": 0.8604651162790697,
+    "20": 0.9335548172757475,
+    "50": 0.9800664451827242,
+    "100": 0.9933554817275747
+   },
+   "val_top1": 0.52,
+   "best_epoch": 153,
+   "epochs": 223,
+   "seconds": 8.7
+  },
+  {
+   "key": "res_nce_only",
+   "title": "Ridge + MLP correction, contrastive only",
+   "kind": "non-linear",
+   "pairs": true,
+   "note": "correction to ridge trained only to pick the own clip: direction is right, length is not CLAP's",
+   "top1": 0.39867109634551495,
+   "top5": 0.7840531561461794,
+   "top10": 0.8837209302325582,
+   "median_rank": 2.0,
+   "mrr": 0.5696584539809023,
+   "cos": 0.4910343289375305,
+   "r2": -7.427390098571777,
+   "cdf": {
+    "1": 0.39867109634551495,
+    "2": 0.6013289036544851,
+    "5": 0.7840531561461794,
+    "10": 0.8837209302325582,
+    "20": 0.9568106312292359,
+    "50": 0.9800664451827242,
+    "100": 0.9933554817275747
+   },
+   "val_top1": 0.5733333333333334,
+   "best_epoch": 128,
+   "epochs": 223,
+   "seconds": 5.5
+  },
+  {
+   "key": "miniv2v_pad",
+   "title": "mini-vec2vec (zero-padded CLAP)",
+   "kind": "unpaired",
+   "pairs": false,
+   "note": "no pairs: 525 audio-model and 525 CLAP embeddings of different clips; rotation found from cluster structure",
+   "top1": 0.006644518272425249,
+   "top5": 0.006644518272425249,
+   "top10": 0.013289036544850499,
+   "median_rank": 231.0,
+   "mrr": 0.014829632974820994,
+   "cos": -0.19291456043720245,
+   "r2": -2.776541233062744,
+   "cdf": {
+    "1": 0.006644518272425249,
+    "2": 0.006644518272425249,
+    "5": 0.006644518272425249,
+    "10": 0.013289036544850499,
+    "20": 0.026578073089700997,
+    "50": 0.05647840531561462,
+    "100": 0.12624584717607973
+   }
+  },
+  {
+   "key": "miniv2v_pca",
+   "title": "mini-vec2vec (PCA of the audio model)",
+   "kind": "unpaired",
+   "pairs": false,
+   "note": "no pairs: 525 audio-model and 525 CLAP embeddings of different clips; rotation found from cluster structure",
+   "top1": 0.006644518272425249,
+   "top5": 0.006644518272425249,
+   "top10": 0.013289036544850499,
+   "median_rank": 231.0,
+   "mrr": 0.014809332567032528,
+   "cos": -0.19259661436080933,
+   "r2": -2.7758595943450928,
+   "cdf": {
+    "1": 0.006644518272425249,
+    "2": 0.006644518272425249,
+    "5": 0.006644518272425249,
+    "10": 0.013289036544850499,
+    "20": 0.026578073089700997,
+    "50": 0.05647840531561462,
+    "100": 0.12292358803986711
+   }
+  }
+ ],
+ "best": "res_nce_only",
+ "external": [],
+ "layer_sweep": [
+  {
+   "layer": 0,
+   "val_top1": 0.44666666666666666
+  },
+  {
+   "layer": 1,
+   "val_top1": 0.43333333333333335
+  },
+  {
+   "layer": 2,
+   "val_top1": 0.4266666666666667
+  },
+  {
+   "layer": 3,
+   "val_top1": 0.3933333333333333
+  },
+  {
+   "layer": 4,
+   "val_top1": 0.3933333333333333
+  },
+  {
+   "layer": 5,
+   "val_top1": 0.3933333333333333
+  },
+  {
+   "layer": 6,
+   "val_top1": 0.37333333333333335
+  },
+  {
+   "layer": 7,
+   "val_top1": 0.38666666666666666
+  },
+  {
+   "layer": 8,
+   "val_top1": 0.38666666666666666
+  },
+  {
+   "layer": 9,
+   "val_top1": 0.4066666666666667
+  },
+  {
+   "layer": 10,
+   "val_top1": 0.4
+  },
+  {
+   "layer": 11,
+   "val_top1": 0.41333333333333333
+  },
+  {
+   "layer": 12,
+   "val_top1": 0.4
+  }
+ ],
+ "learning_curve": [
+  {
+   "n_train": 105,
+   "ridge": 0.12956810631229235,
+   "res_nce": 0.132890365448505
+  },
+  {
+   "n_train": 262,
+   "ridge": 0.1893687707641196,
+   "res_nce": 0.1893687707641196
+  },
+  {
+   "n_train": 525,
+   "ridge": 0.22591362126245848,
+   "res_nce": 0.2724252491694352
+  },
+  {
+   "n_train": 1050,
+   "ridge": 0.26578073089701,
+   "res_nce": 0.36212624584717606
+  }
+ ],
+ "clusters": [
+  {
+   "id": 3,
+   "n_train": 123,
+   "n_scored": 42,
+   "median_seconds": 2.037006,
+   "top1_res_nce_only": 0.35714285714285715,
+   "top1_ridge": 0.2619047619047619
+  },
+  {
+   "id": 8,
+   "n_train": 127,
+   "n_scored": 42,
+   "median_seconds": 1.5435415,
+   "top1_res_nce_only": 0.40476190476190477,
+   "top1_ridge": 0.35714285714285715
+  },
+  {
+   "id": 5,
+   "n_train": 143,
+   "n_scored": 40,
+   "median_seconds": 1.9438835,
+   "top1_res_nce_only": 0.475,
+   "top1_ridge": 0.2
+  },
+  {
+   "id": 7,
+   "n_train": 109,
+   "n_scored": 34,
+   "median_seconds": 1.721344,
+   "top1_res_nce_only": 0.4117647058823529,
+   "top1_ridge": 0.3235294117647059
+  },
+  {
+   "id": 2,
+   "n_train": 119,
+   "n_scored": 33,
+   "median_seconds": 1.735417,
+   "top1_res_nce_only": 0.42424242424242425,
+   "top1_ridge": 0.24242424242424243
+  },
+  {
+   "id": 4,
+   "n_train": 145,
+   "n_scored": 30,
+   "median_seconds": 1.737425,
+   "top1_res_nce_only": 0.5,
+   "top1_ridge": 0.3333333333333333
+  },
+  {
+   "id": 6,
+   "n_train": 95,
+   "n_scored": 25,
+   "median_seconds": 2.0045,
+   "top1_res_nce_only": 0.12,
+   "top1_ridge": 0.12
+  },
+  {
+   "id": 0,
+   "n_train": 85,
+   "n_scored": 24,
+   "median_seconds": 2.0926405,
+   "top1_res_nce_only": 0.4166666666666667,
+   "top1_ridge": 0.3333333333333333
+  },
+  {
+   "id": 1,
+   "n_train": 81,
+   "n_scored": 24,
+   "median_seconds": 1.7182085,
+   "top1_res_nce_only": 0.4583333333333333,
+   "top1_ridge": 0.20833333333333334
+  },
+  {
+   "id": 9,
+   "n_train": 23,
+   "n_scored": 7,
+   "median_seconds": 1.797187,
+   "top1_res_nce_only": 0.2857142857142857,
+   "top1_ridge": 0.14285714285714285
+  }
+ ],
+ "labels": null,
+ "queries": [
+  {
+   "cluster": 3,
+   "query": {
+    "key": "coda_0944_0",
+    "seconds": 1.77,
+    "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0944_0.wav",
+    "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0944_0.png",
+    "sample_rate": 48000
+   },
+   "rows": [
+    {
+     "map": "res_nce_only",
+     "own_rank": 1,
+     "retrieved": [
+      {
+       "key": "coda_0944_0",
+       "seconds": 1.77,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0944_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0944_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.538,
+       "is_own": true
+      },
+      {
+       "key": "coda_0932_0",
+       "seconds": 1.85,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0932_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0932_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.495,
+       "is_own": false
+      },
+      {
+       "key": "coda_0976_0",
+       "seconds": 2.0,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0976_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0976_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.478,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "ridge",
+     "own_rank": 1,
+     "retrieved": [
+      {
+       "key": "coda_0944_0",
+       "seconds": 1.77,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0944_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0944_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.854,
+       "is_own": true
+      },
+      {
+       "key": "coda_0932_0",
+       "seconds": 1.85,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0932_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0932_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.774,
+       "is_own": false
+      },
+      {
+       "key": "coda_1023_0",
+       "seconds": 2.18,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1023_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1023_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.774,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "clap_reference",
+     "own_rank": null,
+     "retrieved": [
+      {
+       "key": "coda_0970_0",
+       "seconds": 2.06,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0970_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0970_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.819,
+       "is_own": false
+      },
+      {
+       "key": "coda_1018_0",
+       "seconds": 1.68,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1018_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1018_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.779,
+       "is_own": false
+      },
+      {
+       "key": "coda_0956_0",
+       "seconds": 1.83,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0956_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0956_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.754,
+       "is_own": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cluster": 8,
+   "query": {
+    "key": "coda_1082_0",
+    "seconds": 1.52,
+    "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1082_0.wav",
+    "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1082_0.png",
+    "sample_rate": 48000
+   },
+   "rows": [
+    {
+     "map": "res_nce_only",
+     "own_rank": 1,
+     "retrieved": [
+      {
+       "key": "coda_1082_0",
+       "seconds": 1.52,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1082_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1082_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.433,
+       "is_own": true
+      },
+      {
+       "key": "coda_0414_0",
+       "seconds": 1.86,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0414_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0414_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.414,
+       "is_own": false
+      },
+      {
+       "key": "coda_0431_0",
+       "seconds": 1.54,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0431_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0431_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.393,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "ridge",
+     "own_rank": 3,
+     "retrieved": [
+      {
+       "key": "coda_0414_0",
+       "seconds": 1.86,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0414_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0414_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.758,
+       "is_own": false
+      },
+      {
+       "key": "coda_0431_0",
+       "seconds": 1.54,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0431_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0431_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.731,
+       "is_own": false
+      },
+      {
+       "key": "coda_1082_0",
+       "seconds": 1.52,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1082_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1082_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.715,
+       "is_own": true
+      }
+     ]
+    },
+    {
+     "map": "clap_reference",
+     "own_rank": null,
+     "retrieved": [
+      {
+       "key": "coda_1097_0",
+       "seconds": 2.16,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1097_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1097_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.696,
+       "is_own": false
+      },
+      {
+       "key": "coda_0431_0",
+       "seconds": 1.54,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0431_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0431_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.678,
+       "is_own": false
+      },
+      {
+       "key": "coda_0414_0",
+       "seconds": 1.86,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0414_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0414_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.651,
+       "is_own": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cluster": 5,
+   "query": {
+    "key": "coda_1326_0",
+    "seconds": 2.41,
+    "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1326_0.wav",
+    "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1326_0.png",
+    "sample_rate": 40000
+   },
+   "rows": [
+    {
+     "map": "res_nce_only",
+     "own_rank": 1,
+     "retrieved": [
+      {
+       "key": "coda_1326_0",
+       "seconds": 2.41,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1326_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1326_0.png",
+       "sample_rate": 40000,
+       "similarity": 0.52,
+       "is_own": true
+      },
+      {
+       "key": "coda_1296_0",
+       "seconds": 1.99,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1296_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1296_0.png",
+       "sample_rate": 40000,
+       "similarity": 0.479,
+       "is_own": false
+      },
+      {
+       "key": "coda_1300_0",
+       "seconds": 2.14,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1300_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1300_0.png",
+       "sample_rate": 40000,
+       "similarity": 0.475,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "ridge",
+     "own_rank": 2,
+     "retrieved": [
+      {
+       "key": "coda_1328_0",
+       "seconds": 1.94,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1328_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1328_0.png",
+       "sample_rate": 40000,
+       "similarity": 0.872,
+       "is_own": false
+      },
+      {
+       "key": "coda_1326_0",
+       "seconds": 2.41,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1326_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1326_0.png",
+       "sample_rate": 40000,
+       "similarity": 0.864,
+       "is_own": true
+      },
+      {
+       "key": "coda_1218_0",
+       "seconds": 2.06,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1218_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1218_0.png",
+       "sample_rate": 40000,
+       "similarity": 0.863,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "clap_reference",
+     "own_rank": null,
+     "retrieved": [
+      {
+       "key": "coda_1328_0",
+       "seconds": 1.94,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1328_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1328_0.png",
+       "sample_rate": 40000,
+       "similarity": 0.864,
+       "is_own": false
+      },
+      {
+       "key": "coda_1300_0",
+       "seconds": 2.14,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1300_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1300_0.png",
+       "sample_rate": 40000,
+       "similarity": 0.826,
+       "is_own": false
+      },
+      {
+       "key": "coda_1304_0",
+       "seconds": 2.4,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1304_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1304_0.png",
+       "sample_rate": 40000,
+       "similarity": 0.817,
+       "is_own": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cluster": 7,
+   "query": {
+    "key": "coda_1184_0",
+    "seconds": 1.37,
+    "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1184_0.wav",
+    "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1184_0.png",
+    "sample_rate": 48000
+   },
+   "rows": [
+    {
+     "map": "res_nce_only",
+     "own_rank": 2,
+     "retrieved": [
+      {
+       "key": "coda_1129_0",
+       "seconds": 1.34,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1129_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1129_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.485,
+       "is_own": false
+      },
+      {
+       "key": "coda_1184_0",
+       "seconds": 1.37,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1184_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1184_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.474,
+       "is_own": true
+      },
+      {
+       "key": "coda_1122_0",
+       "seconds": 1.36,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1122_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1122_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.347,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "ridge",
+     "own_rank": 2,
+     "retrieved": [
+      {
+       "key": "coda_1129_0",
+       "seconds": 1.34,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1129_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1129_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.722,
+       "is_own": false
+      },
+      {
+       "key": "coda_1184_0",
+       "seconds": 1.37,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1184_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1184_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.68,
+       "is_own": true
+      },
+      {
+       "key": "coda_1174_0",
+       "seconds": 1.33,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1174_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1174_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.673,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "clap_reference",
+     "own_rank": null,
+     "retrieved": [
+      {
+       "key": "coda_1174_0",
+       "seconds": 1.33,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1174_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1174_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.748,
+       "is_own": false
+      },
+      {
+       "key": "coda_1129_0",
+       "seconds": 1.34,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1129_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1129_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.731,
+       "is_own": false
+      },
+      {
+       "key": "coda_1197_0",
+       "seconds": 1.52,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1197_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1197_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.726,
+       "is_own": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cluster": 2,
+   "query": {
+    "key": "coda_0683_0",
+    "seconds": 1.78,
+    "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0683_0.wav",
+    "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0683_0.png",
+    "sample_rate": 48000
+   },
+   "rows": [
+    {
+     "map": "res_nce_only",
+     "own_rank": 2,
+     "retrieved": [
+      {
+       "key": "coda_0671_0",
+       "seconds": 1.19,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0671_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0671_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.551,
+       "is_own": false
+      },
+      {
+       "key": "coda_0683_0",
+       "seconds": 1.78,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0683_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0683_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.522,
+       "is_own": true
+      },
+      {
+       "key": "coda_0618_0",
+       "seconds": 2.02,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0618_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0618_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.518,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "ridge",
+     "own_rank": 8,
+     "retrieved": [
+      {
+       "key": "coda_0617_0",
+       "seconds": 2.07,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0617_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0617_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.721,
+       "is_own": false
+      },
+      {
+       "key": "coda_0654_0",
+       "seconds": 2.08,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0654_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0654_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.697,
+       "is_own": false
+      },
+      {
+       "key": "coda_0688_0",
+       "seconds": 1.73,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0688_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0688_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.692,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "clap_reference",
+     "own_rank": null,
+     "retrieved": [
+      {
+       "key": "coda_0671_0",
+       "seconds": 1.19,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0671_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0671_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.827,
+       "is_own": false
+      },
+      {
+       "key": "coda_0682_0",
+       "seconds": 1.78,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0682_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0682_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.72,
+       "is_own": false
+      },
+      {
+       "key": "coda_0589_0",
+       "seconds": 1.93,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0589_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0589_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.717,
+       "is_own": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cluster": 4,
+   "query": {
+    "key": "coda_0015_0",
+    "seconds": 1.67,
+    "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0015_0.wav",
+    "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0015_0.png",
+    "sample_rate": 44100
+   },
+   "rows": [
+    {
+     "map": "res_nce_only",
+     "own_rank": 2,
+     "retrieved": [
+      {
+       "key": "coda_0004_0",
+       "seconds": 2.11,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0004_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0004_0.png",
+       "sample_rate": 44100,
+       "similarity": 0.569,
+       "is_own": false
+      },
+      {
+       "key": "coda_0015_0",
+       "seconds": 1.67,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0015_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0015_0.png",
+       "sample_rate": 44100,
+       "similarity": 0.562,
+       "is_own": true
+      },
+      {
+       "key": "coda_0005_0",
+       "seconds": 1.63,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0005_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0005_0.png",
+       "sample_rate": 44100,
+       "similarity": 0.555,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "ridge",
+     "own_rank": 3,
+     "retrieved": [
+      {
+       "key": "coda_0004_0",
+       "seconds": 2.11,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0004_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0004_0.png",
+       "sample_rate": 44100,
+       "similarity": 0.779,
+       "is_own": false
+      },
+      {
+       "key": "coda_0007_0",
+       "seconds": 2.05,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0007_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0007_0.png",
+       "sample_rate": 44100,
+       "similarity": 0.774,
+       "is_own": false
+      },
+      {
+       "key": "coda_0015_0",
+       "seconds": 1.67,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0015_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0015_0.png",
+       "sample_rate": 44100,
+       "similarity": 0.763,
+       "is_own": true
+      }
+     ]
+    },
+    {
+     "map": "clap_reference",
+     "own_rank": null,
+     "retrieved": [
+      {
+       "key": "coda_0017_0",
+       "seconds": 2.19,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0017_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0017_0.png",
+       "sample_rate": 44100,
+       "similarity": 0.878,
+       "is_own": false
+      },
+      {
+       "key": "coda_0010_0",
+       "seconds": 2.2,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0010_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0010_0.png",
+       "sample_rate": 44100,
+       "similarity": 0.874,
+       "is_own": false
+      },
+      {
+       "key": "coda_0007_0",
+       "seconds": 2.05,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0007_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0007_0.png",
+       "sample_rate": 44100,
+       "similarity": 0.873,
+       "is_own": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cluster": 6,
+   "query": {
+    "key": "coda_0937_0",
+    "seconds": 1.93,
+    "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0937_0.wav",
+    "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0937_0.png",
+    "sample_rate": 48000
+   },
+   "rows": [
+    {
+     "map": "res_nce_only",
+     "own_rank": 5,
+     "retrieved": [
+      {
+       "key": "coda_0986_0",
+       "seconds": 2.35,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0986_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0986_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.613,
+       "is_own": false
+      },
+      {
+       "key": "coda_0932_0",
+       "seconds": 1.85,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0932_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0932_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.605,
+       "is_own": false
+      },
+      {
+       "key": "coda_1023_0",
+       "seconds": 2.18,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1023_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1023_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.604,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "ridge",
+     "own_rank": 12,
+     "retrieved": [
+      {
+       "key": "coda_0986_0",
+       "seconds": 2.35,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0986_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0986_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.851,
+       "is_own": false
+      },
+      {
+       "key": "coda_1023_0",
+       "seconds": 2.18,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1023_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1023_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.85,
+       "is_own": false
+      },
+      {
+       "key": "coda_0932_0",
+       "seconds": 1.85,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0932_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0932_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.841,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "clap_reference",
+     "own_rank": null,
+     "retrieved": [
+      {
+       "key": "coda_0986_0",
+       "seconds": 2.35,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0986_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0986_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.811,
+       "is_own": false
+      },
+      {
+       "key": "coda_0868_0",
+       "seconds": 2.42,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0868_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0868_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.773,
+       "is_own": false
+      },
+      {
+       "key": "coda_1023_0",
+       "seconds": 2.18,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1023_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1023_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.738,
+       "is_own": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cluster": 0,
+   "query": {
+    "key": "coda_0614_0",
+    "seconds": 2.03,
+    "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0614_0.wav",
+    "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0614_0.png",
+    "sample_rate": 48000
+   },
+   "rows": [
+    {
+     "map": "res_nce_only",
+     "own_rank": 2,
+     "retrieved": [
+      {
+       "key": "coda_0739_0",
+       "seconds": 1.43,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0739_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0739_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.645,
+       "is_own": false
+      },
+      {
+       "key": "coda_0614_0",
+       "seconds": 2.03,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0614_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0614_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.599,
+       "is_own": true
+      },
+      {
+       "key": "coda_1451_0",
+       "seconds": 2.06,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1451_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1451_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.533,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "ridge",
+     "own_rank": 1,
+     "retrieved": [
+      {
+       "key": "coda_0614_0",
+       "seconds": 2.03,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0614_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0614_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.842,
+       "is_own": true
+      },
+      {
+       "key": "coda_0586_0",
+       "seconds": 1.89,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0586_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0586_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.775,
+       "is_own": false
+      },
+      {
+       "key": "coda_0739_0",
+       "seconds": 1.43,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0739_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0739_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.769,
+       "is_own": false
+      }
+     ]
+    },
+    {
+     "map": "clap_reference",
+     "own_rank": null,
+     "retrieved": [
+      {
+       "key": "coda_0739_0",
+       "seconds": 1.43,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0739_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0739_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.79,
+       "is_own": false
+      },
+      {
+       "key": "coda_0586_0",
+       "seconds": 1.89,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0586_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_0586_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.771,
+       "is_own": false
+      },
+      {
+       "key": "coda_1450_0",
+       "seconds": 2.52,
+       "audio": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1450_0.wav",
+       "spec": "bridge_examples/2026-11-28_bridge_dswp_openwhistle_w2v2/coda_1450_0.png",
+       "sample_rate": 48000,
+       "similarity": 0.606,
+       "is_own": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ks": [
+  1,
+  2,
+  5,
+  10,
+  20,
+  50,
+  100
+ ],
+ "generated": "2026-11-29T00:59:39+0100",
+ "host": "node8",
+ "seconds": 236
+}

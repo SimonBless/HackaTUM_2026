@@ -1,0 +1,413 @@
+# Raw label codes (exactly as stored in the manifests) -> readable English names.
+#
+# Per dataset:
+#   level:   manifest label column the codes live in (species | call_type)
+#   classes: code -> {name, prompt, [exclude], [note]}
+#     name:    short readable class name
+#     prompt:  the phrase substituted for {X} in configs/templates.yaml (adds the animal for call types)
+#     exclude: true -> not in the manifest (technical marker / non-call / unclassified); skipped by embed_text.py
+#              unless --all-classes is given
+#
+# Sources: analysis/dataset_inspection/<dataset>/summary.md;
+#   zebra finch: Elie & Theunissen (2016), "The vocal repertoire of the domesticated zebra finch: a data-driven
+#   approach to decipher the information-bearing acoustic features of communication signals", Anim. Cogn. 19;
+#   MeerKAT: Schaefer-Zimmermann et al. (2024), animal2vec and MeerKAT; Manser (1998/2001), meerkat call repertoire.
+
+esc50:
+  level: species  # ESC-50 `category` (sound-source class, not a biological species); stored in the species column
+  classes:
+    dog: {name: dog, prompt: dog barking}
+    rooster: {name: rooster, prompt: rooster crowing}
+    pig: {name: pig, prompt: pig grunting}
+    cow: {name: cow, prompt: cow mooing}
+    frog: {name: frog, prompt: frog croaking}
+    cat: {name: cat, prompt: cat meowing}
+    hen: {name: hen, prompt: hen clucking}
+    insects: {name: insects, prompt: flying insects buzzing}
+    sheep: {name: sheep, prompt: sheep bleating}
+    crow: {name: crow, prompt: crow cawing}
+    rain: {name: rain, prompt: rain}
+    sea_waves: {name: sea waves, prompt: sea waves}
+    crackling_fire: {name: crackling fire, prompt: crackling fire}
+    crickets: {name: crickets, prompt: crickets chirping}
+    chirping_birds: {name: chirping birds, prompt: birds chirping}
+    water_drops: {name: water drops, prompt: water drops}
+    wind: {name: wind, prompt: wind}
+    pouring_water: {name: pouring water, prompt: pouring water}
+    toilet_flush: {name: toilet flush, prompt: toilet flushing}
+    thunderstorm: {name: thunderstorm, prompt: thunderstorm}
+    crying_baby: {name: crying baby, prompt: baby crying}
+    sneezing: {name: sneezing, prompt: person sneezing}
+    clapping: {name: clapping, prompt: hands clapping}
+    breathing: {name: breathing, prompt: person breathing}
+    coughing: {name: coughing, prompt: person coughing}
+    footsteps: {name: footsteps, prompt: footsteps}
+    laughing: {name: laughing, prompt: person laughing}
+    brushing_teeth: {name: brushing teeth, prompt: brushing teeth}
+    snoring: {name: snoring, prompt: person snoring}
+    drinking_sipping: {name: drinking and sipping, prompt: person drinking and sipping}
+    door_wood_knock: {name: knock on a wooden door, prompt: knocking on a wooden door}
+    mouse_click: {name: mouse click, prompt: computer mouse clicking}
+    keyboard_typing: {name: keyboard typing, prompt: typing on a keyboard}
+    door_wood_creaks: {name: creaking wooden door, prompt: wooden door creaking}
+    can_opening: {name: can opening, prompt: can being opened}
+    washing_machine: {name: washing machine, prompt: washing machine}
+    vacuum_cleaner: {name: vacuum cleaner, prompt: vacuum cleaner}
+    clock_alarm: {name: alarm clock, prompt: alarm clock ringing}
+    clock_tick: {name: clock tick, prompt: clock ticking}
+    glass_breaking: {name: glass breaking, prompt: glass breaking}
+    helicopter: {name: helicopter, prompt: helicopter}
+    chainsaw: {name: chainsaw, prompt: chainsaw}
+    siren: {name: siren, prompt: siren}
+    car_horn: {name: car horn, prompt: car horn honking}
+    engine: {name: engine, prompt: engine running}
+    train: {name: train, prompt: train}
+    church_bells: {name: church bells, prompt: church bells ringing}
+    airplane: {name: airplane, prompt: airplane}
+    fireworks: {name: fireworks, prompt: fireworks}
+    hand_saw: {name: hand saw, prompt: hand saw cutting wood}
+
+urbansound8k:
+  level: species  # UrbanSound8K class (sound source); the classID is the 2nd field of the file name fsID-classID-occ-slice
+  classes:
+    air_conditioner: {name: air conditioner, prompt: an air conditioner humming}
+    car_horn: {name: car horn, prompt: a car horn honking}
+    children_playing: {name: children playing, prompt: children playing}
+    dog_bark: {name: dog bark, prompt: a dog barking}
+    drilling: {name: drilling, prompt: drilling}
+    engine_idling: {name: engine idling, prompt: an engine idling}
+    gun_shot: {name: gun shot, prompt: a gun shot}
+    jackhammer: {name: jackhammer, prompt: a jackhammer}
+    siren: {name: siren, prompt: a siren}
+    street_music: {name: street music, prompt: street music}
+zebra_finch:
+  level: call_type  # normalised two-letter prefixes (summary.md "Call types"); all clips are Taeniopygia guttata
+  classes:
+    Ag: {name: aggressive call, prompt: zebra finch aggressive wsst call,
+         note: "Wsst / aggressive call: noisy broadband hiss given while supplanting or attacking another bird"}
+    Be: {name: begging call, prompt: zebra finch chick begging call,
+         note: "Begging calls of chicks/fledglings, emitted in sequences when soliciting food from a parent"}
+    DC: {name: distance call, prompt: zebra finch distance call,
+         note: "Loud contact call given when birds are out of sight of each other; harmonic stack, sex-specific"}
+    Di: {name: distress call, prompt: zebra finch distress call,
+         note: "Loud, long, high-pitched call given when the bird is held or trapped"}
+    LT: {name: long tonal call, prompt: zebra finch juvenile long tonal call,
+         note: "Juvenile precursor of the distance call, given by chicks/fledglings when separated from the family"}
+    Ne: {name: nest call, prompt: zebra finch nest call,
+         note: "Soft short calls (incl. 'ark' and 'kackle' variants) exchanged by partners at the nest"}
+    So: {name: song, prompt: zebra finch song,
+         note: "Learned male song: introductory notes followed by repeated motifs of several syllables"}
+    Te: {name: tet call, prompt: zebra finch tet call,
+         note: "Soft, short, low-amplitude contact call used constantly between nearby birds"}
+    Th: {name: thuk call, prompt: zebra finch thuk alarm call,
+         note: "Very short, low-pitched alarm call, typically given at the nest when a predator is near"}
+    Tu: {name: tuck call, prompt: zebra finch tuck alarm call,
+         note: "Short soft alarm call given by alarmed birds, e.g. when startled or before flying off"}
+    Wh: {name: whine call, prompt: zebra finch whine call,
+         note: "Soft, long, high-pitched whining call given by partners during nest and pair interactions"}
+
+meerkat:
+  level: call_type  # `lbl` strings from the MeerKAT h5 files (summary.md "Classes")
+  classes:
+    cc: {name: close call, prompt: meerkat close call,
+         note: "Soft contact call given almost continuously while foraging, keeping group cohesion"}
+    sn: {name: short note, prompt: meerkat short note call,
+         note: "Very short, quiet note, often repeated while foraging or moving"}
+    soc: {name: social call, prompt: meerkat social call,
+          note: "Calls exchanged in close social interactions (grooming, huddling, pups/adults); varied"}
+    oth: {name: other call, prompt: meerkat call of another type, exclude: true,
+          note: "Other / unclassified meerkat vocalisations"}
+    al: {name: alarm call, prompt: meerkat alarm call,
+         note: "Loud, harsh, often broadband call given when a predator (aerial or terrestrial) is detected"}
+    agg: {name: aggression call, prompt: meerkat aggression call,
+          note: "Harsh growls, spits and screams during fights, food competition or territorial encounters"}
+    mo: {name: move call, prompt: meerkat move call,
+         note: "Call given to initiate or coordinate the group moving to a new foraging patch"}
+    ld: {name: lead call, prompt: meerkat lead call,
+         note: "Call by an individual leading the group, e.g. towards the sleeping burrow"}
+    eating: {name: eating sound, prompt: meerkat eating, exclude: true,
+             note: "Chewing / crunching while eating prey; not a vocalisation but an animal sound"}
+    synch: {name: synchronisation marker, prompt: synchronisation signal on a recording, exclude: true,
+            note: "Presumed recording-synchronisation signal (~1.3 s), not a meerkat call"}
+    beep: {name: beep, prompt: electronic beep, exclude: true,
+           note: "Presumed technical synchronisation beep, co-occurs with synch; not a meerkat call"}
+
+watkins:
+  level: species  # raw BEANS `label` strings of the Watkins Marine Mammal Sound Database ("best of" cuts)
+  classes:
+    Atlantic_Spotted_Dolphin: {name: Atlantic spotted dolphin, prompt: Atlantic spotted dolphin whistling and clicking}
+    Bearded_Seal: {name: bearded seal, prompt: bearded seal trilling underwater}
+    "Beluga,_White_Whale": {name: beluga whale, prompt: beluga whale chirping and whistling}
+    Bottlenose_Dolphin: {name: bottlenose dolphin, prompt: bottlenose dolphin whistling and clicking}
+    Bowhead_Whale: {name: bowhead whale, prompt: bowhead whale moaning}
+    Clymene_Dolphin: {name: Clymene dolphin, prompt: Clymene dolphin whistling}
+    Common_Dolphin: {name: common dolphin, prompt: common dolphin whistling and clicking}
+    False_Killer_Whale: {name: false killer whale, prompt: false killer whale whistling and clicking}
+    "Fin,_Finback_Whale": {name: fin whale, prompt: fin whale low-frequency pulses}
+    Frasers_Dolphin: {name: Fraser's dolphin, prompt: Fraser's dolphin whistling}
+    "Grampus,_Rissos_Dolphin": {name: Risso's dolphin, prompt: Risso's dolphin clicking and buzzing}
+    Harp_Seal: {name: harp seal, prompt: harp seal calling underwater}
+    Humpback_Whale: {name: humpback whale, prompt: humpback whale song}
+    Killer_Whale: {name: killer whale, prompt: killer whale calling}
+    Leopard_Seal: {name: leopard seal, prompt: leopard seal trilling underwater}
+    Long-Finned_Pilot_Whale: {name: long-finned pilot whale, prompt: long-finned pilot whale whistling and calling}
+    Melon_Headed_Whale: {name: melon-headed whale, prompt: melon-headed whale whistling and clicking}
+    Minke_Whale: {name: minke whale, prompt: minke whale pulse trains}
+    Narwhal: {name: narwhal, prompt: narwhal clicking and whistling}
+    Northern_Right_Whale: {name: North Atlantic right whale, prompt: North Atlantic right whale upcalls and moans}
+    Pantropical_Spotted_Dolphin: {name: pantropical spotted dolphin, prompt: pantropical spotted dolphin whistling}
+    Ross_Seal: {name: Ross seal, prompt: Ross seal siren call}
+    Rough-Toothed_Dolphin: {name: rough-toothed dolphin, prompt: rough-toothed dolphin whistling and clicking}
+    Short-Finned_Pacific_Pilot_Whale: {name: short-finned pilot whale, prompt: short-finned pilot whale whistling and calling}
+    Southern_Right_Whale: {name: southern right whale, prompt: southern right whale moaning}
+    Sperm_Whale: {name: sperm whale, prompt: sperm whale clicking}
+    Spinner_Dolphin: {name: spinner dolphin, prompt: spinner dolphin whistling and clicking}
+    Striped_Dolphin: {name: striped dolphin, prompt: striped dolphin whistling}
+    Walrus: {name: walrus, prompt: walrus knocking and bell sounds underwater}
+    White-beaked_Dolphin: {name: white-beaked dolphin, prompt: white-beaked dolphin whistling and clicking}
+    White-sided_Dolphin: {name: Atlantic white-sided dolphin, prompt: Atlantic white-sided dolphin whistling}
+
+animal_sounds:
+  level: call_type  # codes are unique across the parts (dogs: bark context; giant otter: call type; macaque; orca)
+  classes:
+    aggression: {name: dog disturbance bark, prompt: dog barking aggressively at a stranger}
+    contact: {name: dog isolation bark, prompt: dog barking when left alone}
+    play: {name: dog play bark, prompt: dog barking during play}
+    ascending scream: {name: giant otter ascending scream, prompt: giant otter ascending scream}
+    bark: {name: giant otter bark, prompt: giant otter alarm bark}
+    begging call: {name: giant otter begging call, prompt: giant otter begging call}
+    begging scream: {name: giant otter begging scream, prompt: giant otter begging scream}
+    begging scream gradation: {name: giant otter begging scream gradation, prompt: giant otter graded begging scream}
+    close call: {name: giant otter close call, prompt: giant otter close call}
+    contact call: {name: giant otter contact call, prompt: giant otter contact call}
+    contact call gradation: {name: giant otter contact call gradation, prompt: giant otter graded contact call}
+    growl: {name: giant otter growl, prompt: giant otter growl}
+    hah: {name: giant otter hah, prompt: giant otter hah sound}
+    hum: {name: giant otter hum, prompt: giant otter hum}
+    hum gradation: {name: giant otter hum gradation, prompt: giant otter graded hum}
+    hum short: {name: giant otter short hum, prompt: giant otter short hum}
+    isolation call: {name: giant otter isolation call, prompt: giant otter isolation call}
+    snort: {name: giant otter snort, prompt: giant otter snort}
+    suckling call: {name: giant otter suckling call, prompt: giant otter suckling call}
+    underwater call: {name: giant otter underwater call, prompt: giant otter underwater call}
+    wavering scream: {name: giant otter wavering scream, prompt: giant otter wavering scream}
+    whine: {name: giant otter whine, prompt: giant otter whine}
+    whistle: {name: giant otter whistle, prompt: giant otter whistle}
+    whistle double: {name: giant otter double whistle, prompt: giant otter double whistle}
+    coo: {name: macaque coo call, prompt: macaque coo call}
+    call: {name: killer whale call, prompt: killer whale call on a hydrophone}
+    no_call: {name: underwater noise, prompt: underwater noise without whale calls}
+
+inat_mini:
+  level: species  # iNatSoundsMini `label` (scientific binomial); subset: see hackatum.datasets.inat_mini
+  classes:
+    Acanthiza pusilla: {name: brown thornbill, prompt: brown thornbill singing}
+    Accipiter cooperii: {name: Cooper's hawk, prompt: Cooper's hawk calling}
+    Acris crepitans: {name: northern cricket frog, prompt: northern cricket frog calling}
+    Acrocephalus arundinaceus: {name: great reed warbler, prompt: great reed warbler singing}
+    Acrocephalus dumetorum: {name: Blyth's reed warbler, prompt: Blyth's reed warbler singing}
+    Actitis hypoleucos: {name: common sandpiper, prompt: common sandpiper calling}
+    Aegithalos caudatus: {name: long-tailed tit, prompt: long-tailed tit calling}
+    Alauda arvensis: {name: Eurasian skylark, prompt: Eurasian skylark singing}
+    Alopochen aegyptiaca: {name: Egyptian goose, prompt: Egyptian goose honking}
+    Alytes obstetricans: {name: common midwife toad, prompt: common midwife toad calling}
+    Anas platyrhynchos: {name: mallard, prompt: mallard quacking}
+    Anaxyrus woodhousii: {name: Woodhouse's toad, prompt: Woodhouse's toad calling}
+    Anthus trivialis: {name: tree pipit, prompt: tree pipit singing}
+    Aphelocoma californica: {name: California scrub-jay, prompt: California scrub-jay calling}
+    Apus apus: {name: common swift, prompt: common swift screaming}
+    Ardea herodias: {name: great blue heron, prompt: great blue heron croaking}
+    Asio otus: {name: long-eared owl, prompt: long-eared owl hooting}
+    Baeolophus atricristatus: {name: black-crested titmouse, prompt: black-crested titmouse singing}
+    Baeolophus bicolor: {name: tufted titmouse, prompt: tufted titmouse singing}
+    Baeolophus inornatus: {name: oak titmouse, prompt: oak titmouse singing}
+    Bambusicola sonorivox: {name: Taiwan bamboo-partridge, prompt: Taiwan bamboo-partridge calling}
+    Bombina bombina: {name: European fire-bellied toad, prompt: European fire-bellied toad calling}
+    Bombycilla cedrorum: {name: cedar waxwing, prompt: cedar waxwing calling}
+    Branta canadensis: {name: Canada goose, prompt: Canada goose honking}
+    Bubo virginianus: {name: great horned owl, prompt: great horned owl hooting}
+    Burhinus grallarius: {name: bush stone-curlew, prompt: bush stone-curlew wailing}
+    Buteo buteo: {name: common buzzard, prompt: common buzzard calling}
+    Buteo lineatus: {name: red-shouldered hawk, prompt: red-shouldered hawk calling}
+    Buteo platypterus: {name: broad-winged hawk, prompt: broad-winged hawk calling}
+    Cacatua galerita: {name: sulphur-crested cockatoo, prompt: sulphur-crested cockatoo screeching}
+    Cacosternum nanum: {name: bronze caco frog, prompt: bronze caco frog calling}
+    Callipepla californica: {name: California quail, prompt: California quail calling}
+    Campylorhynchus brunneicapillus: {name: cactus wren, prompt: cactus wren singing}
+    Canis latrans: {name: coyote, prompt: coyote howling}
+    Caprimulgus ruficollis: {name: red-necked nightjar, prompt: red-necked nightjar singing}
+    Cardellina canadensis: {name: Canada warbler, prompt: Canada warbler singing}
+    Catharus ustulatus: {name: Swainson's thrush, prompt: Swainson's thrush singing}
+    Certhia americana: {name: brown creeper, prompt: brown creeper singing}
+    Certhia brachydactyla: {name: short-toed treecreeper, prompt: short-toed treecreeper singing}
+    Certhia familiaris: {name: Eurasian treecreeper, prompt: Eurasian treecreeper singing}
+    Chaetura pelagica: {name: chimney swift, prompt: chimney swift chattering}
+    Charadrius vociferus: {name: killdeer, prompt: killdeer calling}
+    Chorthippus mollis: {name: lesser field grasshopper, prompt: lesser field grasshopper stridulating}
+    Cicada barbara: {name: Cicada barbara cicada, prompt: Cicada barbara cicada singing}
+    Cicada orni: {name: ash cicada, prompt: ash cicada singing}
+    Cistothorus palustris: {name: marsh wren, prompt: marsh wren singing}
+    Coccyzus americanus: {name: yellow-billed cuckoo, prompt: yellow-billed cuckoo calling}
+    Colaptes auratus: {name: northern flicker, prompt: northern flicker calling}
+    Colinus virginianus: {name: northern bobwhite, prompt: northern bobwhite whistling}
+    Columba palumbus: {name: common wood pigeon, prompt: common wood pigeon cooing}
+    Contopus cooperi: {name: olive-sided flycatcher, prompt: olive-sided flycatcher singing}
+    Contopus virens: {name: eastern wood-pewee, prompt: eastern wood-pewee singing}
+    Corthylio calendula: {name: ruby-crowned kinglet, prompt: ruby-crowned kinglet singing}
+    Corvus brachyrhynchos: {name: American crow, prompt: American crow cawing}
+    Corvus cornix: {name: hooded crow, prompt: hooded crow cawing}
+    Corvus corone: {name: carrion crow, prompt: carrion crow cawing}
+    Corvus monedula: {name: jackdaw, prompt: jackdaw calling}
+    Corvus ossifragus: {name: fish crow, prompt: fish crow calling}
+    Coturnix coturnix: {name: common quail, prompt: common quail calling}
+    Crex crex: {name: corncrake, prompt: corncrake calling}
+    Crinia signifera: {name: common eastern froglet, prompt: common eastern froglet calling}
+    Curruca communis: {name: greater whitethroat, prompt: greater whitethroat singing}
+    Curruca curruca: {name: lesser whitethroat, prompt: lesser whitethroat singing}
+    Cyanistes caeruleus: {name: Eurasian blue tit, prompt: Eurasian blue tit singing}
+    Cyanocitta cristata: {name: blue jay, prompt: blue jay calling}
+    Cyanocitta stelleri: {name: Steller's jay, prompt: Steller's jay calling}
+    Cygnus buccinator: {name: trumpeter swan, prompt: trumpeter swan trumpeting}
+    Dendrocopos major: {name: great spotted woodpecker, prompt: great spotted woodpecker drumming and calling}
+    Dryobates villosus: {name: hairy woodpecker, prompt: hairy woodpecker calling}
+    Emberiza calandra: {name: corn bunting, prompt: corn bunting singing}
+    Empidonax virescens: {name: Acadian flycatcher, prompt: Acadian flycatcher singing}
+    Gastrophryne carolinensis: {name: eastern narrow-mouthed toad, prompt: eastern narrow-mouthed toad calling}
+    Geothlypis trichas: {name: common yellowthroat, prompt: common yellowthroat singing}
+    Gerygone olivacea: {name: white-throated gerygone, prompt: white-throated gerygone singing}
+    Hyla arborea: {name: European tree frog, prompt: European tree frog calling}
+    Hyla squirella: {name: squirrel treefrog, prompt: squirrel treefrog calling}
+    Hyla versicolor: {name: gray treefrog, prompt: gray treefrog calling}
+    Hylocichla mustelina: {name: wood thrush, prompt: wood thrush singing}
+    Hypsipetes amaurotis: {name: brown-eared bulbul, prompt: brown-eared bulbul calling}
+    Limnodynastes dumerilii: {name: eastern banjo frog, prompt: eastern banjo frog calling}
+    Locustella luscinioides: {name: Savi's warbler, prompt: Savi's warbler singing}
+    Manorina melanophrys: {name: bell miner, prompt: bell miner calling}
+    Melanerpes carolinus: {name: red-bellied woodpecker, prompt: red-bellied woodpecker calling}
+    Melozone crissalis: {name: California towhee, prompt: California towhee calling}
+    Molothrus ater: {name: brown-headed cowbird, prompt: brown-headed cowbird singing}
+    Oriolus sagittatus: {name: olive-backed oriole, prompt: olive-backed oriole singing}
+    Otus scops: {name: Eurasian scops owl, prompt: Eurasian scops owl calling}
+    Pardalotus punctatus: {name: spotted pardalote, prompt: spotted pardalote calling}
+    Pardalotus striatus: {name: striated pardalote, prompt: striated pardalote calling}
+    Passer montanus: {name: Eurasian tree sparrow, prompt: Eurasian tree sparrow chirping}
+    Passerina cyanea: {name: indigo bunting, prompt: indigo bunting singing}
+    Phoenicurus phoenicurus: {name: common redstart, prompt: common redstart singing}
+    Phylloscopus ibericus: {name: Iberian chiffchaff, prompt: Iberian chiffchaff singing}
+    Picus viridis: {name: Eurasian green woodpecker, prompt: Eurasian green woodpecker calling}
+    Piranga ludoviciana: {name: western tanager, prompt: western tanager singing}
+    Piranga olivacea: {name: scarlet tanager, prompt: scarlet tanager singing}
+    Prunella modularis: {name: dunnock, prompt: dunnock singing}
+    Pseudacris fouquettei: {name: Cajun chorus frog, prompt: Cajun chorus frog calling}
+    Pseudacris hypochondriaca: {name: Baja California treefrog, prompt: Baja California treefrog calling}
+    Pterophylla camellifolia: {name: common true katydid, prompt: common true katydid calling}
+    Quiscalus major: {name: boat-tailed grackle, prompt: boat-tailed grackle calling}
+    Seiurus aurocapilla: {name: ovenbird, prompt: ovenbird singing}
+    Setophaga americana: {name: northern parula, prompt: northern parula singing}
+    Setophaga discolor: {name: prairie warbler, prompt: prairie warbler singing}
+    Spinus psaltria: {name: lesser goldfinch, prompt: lesser goldfinch singing}
+    Spizella passerina: {name: chipping sparrow, prompt: chipping sparrow singing}
+    Spizella pusilla: {name: field sparrow, prompt: field sparrow singing}
+    Sturnella neglecta: {name: western meadowlark, prompt: western meadowlark singing}
+    Sturnus vulgaris: {name: European starling, prompt: European starling singing}
+    Sylvia atricapilla: {name: Eurasian blackcap, prompt: Eurasian blackcap singing}
+    Sylvia borin: {name: garden warbler, prompt: garden warbler singing}
+    Tamias striatus: {name: eastern chipmunk, prompt: eastern chipmunk chipping}
+    Tettigettalna argentata: {name: Tettigettalna argentata cicada, prompt: Tettigettalna argentata cicada singing}
+    Troglodytes hiemalis: {name: winter wren, prompt: winter wren singing}
+    Turdus migratorius: {name: American robin, prompt: American robin singing}
+    Turdus pilaris: {name: fieldfare, prompt: fieldfare calling}
+    Turdus viscivorus: {name: mistle thrush, prompt: mistle thrush singing}
+    Vireo bellii: {name: Bell's vireo, prompt: Bell's vireo singing}
+    Vireo solitarius: {name: blue-headed vireo, prompt: blue-headed vireo singing}
+    Zonotrichia leucophrys: {name: white-crowned sparrow, prompt: white-crowned sparrow singing}
+
+# BEGIN animal_mix (generated by scripts/make_animal_mix_configs.py, do not edit by hand)
+animal_mix:
+  level: species  # pooled class string "<animal> <call/sound>" = origin prompt
+  classes:
+    dog barking: {name: dog barking, origin: esc50/dog, prompt: dog barking}
+    rooster crowing: {name: rooster crowing, origin: esc50/rooster, prompt: rooster crowing}
+    pig grunting: {name: pig grunting, origin: esc50/pig, prompt: pig grunting}
+    cow mooing: {name: cow mooing, origin: esc50/cow, prompt: cow mooing}
+    frog croaking: {name: frog croaking, origin: esc50/frog, prompt: frog croaking}
+    cat meowing: {name: cat meowing, origin: esc50/cat, prompt: cat meowing}
+    hen clucking: {name: hen clucking, origin: esc50/hen, prompt: hen clucking}
+    flying insects buzzing: {name: flying insects buzzing, origin: esc50/insects, prompt: flying insects buzzing}
+    sheep bleating: {name: sheep bleating, origin: esc50/sheep, prompt: sheep bleating}
+    crow cawing: {name: crow cawing, origin: esc50/crow, prompt: crow cawing}
+    crickets chirping: {name: crickets chirping, origin: esc50/crickets, prompt: crickets chirping}
+    birds chirping: {name: birds chirping, origin: esc50/chirping_birds, prompt: birds chirping}
+    Atlantic spotted dolphin whistling and clicking: {name: Atlantic spotted dolphin whistling and clicking, origin: watkins/Atlantic_Spotted_Dolphin, prompt: Atlantic spotted dolphin whistling and clicking}
+    bearded seal trilling underwater: {name: bearded seal trilling underwater, origin: watkins/Bearded_Seal, prompt: bearded seal trilling underwater}
+    beluga whale chirping and whistling: {name: beluga whale chirping and whistling, origin: 'watkins/Beluga,_White_Whale', prompt: beluga whale chirping and whistling}
+    bottlenose dolphin whistling and clicking: {name: bottlenose dolphin whistling and clicking, origin: watkins/Bottlenose_Dolphin, prompt: bottlenose dolphin whistling and clicking}
+    bowhead whale moaning: {name: bowhead whale moaning, origin: watkins/Bowhead_Whale, prompt: bowhead whale moaning}
+    Clymene dolphin whistling: {name: Clymene dolphin whistling, origin: watkins/Clymene_Dolphin, prompt: Clymene dolphin whistling}
+    common dolphin whistling and clicking: {name: common dolphin whistling and clicking, origin: watkins/Common_Dolphin, prompt: common dolphin whistling and clicking}
+    false killer whale whistling and clicking: {name: false killer whale whistling and clicking, origin: watkins/False_Killer_Whale, prompt: false killer whale whistling and clicking}
+    fin whale low-frequency pulses: {name: fin whale low-frequency pulses, origin: 'watkins/Fin,_Finback_Whale', prompt: fin whale low-frequency pulses}
+    Fraser's dolphin whistling: {name: Fraser's dolphin whistling, origin: watkins/Frasers_Dolphin, prompt: Fraser's dolphin whistling}
+    Risso's dolphin clicking and buzzing: {name: Risso's dolphin clicking and buzzing, origin: 'watkins/Grampus,_Rissos_Dolphin', prompt: Risso's dolphin clicking and buzzing}
+    harp seal calling underwater: {name: harp seal calling underwater, origin: watkins/Harp_Seal, prompt: harp seal calling underwater}
+    humpback whale song: {name: humpback whale song, origin: watkins/Humpback_Whale, prompt: humpback whale song}
+    killer whale calling: {name: killer whale calling, origin: watkins/Killer_Whale, prompt: killer whale calling}
+    leopard seal trilling underwater: {name: leopard seal trilling underwater, origin: watkins/Leopard_Seal, prompt: leopard seal trilling underwater}
+    long-finned pilot whale whistling and calling: {name: long-finned pilot whale whistling and calling, origin: watkins/Long-Finned_Pilot_Whale, prompt: long-finned pilot whale whistling and calling}
+    melon-headed whale whistling and clicking: {name: melon-headed whale whistling and clicking, origin: watkins/Melon_Headed_Whale, prompt: melon-headed whale whistling and clicking}
+    minke whale pulse trains: {name: minke whale pulse trains, origin: watkins/Minke_Whale, prompt: minke whale pulse trains}
+    narwhal clicking and whistling: {name: narwhal clicking and whistling, origin: watkins/Narwhal, prompt: narwhal clicking and whistling}
+    North Atlantic right whale upcalls and moans: {name: North Atlantic right whale upcalls and moans, origin: watkins/Northern_Right_Whale, prompt: North Atlantic right whale upcalls and moans}
+    pantropical spotted dolphin whistling: {name: pantropical spotted dolphin whistling, origin: watkins/Pantropical_Spotted_Dolphin, prompt: pantropical spotted dolphin whistling}
+    Ross seal siren call: {name: Ross seal siren call, origin: watkins/Ross_Seal, prompt: Ross seal siren call}
+    rough-toothed dolphin whistling and clicking: {name: rough-toothed dolphin whistling and clicking, origin: watkins/Rough-Toothed_Dolphin, prompt: rough-toothed dolphin whistling and clicking}
+    short-finned pilot whale whistling and calling: {name: short-finned pilot whale whistling and calling, origin: watkins/Short-Finned_Pacific_Pilot_Whale, prompt: short-finned pilot whale whistling and calling}
+    southern right whale moaning: {name: southern right whale moaning, origin: watkins/Southern_Right_Whale, prompt: southern right whale moaning}
+    sperm whale clicking: {name: sperm whale clicking, origin: watkins/Sperm_Whale, prompt: sperm whale clicking}
+    spinner dolphin whistling and clicking: {name: spinner dolphin whistling and clicking, origin: watkins/Spinner_Dolphin, prompt: spinner dolphin whistling and clicking}
+    striped dolphin whistling: {name: striped dolphin whistling, origin: watkins/Striped_Dolphin, prompt: striped dolphin whistling}
+    walrus knocking and bell sounds underwater: {name: walrus knocking and bell sounds underwater, origin: watkins/Walrus, prompt: walrus knocking and bell sounds underwater}
+    white-beaked dolphin whistling and clicking: {name: white-beaked dolphin whistling and clicking, origin: watkins/White-beaked_Dolphin, prompt: white-beaked dolphin whistling and clicking}
+    Atlantic white-sided dolphin whistling: {name: Atlantic white-sided dolphin whistling, origin: watkins/White-sided_Dolphin, prompt: Atlantic white-sided dolphin whistling}
+    zebra finch aggressive wsst call: {name: zebra finch aggressive wsst call, origin: zebra_finch/Ag, prompt: zebra finch aggressive wsst call}
+    zebra finch chick begging call: {name: zebra finch chick begging call, origin: zebra_finch/Be, prompt: zebra finch chick begging call}
+    zebra finch distance call: {name: zebra finch distance call, origin: zebra_finch/DC, prompt: zebra finch distance call}
+    zebra finch distress call: {name: zebra finch distress call, origin: zebra_finch/Di, prompt: zebra finch distress call}
+    zebra finch juvenile long tonal call: {name: zebra finch juvenile long tonal call, origin: zebra_finch/LT, prompt: zebra finch juvenile long tonal call}
+    zebra finch nest call: {name: zebra finch nest call, origin: zebra_finch/Ne, prompt: zebra finch nest call}
+    zebra finch song: {name: zebra finch song, origin: zebra_finch/So, prompt: zebra finch song}
+    zebra finch tet call: {name: zebra finch tet call, origin: zebra_finch/Te, prompt: zebra finch tet call}
+    zebra finch thuk alarm call: {name: zebra finch thuk alarm call, origin: zebra_finch/Th, prompt: zebra finch thuk alarm call}
+    zebra finch tuck alarm call: {name: zebra finch tuck alarm call, origin: zebra_finch/Tu, prompt: zebra finch tuck alarm call}
+    zebra finch whine call: {name: zebra finch whine call, origin: zebra_finch/Wh, prompt: zebra finch whine call}
+    meerkat close call: {name: meerkat close call, origin: meerkat/cc, prompt: meerkat close call}
+    meerkat short note call: {name: meerkat short note call, origin: meerkat/sn, prompt: meerkat short note call}
+    meerkat social call: {name: meerkat social call, origin: meerkat/soc, prompt: meerkat social call}
+    meerkat alarm call: {name: meerkat alarm call, origin: meerkat/al, prompt: meerkat alarm call}
+    meerkat aggression call: {name: meerkat aggression call, origin: meerkat/agg, prompt: meerkat aggression call}
+    meerkat move call: {name: meerkat move call, origin: meerkat/mo, prompt: meerkat move call}
+    meerkat lead call: {name: meerkat lead call, origin: meerkat/ld, prompt: meerkat lead call}
+    dog barking aggressively at a stranger: {name: dog barking aggressively at a stranger, origin: animal_sounds/aggression, prompt: dog barking aggressively at a stranger}
+    dog barking when left alone: {name: dog barking when left alone, origin: animal_sounds/contact, prompt: dog barking when left alone}
+    dog barking during play: {name: dog barking during play, origin: animal_sounds/play, prompt: dog barking during play}
+    giant otter ascending scream: {name: giant otter ascending scream, origin: animal_sounds/ascending scream, prompt: giant otter ascending scream}
+    giant otter alarm bark: {name: giant otter alarm bark, origin: animal_sounds/bark, prompt: giant otter alarm bark}
+    giant otter begging call: {name: giant otter begging call, origin: animal_sounds/begging call, prompt: giant otter begging call}
+    giant otter begging scream: {name: giant otter begging scream, origin: animal_sounds/begging scream, prompt: giant otter begging scream}
+    giant otter graded begging scream: {name: giant otter graded begging scream, origin: animal_sounds/begging scream gradation, prompt: giant otter graded begging scream}
+    giant otter close call: {name: giant otter close call, origin: animal_sounds/close call, prompt: giant otter close call}
+    giant otter contact call: {name: giant otter contact call, origin: animal_sounds/contact call, prompt: giant otter contact call}
+    giant otter graded contact call: {name: giant otter graded contact call, origin: animal_sounds/contact call gradation, prompt: giant otter graded contact call}
+    giant otter growl: {name: giant otter growl, origin: animal_sounds/growl, prompt: giant otter growl}
+    giant otter hah sound: {name: giant otter hah sound, origin: animal_sounds/hah, prompt: giant otter hah sound}
+    giant otter hum: {name: giant otter hum, origin: animal_sounds/hum, prompt: giant otter hum}
+    giant otter graded hum: {name: giant otter graded hum, origin: animal_sounds/hum gradation, prompt: giant otter graded hum}
+    giant otter isolation call: {name: giant otter isolation call, origin: animal_sounds/isolation call, prompt: giant otter isolation call}
+    giant otter snort: {name: giant otter snort, origin: animal_sounds/snort, prompt: giant otter snort}
+    giant otter suckling call: {name: giant otter suckling call, origin: animal_sounds/suckling call, prompt: giant otter suckling call}
+    giant otter wavering scream: {name: giant otter wavering scream, origin: animal_sounds/wavering scream, prompt: giant otter wavering scream}
+    giant otter whine: {name: giant otter whine, origin: animal_sounds/whine, prompt: giant otter whine}
+    giant otter whistle: {name: giant otter whistle, origin: animal_sounds/whistle, prompt: giant otter whistle}
+    giant otter double whistle: {name: giant otter double whistle, origin: animal_sounds/whistle double, prompt: giant otter double whistle}
+    macaque coo call: {name: macaque coo call, origin: animal_sounds/coo, prompt: macaque coo call}
+# END animal_mix

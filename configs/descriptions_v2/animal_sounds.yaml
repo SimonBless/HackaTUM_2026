@@ -1,0 +1,554 @@
+# Text sets v2 per raw `call_type` code of the `animal_sounds` manifest (3 dog bark contexts, 21 giant otter call
+# types, macaque coo, killer whale call, underwater noise). Each line is its own text point.
+#   acoustic -> `acoustic_v2`: acoustic properties only, shared vocabulary (pitch, duration, tonal vs noisy,
+#               frequency modulation, rhythm/repetition, loudness, onset). Never names the animal or the call type.
+#   context  -> `context_v2`: behavioural context / function only (who, when, why). No acoustics.
+#   names    -> `names_v2`: class name and synonyms, no template.
+# Basis: Yin & McCowan (2004) Anim. Behav. 68; Pongracz et al. (2005) J. Comp. Psychol. 119; Leedale, Lewis et al.
+# (giant otter vocal behaviour); Mumm & Knoernschild (2014) PLoS ONE 9 (giant otter repertoire, 22 call types);
+# Green (1975); Fukushima et al. (2015) macaque coos; Ford (1989) Can. J. Zool. 67 killer whale calls.
+# Numbers are rough ranges.
+# Less certain (kept generic on purpose): giant otter close call, hum short, hum gradation, contact call gradation,
+# begging scream gradation, ascending scream, wavering scream, whine, whistle, whistle double, underwater call,
+# suckling call, isolation call (fine acoustics and exact behavioural context); killer whale call is a mix of
+# discrete calls of several pods recorded on a hydrophone.
+aggression:
+  acoustic:
+    - "Harsh, low-pitched, noisy bursts with little harmonic structure, repeated in rapid succession."
+    - "Short broadband sounds of about a tenth of a second with very short gaps, forming long continuous volleys."
+    - "A fast, regular train of loud, rough pulses with a fundamental of a few hundred Hz buried in noise."
+    - "Deep, hoarse, atonal bursts with abrupt onsets and almost no pause between successive units."
+    - "Loud, gruff sounds of low spectral centre and wide bandwidth, given in long uninterrupted series."
+    - "A rapid sequence of short noisy units with little frequency modulation and a steady, urgent rhythm."
+    - "Low, rasping, high-amplitude bursts, each brief and harsh, delivered many per second for a long time."
+    - "Noisy, low-frequency explosive sounds with flat spectra, repeated quickly and evenly in long bouts."
+  context:
+    - "Given by a domestic animal when a stranger rings the doorbell or approaches the house."
+    - "Produced by a guarding pet towards an unfamiliar person at the gate or fence."
+    - "Directed at an intruder to warn it off the owner's territory."
+    - "Used when the animal is disturbed and alarmed by someone it does not know."
+    - "Given by a household pet that feels threatened and wants to keep a visitor away."
+    - "Uttered in a hostile, defensive mood, often with raised hackles and a stiff posture."
+    - "Elicited experimentally by having an unknown person approach the owner's home."
+    - "Signals territorial defence and readiness to confront an outsider."
+  names: ["dog disturbance bark", "dog alarm bark", "dog aggressive bark", "stranger-directed dog bark", "dog warning bark"]
+contact:
+  acoustic:
+    - "Single, high-pitched, tonal sounds with clear harmonics, separated by long silent pauses."
+    - "Separate, clear units of moderate loudness with a fundamental near or above 1 kHz, repeated slowly."
+    - "Bright, harmonic, almost musical sounds, each given singly with seconds of silence between them."
+    - "Higher-pitched and more tonal units than in hostile series, with an irregular, slow rhythm."
+    - "Brief harmonic sounds with a rising-falling pitch contour, spaced far apart in time."
+    - "Clear, pitched, yelping notes of short duration, given one at a time at long intervals."
+    - "Tonal, narrowband sounds with little noise and a sharp onset, repeated at a slow, uneven rate."
+    - "A sparse sequence of plaintive, high, harmonic units, each distinct and separated by silence."
+  context:
+    - "Given by a pet left alone at home or tied up outside, away from its owner."
+    - "Produced when the animal is separated from its people and wants company."
+    - "Used by a solitary household companion to summon its owner back."
+    - "Uttered by a lonely animal locked out in the garden or yard."
+    - "Elicited experimentally by leaving the animal alone in an unfamiliar place."
+    - "Signals separation distress and a wish to rejoin the social group."
+    - "Given repeatedly over long periods while the owner is away."
+    - "Directed at no particular target, simply announcing that the animal is alone."
+  names: ["dog isolation bark", "dog contact bark", "dog separation bark", "lonely dog bark", "dog bark when left alone"]
+play:
+  acoustic:
+    - "High-pitched, uneven sounds in short clusters of two or three, with variable pitch and harshness."
+    - "Bright, sharp units mixing tonal and noisy qualities, given in irregular bursts."
+    - "Short, lively sounds with changing pitch and an irregular rhythm, interspersed with breathy panting noise."
+    - "Variable sounds ranging from harsh to squeaky, short, of moderate to high loudness, in short bouts."
+    - "Mid- to high-frequency units with mixed harmonic and noisy structure and unpredictable spacing."
+    - "Clusters of brief, bouncy sounds with abrupt onsets, separated by pauses of irregular length."
+    - "Short, sharp notes of varying pitch, alternating with low rough rumbles and scuffling noise."
+    - "Brief, energetic sounds whose pitch and timbre shift from unit to unit, given in loose groups."
+  context:
+    - "Given by a pet during a game such as tug-of-war or chasing a ball with its owner."
+    - "Produced when romping and wrestling with a familiar playmate."
+    - "Used to invite a companion to play, often with a play bow."
+    - "Uttered in an excited, friendly mood during rough-and-tumble games."
+    - "Elicited experimentally when the owner starts a familiar play session."
+    - "Signals playful intent so that mock attacks are not taken as real aggression."
+    - "Given while chasing and being chased by another animal of the same kind in a park."
+    - "Occurs during social play with familiar partners, never towards strangers."
+  names: ["dog play bark", "dog playful bark", "dog bark during play", "dog play-solicitation bark", "excited dog bark"]
+ascending scream:
+  acoustic:
+    - "A loud, long, harsh sound whose frequency rises steadily from start to end."
+    - "A drawn-out noisy cry with an upward frequency sweep, lasting around a second or more."
+    - "A high-amplitude sound starting low and rough and climbing to a high, strained end."
+    - "A long, raspy vocalisation with a mixed harmonic and noisy spectrum and a rising contour."
+    - "A loud, broadband, upward-sliding sound with energy reaching several kHz."
+    - "An intense, sustained sound whose pitch increases over its whole duration, harsh in timbre."
+    - "A loud, long, rising cry with a strained, grating quality and a gradual onset."
+    - "A high-energy, noisy sound with an upward-sweeping fundamental, often repeated in series."
+  context:
+    - "Given by a highly aroused group member during intense excitement or conflict."
+    - "Produced in tense social situations, such as disputes over food or space."
+    - "Uttered by an animal protesting strongly against a group member."
+    - "Used in high-arousal moments, the precise function of this variant being poorly known."
+    - "Given during agonistic interactions within the family group."
+    - "Expresses strong agitation of the caller towards nearby animals."
+    - "Recorded from captive family groups during squabbles at the feeding place."
+    - "One of several high-intensity distress or protest signals in a large repertoire."
+  names: ["giant otter ascending scream", "Pteronura brasiliensis ascending scream", "giant otter rising scream", "giant otter upsweep scream", "ascending scream of the giant otter"]
+bark:
+  acoustic:
+    - "A short, explosive, noisy sound of a fraction of a second with an abrupt onset."
+    - "A brief, broadband, harsh burst with energy spread over a wide frequency range."
+    - "A loud, sudden, atonal sound, given singly or in a short series."
+    - "A sharp, forceful, noisy unit of about a tenth to a quarter of a second."
+    - "A high-amplitude, abrupt sound with little harmonic structure and a fast decay."
+    - "A brief, rough, broadband sound with a sharp attack, louder than most other short sounds."
+    - "A short, loud, low-to-mid frequency noise burst, repeated at irregular intervals."
+    - "A single, abrupt, harsh sound like a forceful exhaled syllable, with no clear pitch."
+  context:
+    - "Given by a group member that has spotted a predator or another potential danger."
+    - "Warns the family group of a threat, such as a caiman, jaguar or approaching boat."
+    - "Produced by an alarmed animal, often while raising its head out of the water."
+    - "Used towards intruders, including unfamiliar conspecifics near the den."
+    - "Triggers vigilance and gathering of the group around the caller."
+    - "Given at high alarm levels, when danger is close and acute."
+    - "Often accompanies mobbing of a predator by the whole family group."
+    - "Signals acute disturbance and readiness to confront or flee."
+  names: ["giant otter bark", "giant otter alarm bark", "Pteronura brasiliensis bark", "giant otter warning bark", "river wolf bark"]
+begging call:
+  acoustic:
+    - "A complaining, nasal, tonal sound of moderate loudness, lasting up to about a second."
+    - "A drawn-out, harmonic sound with a wavering pitch and a complaining quality."
+    - "A moderately loud, tonal unit with a few harmonics and slow frequency modulation."
+    - "A repeated, plaintive, nasal sound with a mostly harmonic spectrum and smooth onset."
+    - "A mid-frequency tonal sound of medium length, given in series with short pauses."
+    - "A wavering, tonal sound with a slightly noisy component, repeated insistently."
+    - "A harmonic sound of moderate amplitude with gentle up-and-down pitch changes."
+    - "A medium-long, tonal, nasal unit, softer and clearer than its harsh high-intensity variant."
+  context:
+    - "Given by a young animal directed at a group member that holds a fish."
+    - "Produced by juveniles asking older family members to share their catch."
+    - "Used by cubs that follow a parent or sibling to obtain food."
+    - "Uttered when a hungry youngster approaches an adult that is eating."
+    - "Signals the caller's hunger and motivation to receive food."
+    - "Given at moderate arousal, before food solicitation escalates to more intense forms."
+    - "Part of the food-sharing interactions typical of cooperative family groups."
+    - "Directed at the individual currently feeding, sometimes for long periods."
+  names: ["giant otter begging call", "Pteronura brasiliensis begging call", "giant otter food-begging call", "giant otter cub begging call", "giant otter food-solicitation call"]
+begging scream:
+  acoustic:
+    - "A loud, harsh, long cry with a noisy, broadband spectrum and a hoarse quality."
+    - "A piercing, raspy sound of a second or more, with energy up to several kHz."
+    - "A high-amplitude, grating, sustained sound with a weak harmonic structure under the noise."
+    - "A long, screeching, rough sound repeated in series with short breaks."
+    - "A loud, noisy, drawn-out cry with irregular frequency modulation."
+    - "A harsh, sustained sound, much louder and noisier than its moderate tonal precursor."
+    - "A grating, broadband sound of long duration and high intensity with an abrupt onset."
+    - "A loud, rasping, long unit with a mixed tonal and chaotic spectrum."
+  context:
+    - "Given by a juvenile soliciting fish very insistently from an adult."
+    - "Produced by a very hungry youngster that has not received food."
+    - "Used when moderate food solicitation fails and the young escalates its demand."
+    - "Uttered at high arousal by cubs crowding around a group member with prey."
+    - "Signals strong frustration and urgent need for food."
+    - "Often given by several young at once when one adult has a large catch."
+    - "Directed at the feeding individual, sometimes with attempts to snatch the prey."
+    - "The high-intensity end of the food-solicitation behaviour of young family members."
+  names: ["giant otter begging scream", "Pteronura brasiliensis begging scream", "giant otter food-begging scream", "giant otter intense begging call", "giant otter cub begging scream"]
+begging scream gradation:
+  acoustic:
+    - "An intermediate sound that starts tonal and nasal and turns rough and noisy towards the end."
+    - "A graded unit, partly harmonic and partly harsh, between a soft complaining sound and a loud cry."
+    - "A sound that grows louder and noisier over its course, of medium to long duration."
+    - "A mixed sound with a tonal onset and a broadband, raspy ending."
+    - "A wavering, mid-frequency sound whose harshness and amplitude increase gradually."
+    - "A medium-loud, partly tonal sound with irregular nonlinear segments, of intermediate form."
+    - "A graded vocalisation whose timbre shifts from clear to grating within a single unit."
+    - "A sound intermediate in loudness, noise content and duration between two neighbouring vocal forms."
+  context:
+    - "Given by a juvenile whose food solicitation is escalating from moderate to intense."
+    - "Produced as food solicitation reaches higher arousal without becoming fully intense."
+    - "Used by young animals at intermediate levels of hunger and frustration."
+    - "Uttered while a group member with fish keeps the prey to itself."
+    - "Reflects a continuum of food-soliciting motivation rather than a separate signal."
+    - "Occurs in food-sharing interactions within the family group."
+    - "Given by cubs that switch gradually between moderate and intense food solicitation."
+    - "Transitional food-soliciting behaviour whose exact function is poorly described."
+  names: ["giant otter begging scream gradation", "giant otter graded begging scream", "Pteronura brasiliensis begging scream gradation", "giant otter intermediate begging call", "giant otter begging call-scream gradation"]
+close call:
+  acoustic:
+    - "A soft, short, low-amplitude sound of a fraction of a second."
+    - "A quiet, brief, low-pitched unit with a weakly harmonic structure."
+    - "A gentle, short, tonal sound audible only at close range."
+    - "A low-intensity, low-frequency murmur with smooth onset and offset."
+    - "A brief, soft, mid-low frequency sound, often given in loose series."
+    - "A short, quiet note with little frequency modulation and a mellow timbre."
+    - "A faint, brief sound with most energy below about one kHz."
+    - "A soft, short, mostly tonal sound, much quieter than long-range signals."
+  context:
+    - "Exchanged between group members that are close to each other."
+    - "Given in relaxed close contact, for example while resting or grooming."
+    - "Produced when an animal approaches or greets a nearby family member."
+    - "Used to keep cohesion among individuals swimming or foraging side by side."
+    - "Uttered at low arousal in calm social situations."
+    - "Signals the caller's presence and peaceful intent at short range."
+    - "Given at the den or on the riverbank during social interactions."
+    - "A short-range affiliative signal whose detailed function is not well studied."
+  names: ["giant otter close call", "Pteronura brasiliensis close call", "giant otter short-range contact call", "giant otter close-contact call", "giant otter proximity call"]
+contact call:
+  acoustic:
+    - "A loud, tonal, harmonic sound of about half a second that carries far."
+    - "A clear, bright, pitched unit with a slightly rising contour and strong harmonics."
+    - "A high-amplitude, harmonic sound with a fundamental of roughly one to two kHz."
+    - "A loud, mostly tonal sound repeated at intervals until another animal answers."
+    - "A clear, medium-length harmonic unit with little noise and a sharp onset."
+    - "A far-carrying, pitched sound with moderate frequency modulation, given in series."
+    - "A loud, clean, harmonic sound, longer and louder than short-range signals."
+    - "A bright tonal unit with an arched or rising frequency contour of medium duration."
+  context:
+    - "Given by a group member that has lost sight of its family."
+    - "Used to find and rejoin animals that are out of view across the river or lake."
+    - "Produced when the group is spread out while fishing or travelling."
+    - "Uttered by an individual returning to the group to announce itself."
+    - "Answered by other family members, allowing the caller to locate them."
+    - "Signals the caller's location and identity over long distances."
+    - "Given at moderate arousal, when separation is mild and temporary."
+    - "Helps maintain group cohesion during movements through dense vegetation."
+  names: ["giant otter contact call", "Pteronura brasiliensis contact call", "giant otter long-distance contact call", "giant otter location call", "giant otter cohesion call"]
+contact call gradation:
+  acoustic:
+    - "A partly tonal sound that becomes harsher and noisier towards its end."
+    - "An intermediate unit, clear at the onset and rough later, of medium duration."
+    - "A loud harmonic sound with broken, irregular frequency modulation."
+    - "A graded sound whose pitch and harshness change along the unit."
+    - "A sound between a clear far-carrying tone and a harsh cry, with mixed spectrum."
+    - "A loud, wavering, partly harmonic unit with noisy segments inserted."
+    - "A mid- to high-frequency sound whose tonal quality degrades into rasp."
+    - "A sound intermediate in noisiness and loudness, with an unstable fundamental."
+  context:
+    - "Given by an animal that is separated and becoming increasingly agitated."
+    - "Produced when mild separation turns into more urgent searching for the group."
+    - "Used at intermediate arousal levels between calm contact and distress."
+    - "Uttered while searching for family members that do not answer."
+    - "Reflects a graded change in motivation rather than a distinct message."
+    - "Given in aroused social situations whose exact nature is poorly described."
+    - "Occurs during group movements when individuals fall behind."
+    - "A transitional form of the long-distance cohesion signal."
+  names: ["giant otter contact call gradation", "giant otter graded contact call", "Pteronura brasiliensis contact call gradation", "giant otter intermediate contact call", "giant otter aroused contact call"]
+growl:
+  acoustic:
+    - "A low, rumbling, noisy sound lasting a second or more."
+    - "A deep, continuous, throaty sound with low fundamental and pulsed structure."
+    - "A low-pitched, rough, sustained unit with energy concentrated below about one kHz."
+    - "A long, low, pulsed sound with a rolling quality and gradual onset."
+    - "A low-frequency, noisy, sustained vocalisation of moderate loudness."
+    - "A deep, harsh sound with dense, rapid amplitude pulsing."
+    - "A long, rough, low-pitched sound that may rise in loudness with arousal."
+    - "A low, grating, broadband sound with little tonal content and long duration."
+  context:
+    - "Given as a threat towards another animal approaching the caller's food."
+    - "Produced when defending a fish against a family member."
+    - "Used during squabbles within the group."
+    - "Directed at intruders or predators at close range."
+    - "Uttered as a warning before an attack or a bite."
+    - "Signals aggression and a readiness to defend resources."
+    - "Given while feeding to keep others at a distance."
+    - "Occurs in agonistic encounters, often accompanied by threatening postures."
+  names: ["giant otter growl", "Pteronura brasiliensis growl", "giant otter threat growl", "giant otter aggressive growl", "giant otter rumbling growl"]
+hah:
+  acoustic:
+    - "A short, breathy, voiceless exhalation with no clear pitch."
+    - "A brief, airy, broadband sound of low to moderate loudness."
+    - "A soft, short puff of noise with abrupt onset and quick decay."
+    - "An unvoiced, noisy, brief sound like a sharp sigh."
+    - "A short burst of breath noise with energy spread over a wide frequency band."
+    - "A quiet, explosive, atonal sound of a fraction of a second."
+    - "A brief, aspirated noise with no harmonic structure, given singly or a few times."
+    - "A low-intensity, breathy, short sound, softer than the forceful alarm bursts."
+  context:
+    - "Given when an animal notices something suspicious."
+    - "Produced at low levels of alarm, before danger is confirmed."
+    - "Used to alert nearby group members to a possible threat."
+    - "Uttered while investigating an unfamiliar object or sound."
+    - "Signals mild disturbance and increased vigilance."
+    - "Often given while periscoping, with head and neck raised out of the water."
+    - "Can escalate into stronger alarm signals if the threat persists."
+    - "A low-urgency warning within the family group."
+  names: ["giant otter hah", "giant otter hah call", "Pteronura brasiliensis hah", "giant otter breathy alarm call", "giant otter huff"]
+hum:
+  acoustic:
+    - "A soft, low, tonal, continuous sound with a smooth timbre."
+    - "A quiet, low-frequency harmonic sound with a fundamental of a few hundred Hz."
+    - "A gentle, sustained, murmuring sound with little frequency modulation."
+    - "A low-pitched, tonal, low-amplitude sound of medium to long duration."
+    - "A smooth, purring, low-frequency sound, often repeated in series."
+    - "A mellow, harmonic, soft sound with a gradual onset and offset."
+    - "A low, quiet, steady tone with a few harmonics and no harsh noise."
+    - "A soft continuous tonal sound with most energy below about one kHz."
+  context:
+    - "Given while the family group travels or swims together."
+    - "Produced in relaxed social situations to keep close contact."
+    - "Used among group members resting or moving side by side."
+    - "Uttered as a reassuring signal to nearby companions."
+    - "Signals calm, peaceful intent within the group."
+    - "Often heard when the group changes location or starts an activity."
+    - "Given frequently and by animals of all ages in the family group."
+    - "A low-arousal, short-range cohesion signal."
+  names: ["giant otter hum", "Pteronura brasiliensis hum", "giant otter humming call", "giant otter murmur", "giant otter group hum"]
+hum gradation:
+  acoustic:
+    - "A soft, low, tonal sound that rises in pitch or loudness towards its end."
+    - "A graded sound starting as a quiet low tone and becoming brighter and more intense."
+    - "A low tonal sound with a wavering pitch, intermediate between a low murmur and a clear far-carrying tone."
+    - "A sound that starts soft and smooth and ends louder with more harmonics."
+    - "A mostly tonal, medium-length unit whose frequency gradually increases."
+    - "An intermediate sound swelling in amplitude, with a shifting tonal quality."
+    - "A low-to-mid frequency harmonic sound with an unstable, gradually changing contour."
+    - "A soft tonal sound intermediate in pitch and loudness between two neighbouring vocal forms."
+  context:
+    - "Given when a calm group member becomes more aroused."
+    - "Produced as relaxed close contact shifts towards searching for others."
+    - "Used at transitions between low-arousal and moderate-arousal social situations."
+    - "Uttered during group movements when spacing between animals increases."
+    - "Reflects a graded change in motivation within the cohesion system."
+    - "Given in social contexts that are poorly described for this variant."
+    - "Occurs when an animal moves from resting with the group to active travel."
+    - "A transitional cohesion signal between short-range and long-range contact."
+  names: ["giant otter hum gradation", "giant otter graded hum", "Pteronura brasiliensis hum gradation", "giant otter intermediate hum", "giant otter hum-contact call gradation"]
+hum short:
+  acoustic:
+    - "A very brief, soft, low tonal note of a fraction of a second."
+    - "A clipped, quiet, low-pitched sound with a smooth timbre."
+    - "A short, gentle, low-frequency harmonic unit, often repeated."
+    - "A tiny, soft tonal note with little frequency modulation."
+    - "A brief, low-amplitude, low-pitched sound, a shortened form of a longer soft tone."
+    - "A short, mellow note with most energy at a few hundred Hz."
+    - "A quiet, brief sound with a quick onset and quick decay, mostly tonal."
+    - "A low, soft, short sound given in loose sequences."
+  context:
+    - "Exchanged between group members in close contact."
+    - "Given in calm moments, for example during resting or grooming."
+    - "Produced as a brief acknowledgement of a nearby companion."
+    - "Used among animals moving close together through the water."
+    - "Signals relaxed presence at very short range."
+    - "Uttered frequently in low-arousal social settings."
+    - "Function assumed to be similar to the longer cohesion variant, but not studied in detail."
+    - "Given by animals of different ages within the family group."
+  names: ["giant otter short hum", "giant otter hum short", "Pteronura brasiliensis short hum", "giant otter brief hum", "giant otter clipped hum"]
+isolation call:
+  acoustic:
+    - "A loud, long, wailing, tonal sound repeated again and again."
+    - "A drawn-out, high, wavering sound with a clear harmonic structure."
+    - "A high-amplitude, plaintive sound of about one second with frequency modulation."
+    - "A long, mournful tonal unit, louder and longer than ordinary long-range signals."
+    - "A high-pitched, sustained sound with an arched or wavering contour."
+    - "A loud, harmonic, long sound, given in persistent series with short pauses."
+    - "A tonal, crying sound with partial noisy segments at high intensity."
+    - "A long, far-carrying, mid-to-high frequency harmonic sound with a slow onset."
+  context:
+    - "Given by a young animal separated from its family."
+    - "Produced by a lone individual that cannot find its group."
+    - "Used by cubs left behind at the den or on the riverbank."
+    - "Uttered in strong separation distress."
+    - "Signals the caller's location and urgent need for reunion."
+    - "Repeated until a group member comes back or answers."
+    - "Recorded in captive animals temporarily separated from the family."
+    - "A high-arousal separation signal, more urgent than ordinary location signals."
+  names: ["giant otter isolation call", "Pteronura brasiliensis isolation call", "giant otter separation call", "giant otter lost call", "giant otter distress call"]
+snort:
+  acoustic:
+    - "A short, sharp, explosive burst of air noise through the nose."
+    - "A loud, abrupt, broadband sound of a fraction of a second."
+    - "A brief, forceful, noisy blast with no tonal component."
+    - "A sudden, high-amplitude nasal noise burst with fast decay."
+    - "A harsh, short, atonal sound with energy across a wide band."
+    - "A brief nasal blow, louder and more forceful than a soft exhalation."
+    - "A sharp, noisy unit with an extremely fast onset, given singly or in pairs."
+    - "A loud, explosive, short sound with a flat, noisy spectrum."
+  context:
+    - "Given by an animal that has detected a threat."
+    - "Produced at an intruder or predator near the group."
+    - "Used while periscoping out of the water to inspect a disturbance."
+    - "Uttered in alarm, often followed by diving or approaching the threat."
+    - "Signals acute alarm to other family members."
+    - "Given at boats, people on the bank or caimans."
+    - "Often combined with head-bobbing and staring at the source of danger."
+    - "An alarm signal at intermediate to high urgency."
+  names: ["giant otter snort", "Pteronura brasiliensis snort", "giant otter alarm snort", "giant otter nasal snort", "giant otter warning snort"]
+suckling call:
+  acoustic:
+    - "Soft, rhythmic, squeaky notes repeated at a fast rate."
+    - "Quiet, high-pitched, brief units in long regular series."
+    - "Gentle, pulsing, tonal sounds of low amplitude and short duration."
+    - "Small, twittering, high-frequency notes with short gaps between them."
+    - "A fast sequence of soft, short, chirping notes."
+    - "Low-intensity, short, high-pitched notes with simple frequency contours."
+    - "A rhythmic train of quiet, squeaky units lasting several seconds."
+    - "Soft, short, tonal notes, regular in rhythm and similar to each other."
+  context:
+    - "Given by young pups while nursing."
+    - "Produced while nursing from the mother at the den."
+    - "Used by very young animals in contact with their mother."
+    - "Uttered continuously while drinking milk."
+    - "Signals contentment and nursing activity of the young."
+    - "Given only in the first weeks or months of life."
+    - "Recorded mostly in captivity, where the den can be observed."
+    - "A signal of dependent young, likely maintaining contact with the mother."
+  names: ["giant otter suckling call", "Pteronura brasiliensis suckling call", "giant otter nursing call", "giant otter pup suckling call", "giant otter milk-drinking call"]
+underwater call:
+  acoustic:
+    - "A short, muffled, tonal sound recorded with a hydrophone."
+    - "A brief, dull, low-frequency note coloured by water."
+    - "A soft, muted sound with reduced high frequencies."
+    - "A short underwater sound, quiet, tonal and slightly bubbly."
+    - "A brief, low-amplitude unit with a muffled timbre and simple contour."
+    - "A low-pitched, short sound with water-borne resonance."
+    - "A faint tonal note over hydrophone background noise."
+    - "A brief, soft, damped sound with limited bandwidth."
+  context:
+    - "Given by an animal while it is submerged."
+    - "Produced during diving and underwater foraging."
+    - "Used while swimming below the surface near group members."
+    - "Recorded with hydrophones in captive or wild settings."
+    - "Function not well known, possibly contact between submerged animals."
+    - "Given during underwater play or chasing between group members."
+    - "Uttered beneath the surface instead of in air."
+    - "A rarely documented vocalisation of the repertoire."
+  names: ["giant otter underwater call", "Pteronura brasiliensis underwater call", "giant otter submerged call", "giant otter underwater vocalisation", "giant otter hydrophone call"]
+wavering scream:
+  acoustic:
+    - "A loud, harsh cry whose pitch wobbles up and down repeatedly."
+    - "A long, quavering, noisy sound with strong periodic frequency modulation."
+    - "A high-amplitude, rasping sound with a vibrato-like contour."
+    - "A trembling, modulated, loud sound lasting a second or more."
+    - "A harsh, warbling, broadband sound with repeated oscillations in frequency."
+    - "A long, intense sound with mixed harmonic and noisy parts and a wavering pitch."
+    - "A loud, sustained, raspy unit with fast up-and-down frequency changes."
+    - "A drawn-out, high-energy cry with an oscillating fundamental and a rough timbre."
+  context:
+    - "Given by an agitated animal in a dispute with a group member."
+    - "Produced during intense social conflict within the family."
+    - "Used in high-arousal protest situations."
+    - "Uttered when an animal is threatened or displaced by another."
+    - "Signals strong distress or excitement of the caller."
+    - "Given in tense interactions, the exact function of this variant being unclear."
+    - "Occurs in agonistic encounters, sometimes alongside threat signals."
+    - "Recorded during conflicts over food or resting places."
+  names: ["giant otter wavering scream", "Pteronura brasiliensis wavering scream", "giant otter quavering scream", "giant otter modulated scream", "giant otter warbling scream"]
+whine:
+  acoustic:
+    - "A thin, high, drawn-out tonal sound of low to moderate loudness."
+    - "A nasal, long, high-pitched sound with a pleading quality."
+    - "A soft, high, wavering tonal sound of a second or so."
+    - "A whimpering, harmonic, narrowband sound with slow frequency modulation."
+    - "A long, squeaky, tonal unit with a smooth onset and offset."
+    - "A high-frequency, low-amplitude, sustained sound with little noise."
+    - "A drawn-out, thin, complaining sound with a gently falling contour."
+    - "A quiet, long, high-pitched sound with weak harmonics above the fundamental."
+  context:
+    - "Given by an animal that wants something from a group member."
+    - "Produced by young animals soliciting attention or care."
+    - "Used in mild frustration or submission towards a dominant individual."
+    - "Uttered while approaching a group member with appeasing behaviour."
+    - "Signals a low-to-moderate level of discomfort."
+    - "Given in social contexts whose details are poorly described."
+    - "Directed at family members, often by juveniles."
+    - "A low-arousal solicitation signal within the family group."
+  names: ["giant otter whine", "Pteronura brasiliensis whine", "giant otter whining call", "giant otter whimper", "giant otter complaint call"]
+whistle:
+  acoustic:
+    - "A short, pure, high-pitched tone."
+    - "A clear, narrowband, high-frequency sound of a fraction of a second."
+    - "A brief, thin, almost noise-free tone at several kHz."
+    - "A single, clean, flute-like note with little harmonic content."
+    - "A short, high, tonal sound with a simple flat or slightly modulated contour."
+    - "A pure tone of short duration with a quick onset, given singly."
+    - "A high-frequency, narrowband, short unit, bird-like in quality."
+    - "A brief, piping, sinusoidal sound of moderate loudness."
+  context:
+    - "Given by a group member in situations that are not well described."
+    - "Produced occasionally during social interactions in the family."
+    - "Used possibly as a short-range contact signal."
+    - "Uttered at low to moderate arousal."
+    - "Recorded in captive family groups."
+    - "Function uncertain, possibly attention or orientation towards group members."
+    - "A rare element of the repertoire."
+    - "Given by individuals of different ages, context not specific."
+  names: ["giant otter whistle", "Pteronura brasiliensis whistle", "giant otter single whistle", "giant otter piping call", "giant otter tonal whistle"]
+whistle double:
+  acoustic:
+    - "Two short, pure, high-pitched tones in quick succession."
+    - "A pair of clear, narrowband, high-frequency notes with a tiny gap."
+    - "Two brief, clean, flute-like tones, the second similar to the first."
+    - "A two-note sequence of thin, high tones, each a fraction of a second."
+    - "A doubled, piping, sinusoidal sound with a short silent interval."
+    - "Two quick, high, tonal units of similar frequency and duration."
+    - "A pair of short, bird-like pure tones at several kHz."
+    - "Two brief, narrowband notes with abrupt onsets, given as a unit."
+  context:
+    - "Given by a group member in contexts that are poorly documented."
+    - "Produced during social interactions in the family group."
+    - "Used possibly as a short-range attention or contact signal."
+    - "Uttered at low to moderate arousal, like its single-note counterpart."
+    - "Recorded in captive groups during routine activity."
+    - "Function uncertain, perhaps a variant of the single-note signal."
+    - "A rare, little-studied element of the repertoire."
+    - "Given without a clearly identified behavioural trigger."
+  names: ["giant otter double whistle", "giant otter whistle double", "Pteronura brasiliensis double whistle", "giant otter two-note whistle", "giant otter paired whistle"]
+coo:
+  acoustic:
+    - "A short, clear, tonal, vowel-like sound with a smooth rising-then-falling pitch."
+    - "A harmonic sound of about a third of a second with a fundamental of roughly 300 to 800 Hz."
+    - "A mellow, pure-toned unit with rich harmonics and little noise."
+    - "A soft to moderate, tonal sound with an arched frequency contour."
+    - "A brief, smooth, harmonic sound like a short hooting 'ooh'."
+    - "A tonal unit with a gliding pitch, stable harmonics and gentle onset."
+    - "A clear harmonic sound of a few tenths of a second, rising then falling in frequency."
+    - "A smooth, plaintive, tonal sound with a well-defined fundamental and few nonlinear parts."
+  context:
+    - "Given by a primate to keep contact with its group."
+    - "Produced when an individual is separated from group members."
+    - "Used when approaching another group member in a friendly way."
+    - "Uttered when food is found or during movement of the troop."
+    - "Signals the caller's identity and location to others."
+    - "Given by infants separated from their mothers."
+    - "A common affiliative signal in many social contexts of the troop."
+    - "Recorded from captive animals in social housing or isolation."
+  names: ["macaque coo call", "rhesus macaque coo", "Macaca mulatta coo call", "macaque contact coo", "monkey coo vocalisation"]
+call:
+  acoustic:
+    - "A pulsed, squealing sound recorded on a hydrophone over background water noise."
+    - "A nasal, tonal-sounding unit made of rapid pulses, with a rising frequency sweep."
+    - "A harsh, nasal, squeaky sound of about a second with abrupt frequency shifts."
+    - "A pulsed sound with a stack of sidebands, lasting half a second to a few seconds."
+    - "A high, squeaky sound of moderate loudness in a noisy underwater recording."
+    - "A stereotyped sound with distinct segments and a sharp frequency jump."
+    - "A honking or screeching pulsed sound with energy between about one and ten kHz."
+    - "A faint, upsweeping, modulated sound heard through hiss and low-frequency rumble."
+  context:
+    - "Produced by marine mammals travelling together in a family pod."
+    - "Used to keep contact among pod members that are spread out."
+    - "Given during foraging, travelling and social activity at sea."
+    - "Pod-specific signals that identify the family group of the caller."
+    - "Recorded from resident groups passing a coastal listening station."
+    - "Exchanged among members of a matrilineal family group."
+    - "Given more often during social interactions and when groups meet."
+    - "Learned within the family, forming group dialects."
+  names: ["killer whale call", "orca call", "Orcinus orca call", "orca pulsed call", "killer whale discrete call"]
+no_call:
+  acoustic:
+    - "A steady, broadband hiss with low-frequency rumble and no tonal signals."
+    - "Continuous noise without any distinct units, pulses or frequency sweeps."
+    - "A low-frequency drone with harmonics from machinery, steady over time."
+    - "Diffuse noise with a smooth spectrum and no clear onsets or rhythms."
+    - "Random clicks and splashes over a constant low rumble."
+    - "Low-amplitude, featureless noise whose level changes slowly."
+    - "A broadband wash of noise with most energy at low frequencies."
+    - "A recording with only background noise, no pitched or modulated sounds."
+  context:
+    - "Underwater recording with no animal vocalising."
+    - "Hydrophone background between bouts of animal activity."
+    - "Ambient ocean noise from wind, waves and water flow."
+    - "Noise from ships and boats passing a coastal listening station."
+    - "A time window when no marine mammals are near the hydrophone."
+    - "Background sea sound used as the empty class in detection tasks."
+    - "Flow noise and self-noise of the recording equipment in the water."
+    - "Sea state and rain at the surface, without any biological source."
+  names: ["underwater noise", "ocean background noise", "hydrophone background", "no call", "ambient sea noise"]

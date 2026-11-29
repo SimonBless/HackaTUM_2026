@@ -1,0 +1,6090 @@
+{
+ "run": "2026-11-28_bridge_dswp_wham",
+ "dataset": "dswp",
+ "animal": "sperm whale",
+ "src": "wham",
+ "layer": 19,
+ "dst": "larger_clap_general",
+ "n_train": 1050,
+ "n_held_out": 451,
+ "maps": {
+  "ridge": {
+   "label": "ridge (linear)",
+   "top1": 0.49169435215946844,
+   "top10": 0.9435215946843853,
+   "r2": 0.549291729927063,
+   "val_top1": 0.62,
+   "best_epoch": null,
+   "epochs": null
+  },
+  "mlp_nce": {
+   "label": "ridge + MLP correction, regression + contrastive loss",
+   "top1": 0.5149501661129569,
+   "top10": 0.9435215946843853,
+   "r2": 0.48720669746398926,
+   "val_top1": 0.6466666666666666,
+   "best_epoch": 16,
+   "epochs": 223
+  },
+  "mlp_nce_only": {
+   "label": "ridge + MLP correction, contrastive loss only",
+   "top1": 0.5714285714285714,
+   "top10": 0.9667774086378738,
+   "r2": -56.3747444152832,
+   "val_top1": 0.7133333333333334,
+   "best_epoch": 122,
+   "epochs": 223
+  }
+ },
+ "used_map": "mlp_nce_only",
+ "prompt": "sound",
+ "candidate_sets": {
+  "wn_rel": "the 2,000 WordNet words closest to the audio",
+  "wn_freq": "frequent single words (about 5,700)"
+ },
+ "median_own_clip_rank": 1.0,
+ "clusters": [
+  {
+   "id": 3,
+   "n_train": 174,
+   "n_held_out": 75,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "rehash",
+       0.29
+      ],
+      [
+       "tweed",
+       0.273
+      ],
+      [
+       "unauthorized",
+       0.269
+      ],
+      [
+       "nutrient",
+       0.266
+      ],
+      [
+       "sprout",
+       0.26
+      ],
+      [
+       "natural",
+       0.246
+      ],
+      [
+       "wildcatter",
+       0.245
+      ],
+      [
+       "dried-out",
+       0.244
+      ]
+     ],
+     "wn_freq": [
+      [
+       "harvest",
+       0.314
+      ],
+      [
+       "season",
+       0.29
+      ],
+      [
+       "cook",
+       0.275
+      ],
+      [
+       "april",
+       0.272
+      ],
+      [
+       "interpret",
+       0.266
+      ],
+      [
+       "week",
+       0.261
+      ],
+      [
+       "later",
+       0.258
+      ],
+      [
+       "wander",
+       0.254
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "fig tree",
+       0.323
+      ],
+      [
+       "tweed",
+       0.315
+      ],
+      [
+       "live oak",
+       0.286
+      ],
+      [
+       "moss",
+       0.279
+      ],
+      [
+       "louse",
+       0.259
+      ],
+      [
+       "grease",
+       0.259
+      ],
+      [
+       "fruit tree",
+       0.25
+      ],
+      [
+       "sprout",
+       0.246
+      ]
+     ],
+     "wn_freq": [
+      [
+       "inventory",
+       0.31
+      ],
+      [
+       "customary",
+       0.293
+      ],
+      [
+       "utilize",
+       0.288
+      ],
+      [
+       "responsibility",
+       0.286
+      ],
+      [
+       "remove",
+       0.284
+      ],
+      [
+       "sprawl",
+       0.283
+      ],
+      [
+       "responsible",
+       0.278
+      ],
+      [
+       "grease",
+       0.278
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_0560",
+     "seconds": 2.36,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0560_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0560_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "solve",
+         0.27
+        ],
+        [
+         "consumptive",
+         0.267
+        ],
+        [
+         "physiological",
+         0.267
+        ],
+        [
+         "hydrous",
+         0.266
+        ],
+        [
+         "playback",
+         0.264
+        ],
+        [
+         "stand watch",
+         0.253
+        ],
+        [
+         "nutrient",
+         0.249
+        ],
+        [
+         "substantiate",
+         0.238
+        ]
+       ],
+       "wn_freq": [
+        [
+         "accomplish",
+         0.311
+        ],
+        [
+         "conceal",
+         0.288
+        ],
+        [
+         "solve",
+         0.276
+        ],
+        [
+         "physiological",
+         0.264
+        ],
+        [
+         "literary",
+         0.257
+        ],
+        [
+         "keep",
+         0.256
+        ],
+        [
+         "orthography",
+         0.254
+        ],
+        [
+         "mud",
+         0.248
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "littered",
+         0.339
+        ],
+        [
+         "fig tree",
+         0.316
+        ],
+        [
+         "fruit tree",
+         0.303
+        ],
+        [
+         "illuminate",
+         0.295
+        ],
+        [
+         "unauthorized",
+         0.285
+        ],
+        [
+         "lime tree",
+         0.277
+        ],
+        [
+         "interact",
+         0.267
+        ],
+        [
+         "branch",
+         0.265
+        ]
+       ],
+       "wn_freq": [
+        [
+         "gather",
+         0.376
+        ],
+        [
+         "hut",
+         0.357
+        ],
+        [
+         "harvest",
+         0.352
+        ],
+        [
+         "brace",
+         0.346
+        ],
+        [
+         "leaf",
+         0.345
+        ],
+        [
+         "bush",
+         0.327
+        ],
+        [
+         "leave",
+         0.326
+        ],
+        [
+         "illuminate",
+         0.308
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0225",
+     "seconds": 1.5,
+     "sample_rate": 44100,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0225_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0225_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "tittering",
+         0.424
+        ],
+        [
+         "winding",
+         0.369
+        ],
+        [
+         "slivery",
+         0.357
+        ],
+        [
+         "gadgetry",
+         0.354
+        ],
+        [
+         "loosen",
+         0.352
+        ],
+        [
+         "screech",
+         0.338
+        ],
+        [
+         "screechy",
+         0.337
+        ],
+        [
+         "creeper",
+         0.33
+        ]
+       ],
+       "wn_freq": [
+        [
+         "impatiently",
+         0.363
+        ],
+        [
+         "alive",
+         0.358
+        ],
+        [
+         "worry",
+         0.332
+        ],
+        [
+         "stagger",
+         0.322
+        ],
+        [
+         "madly",
+         0.318
+        ],
+        [
+         "fret",
+         0.302
+        ],
+        [
+         "elderly",
+         0.3
+        ],
+        [
+         "loosen",
+         0.294
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "winding",
+         0.428
+        ],
+        [
+         "ratable",
+         0.419
+        ],
+        [
+         "gadgetry",
+         0.377
+        ],
+        [
+         "gadget",
+         0.376
+        ],
+        [
+         "solve",
+         0.374
+        ],
+        [
+         "collar",
+         0.333
+        ],
+        [
+         "pecs",
+         0.329
+        ],
+        [
+         "picturing",
+         0.327
+        ]
+       ],
+       "wn_freq": [
+        [
+         "brace",
+         0.326
+        ],
+        [
+         "solve",
+         0.324
+        ],
+        [
+         "gadget",
+         0.32
+        ],
+        [
+         "worry",
+         0.32
+        ],
+        [
+         "apprehension",
+         0.313
+        ],
+        [
+         "arrange",
+         0.3
+        ],
+        [
+         "catcher",
+         0.298
+        ],
+        [
+         "mouse",
+         0.296
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_1184",
+     "seconds": 1.37,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1184_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1184_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "substantiate",
+         0.262
+        ],
+        [
+         "crocketed",
+         0.257
+        ],
+        [
+         "freckle",
+         0.249
+        ],
+        [
+         "rehash",
+         0.248
+        ],
+        [
+         "communicative",
+         0.244
+        ],
+        [
+         "nutrient",
+         0.24
+        ],
+        [
+         "trace",
+         0.23
+        ],
+        [
+         "citrus",
+         0.225
+        ]
+       ],
+       "wn_freq": [
+        [
+         "interpret",
+         0.354
+        ],
+        [
+         "medieval",
+         0.31
+        ],
+        [
+         "heroic",
+         0.285
+        ],
+        [
+         "enact",
+         0.285
+        ],
+        [
+         "entertain",
+         0.265
+        ],
+        [
+         "distinguished",
+         0.254
+        ],
+        [
+         "significance",
+         0.247
+        ],
+        [
+         "accomplishment",
+         0.247
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "littered",
+         0.312
+        ],
+        [
+         "effective",
+         0.304
+        ],
+        [
+         "tattered",
+         0.295
+        ],
+        [
+         "tweed",
+         0.291
+        ],
+        [
+         "interpretable",
+         0.285
+        ],
+        [
+         "artistic",
+         0.282
+        ],
+        [
+         "doped",
+         0.273
+        ],
+        [
+         "analyze",
+         0.271
+        ]
+       ],
+       "wn_freq": [
+        [
+         "interpret",
+         0.384
+        ],
+        [
+         "provoke",
+         0.354
+        ],
+        [
+         "injure",
+         0.32
+        ],
+        [
+         "quick",
+         0.309
+        ],
+        [
+         "utilize",
+         0.309
+        ],
+        [
+         "physical",
+         0.305
+        ],
+        [
+         "contribute",
+         0.299
+        ],
+        [
+         "strengthen",
+         0.295
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "n_train": 172,
+   "n_held_out": 76,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "irrigation",
+       0.463
+      ],
+      [
+       "effluent",
+       0.405
+      ],
+      [
+       "duke",
+       0.398
+      ],
+      [
+       "solvent",
+       0.395
+      ],
+      [
+       "saline",
+       0.385
+      ],
+      [
+       "dried-out",
+       0.385
+      ],
+      [
+       "fluorine",
+       0.374
+      ],
+      [
+       "hydroxide",
+       0.366
+      ]
+     ],
+     "wn_freq": [
+      [
+       "wash",
+       0.457
+      ],
+      [
+       "chlorine",
+       0.445
+      ],
+      [
+       "oil",
+       0.418
+      ],
+      [
+       "shower",
+       0.415
+      ],
+      [
+       "sewage",
+       0.412
+      ],
+      [
+       "gush",
+       0.387
+      ],
+      [
+       "bathroom",
+       0.384
+      ],
+      [
+       "hydrogen",
+       0.372
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "irrigate",
+       0.444
+      ],
+      [
+       "sizzle",
+       0.435
+      ],
+      [
+       "irrigation",
+       0.431
+      ],
+      [
+       "sizzling",
+       0.419
+      ],
+      [
+       "electrolysis",
+       0.419
+      ],
+      [
+       "water level",
+       0.416
+      ],
+      [
+       "greasy",
+       0.411
+      ],
+      [
+       "fried",
+       0.406
+      ]
+     ],
+     "wn_freq": [
+      [
+       "wash",
+       0.417
+      ],
+      [
+       "sewage",
+       0.411
+      ],
+      [
+       "chlorine",
+       0.393
+      ],
+      [
+       "oil",
+       0.386
+      ],
+      [
+       "gush",
+       0.381
+      ],
+      [
+       "shower",
+       0.38
+      ],
+      [
+       "damp",
+       0.361
+      ],
+      [
+       "greasy",
+       0.361
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_0941",
+     "seconds": 2.02,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0941_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0941_0.png",
+     "own_clip_rank": 7,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "mechanically",
+         0.366
+        ],
+        [
+         "irrigation",
+         0.324
+        ],
+        [
+         "water line",
+         0.312
+        ],
+        [
+         "sputter",
+         0.295
+        ],
+        [
+         "mechanics",
+         0.29
+        ],
+        [
+         "distributive",
+         0.282
+        ],
+        [
+         "mechanism",
+         0.28
+        ],
+        [
+         "faker",
+         0.27
+        ]
+       ],
+       "wn_freq": [
+        [
+         "fill",
+         0.332
+        ],
+        [
+         "mechanics",
+         0.317
+        ],
+        [
+         "mechanism",
+         0.306
+        ],
+        [
+         "collector",
+         0.304
+        ],
+        [
+         "disc",
+         0.304
+        ],
+        [
+         "gush",
+         0.298
+        ],
+        [
+         "maker",
+         0.294
+        ],
+        [
+         "automatic",
+         0.291
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "irrigation",
+         0.444
+        ],
+        [
+         "irrigate",
+         0.423
+        ],
+        [
+         "water level",
+         0.417
+        ],
+        [
+         "electrolysis",
+         0.378
+        ],
+        [
+         "water program",
+         0.374
+        ],
+        [
+         "water",
+         0.37
+        ],
+        [
+         "sizzling",
+         0.367
+        ],
+        [
+         "sizzle",
+         0.361
+        ]
+       ],
+       "wn_freq": [
+        [
+         "sewage",
+         0.424
+        ],
+        [
+         "gush",
+         0.417
+        ],
+        [
+         "wash",
+         0.416
+        ],
+        [
+         "water",
+         0.389
+        ],
+        [
+         "moisture",
+         0.377
+        ],
+        [
+         "chlorine",
+         0.371
+        ],
+        [
+         "rain",
+         0.37
+        ],
+        [
+         "saline",
+         0.362
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0922",
+     "seconds": 1.8,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0922_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0922_0.png",
+     "own_clip_rank": 3,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "replenishment",
+         0.263
+        ],
+        [
+         "tactual",
+         0.259
+        ],
+        [
+         "mint",
+         0.253
+        ],
+        [
+         "sintered",
+         0.247
+        ],
+        [
+         "saline",
+         0.245
+        ],
+        [
+         "flavor",
+         0.241
+        ],
+        [
+         "sputter",
+         0.235
+        ],
+        [
+         "flow from",
+         0.235
+        ]
+       ],
+       "wn_freq": [
+        [
+         "fill",
+         0.291
+        ],
+        [
+         "civilian",
+         0.287
+        ],
+        [
+         "literary",
+         0.281
+        ],
+        [
+         "corn",
+         0.28
+        ],
+        [
+         "gush",
+         0.274
+        ],
+        [
+         "tactual",
+         0.274
+        ],
+        [
+         "appropriate",
+         0.273
+        ],
+        [
+         "stem",
+         0.266
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "lat",
+         0.362
+        ],
+        [
+         "orthophosphate",
+         0.358
+        ],
+        [
+         "movie camera",
+         0.358
+        ],
+        [
+         "remount",
+         0.348
+        ],
+        [
+         "serviette",
+         0.347
+        ],
+        [
+         "reissue",
+         0.342
+        ],
+        [
+         "dimer",
+         0.311
+        ],
+        [
+         "dispense",
+         0.306
+        ]
+       ],
+       "wn_freq": [
+        [
+         "labor",
+         0.383
+        ],
+        [
+         "press",
+         0.361
+        ],
+        [
+         "mail",
+         0.355
+        ],
+        [
+         "disc",
+         0.341
+        ],
+        [
+         "works",
+         0.336
+        ],
+        [
+         "workshop",
+         0.332
+        ],
+        [
+         "beginning",
+         0.327
+        ],
+        [
+         "contractor",
+         0.325
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0952",
+     "seconds": 1.84,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0952_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0952_0.png",
+     "own_clip_rank": 55,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "irrigation",
+         0.439
+        ],
+        [
+         "automatic",
+         0.359
+        ],
+        [
+         "applicator",
+         0.344
+        ],
+        [
+         "nozzle",
+         0.34
+        ],
+        [
+         "efficacious",
+         0.336
+        ],
+        [
+         "operational",
+         0.32
+        ],
+        [
+         "distributive",
+         0.318
+        ],
+        [
+         "water line",
+         0.318
+        ]
+       ],
+       "wn_freq": [
+        [
+         "automatic",
+         0.358
+        ],
+        [
+         "maker",
+         0.352
+        ],
+        [
+         "vocational",
+         0.35
+        ],
+        [
+         "holder",
+         0.338
+        ],
+        [
+         "wash",
+         0.331
+        ],
+        [
+         "operational",
+         0.321
+        ],
+        [
+         "hydrogen",
+         0.321
+        ],
+        [
+         "constructive",
+         0.318
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "fig tree",
+         0.329
+        ],
+        [
+         "fried",
+         0.324
+        ],
+        [
+         "rain",
+         0.306
+        ],
+        [
+         "sizzle",
+         0.303
+        ],
+        [
+         "sizzling",
+         0.301
+        ],
+        [
+         "irrigate",
+         0.299
+        ],
+        [
+         "fried egg",
+         0.299
+        ],
+        [
+         "rain cloud",
+         0.294
+        ]
+       ],
+       "wn_freq": [
+        [
+         "harvest",
+         0.343
+        ],
+        [
+         "cloud",
+         0.319
+        ],
+        [
+         "cows",
+         0.319
+        ],
+        [
+         "pansy",
+         0.315
+        ],
+        [
+         "hay",
+         0.314
+        ],
+        [
+         "shed",
+         0.295
+        ],
+        [
+         "foliage",
+         0.292
+        ],
+        [
+         "rain",
+         0.289
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "n_train": 155,
+   "n_held_out": 64,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "settle",
+       0.347
+      ],
+      [
+       "expletive",
+       0.338
+      ],
+      [
+       "brief",
+       0.323
+      ],
+      [
+       "inlay",
+       0.319
+      ],
+      [
+       "peculiarity",
+       0.315
+      ],
+      [
+       "closed interval",
+       0.311
+      ],
+      [
+       "catch it",
+       0.31
+      ],
+      [
+       "polymyositis",
+       0.309
+      ]
+     ],
+     "wn_freq": [
+      [
+       "cap",
+       0.36
+      ],
+      [
+       "settle",
+       0.354
+      ],
+      [
+       "snap",
+       0.347
+      ],
+      [
+       "miss",
+       0.342
+      ],
+      [
+       "bone",
+       0.341
+      ],
+      [
+       "grasp",
+       0.339
+      ],
+      [
+       "monastic",
+       0.337
+      ],
+      [
+       "several",
+       0.335
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "nut",
+       0.372
+      ],
+      [
+       "skullcap",
+       0.339
+      ],
+      [
+       "pith",
+       0.331
+      ],
+      [
+       "polymyositis",
+       0.315
+      ],
+      [
+       "tail",
+       0.314
+      ],
+      [
+       "repeated",
+       0.311
+      ],
+      [
+       "crack",
+       0.31
+      ],
+      [
+       "medication",
+       0.307
+      ]
+     ],
+     "wn_freq": [
+      [
+       "cling",
+       0.34
+      ],
+      [
+       "single",
+       0.334
+      ],
+      [
+       "cap",
+       0.326
+      ],
+      [
+       "settle",
+       0.326
+      ],
+      [
+       "bone",
+       0.322
+      ],
+      [
+       "marble",
+       0.314
+      ],
+      [
+       "stone",
+       0.31
+      ],
+      [
+       "celebrate",
+       0.299
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_1263",
+     "seconds": 1.34,
+     "sample_rate": 120000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1263_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1263_0.png",
+     "own_clip_rank": 2,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "settle",
+         0.381
+        ],
+        [
+         "fragment",
+         0.377
+        ],
+        [
+         "skullcap",
+         0.348
+        ],
+        [
+         "expletive",
+         0.336
+        ],
+        [
+         "parenchyma",
+         0.33
+        ],
+        [
+         "rivet",
+         0.327
+        ],
+        [
+         "wattle",
+         0.325
+        ],
+        [
+         "recapture",
+         0.309
+        ]
+       ],
+       "wn_freq": [
+        [
+         "settle",
+         0.378
+        ],
+        [
+         "seize",
+         0.373
+        ],
+        [
+         "shatter",
+         0.371
+        ],
+        [
+         "fragment",
+         0.352
+        ],
+        [
+         "broken",
+         0.325
+        ],
+        [
+         "cling",
+         0.319
+        ],
+        [
+         "axe",
+         0.31
+        ],
+        [
+         "shell",
+         0.309
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "tail",
+         0.381
+        ],
+        [
+         "fragment",
+         0.364
+        ],
+        [
+         "breach",
+         0.362
+        ],
+        [
+         "reecho",
+         0.328
+        ],
+        [
+         "skullcap",
+         0.32
+        ],
+        [
+         "meteorite",
+         0.309
+        ],
+        [
+         "analyze",
+         0.299
+        ],
+        [
+         "rivet",
+         0.29
+        ]
+       ],
+       "wn_freq": [
+        [
+         "shatter",
+         0.353
+        ],
+        [
+         "tail",
+         0.333
+        ],
+        [
+         "fragment",
+         0.328
+        ],
+        [
+         "broken",
+         0.325
+        ],
+        [
+         "settle",
+         0.309
+        ],
+        [
+         "speculate",
+         0.302
+        ],
+        [
+         "stone",
+         0.299
+        ],
+        [
+         "darned",
+         0.298
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_1284",
+     "seconds": 1.76,
+     "sample_rate": 120000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1284_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1284_0.png",
+     "own_clip_rank": 2,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "polymyositis",
+         0.355
+        ],
+        [
+         "legatee",
+         0.341
+        ],
+        [
+         "fragment",
+         0.34
+        ],
+        [
+         "inlay",
+         0.339
+        ],
+        [
+         "settle",
+         0.333
+        ],
+        [
+         "calcify",
+         0.332
+        ],
+        [
+         "fiberglass",
+         0.326
+        ],
+        [
+         "unpicturesque",
+         0.322
+        ]
+       ],
+       "wn_freq": [
+        [
+         "brick",
+         0.339
+        ],
+        [
+         "shatter",
+         0.333
+        ],
+        [
+         "sum",
+         0.324
+        ],
+        [
+         "stone",
+         0.32
+        ],
+        [
+         "celebrate",
+         0.317
+        ],
+        [
+         "axe",
+         0.315
+        ],
+        [
+         "confront",
+         0.314
+        ],
+        [
+         "bluff",
+         0.311
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "fragment",
+         0.356
+        ],
+        [
+         "tail",
+         0.336
+        ],
+        [
+         "patent medicine",
+         0.302
+        ],
+        [
+         "polymyositis",
+         0.298
+        ],
+        [
+         "repeated",
+         0.292
+        ],
+        [
+         "skullcap",
+         0.286
+        ],
+        [
+         "bruit",
+         0.283
+        ],
+        [
+         "rivet",
+         0.275
+        ]
+       ],
+       "wn_freq": [
+        [
+         "marble",
+         0.316
+        ],
+        [
+         "settle",
+         0.315
+        ],
+        [
+         "single",
+         0.311
+        ],
+        [
+         "athlete",
+         0.305
+        ],
+        [
+         "celebrate",
+         0.303
+        ],
+        [
+         "rebellion",
+         0.302
+        ],
+        [
+         "cling",
+         0.299
+        ],
+        [
+         "stone",
+         0.298
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_1394",
+     "seconds": 2.28,
+     "sample_rate": 120000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1394_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1394_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "hydroxide",
+         0.362
+        ],
+        [
+         "contain",
+         0.336
+        ],
+        [
+         "expletive",
+         0.336
+        ],
+        [
+         "hydrochloride",
+         0.314
+        ],
+        [
+         "drip",
+         0.312
+        ],
+        [
+         "chevaux-de-frise",
+         0.306
+        ],
+        [
+         "droplet",
+         0.296
+        ],
+        [
+         "chromic acid",
+         0.293
+        ]
+       ],
+       "wn_freq": [
+        [
+         "hate",
+         0.321
+        ],
+        [
+         "contain",
+         0.32
+        ],
+        [
+         "stone",
+         0.31
+        ],
+        [
+         "luck",
+         0.309
+        ],
+        [
+         "drip",
+         0.306
+        ],
+        [
+         "drizzle",
+         0.3
+        ],
+        [
+         "fortunate",
+         0.294
+        ],
+        [
+         "pottery",
+         0.29
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "nut",
+         0.328
+        ],
+        [
+         "courteous",
+         0.321
+        ],
+        [
+         "reecho",
+         0.31
+        ],
+        [
+         "tail",
+         0.308
+        ],
+        [
+         "medicine",
+         0.308
+        ],
+        [
+         "droplet",
+         0.307
+        ],
+        [
+         "polymyositis",
+         0.307
+        ],
+        [
+         "mouth",
+         0.289
+        ]
+       ],
+       "wn_freq": [
+        [
+         "dumb",
+         0.369
+        ],
+        [
+         "lucky",
+         0.34
+        ],
+        [
+         "great",
+         0.332
+        ],
+        [
+         "fine",
+         0.331
+        ],
+        [
+         "stone",
+         0.317
+        ],
+        [
+         "bad",
+         0.315
+        ],
+        [
+         "badly",
+         0.313
+        ],
+        [
+         "scorn",
+         0.309
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "n_train": 146,
+   "n_held_out": 56,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "fingerprinting",
+       0.299
+      ],
+      [
+       "rehash",
+       0.288
+      ],
+      [
+       "bewitched",
+       0.287
+      ],
+      [
+       "day watch",
+       0.277
+      ],
+      [
+       "sleep off",
+       0.276
+      ],
+      [
+       "contraceptive device",
+       0.269
+      ],
+      [
+       "time off",
+       0.255
+      ],
+      [
+       "first-nighter",
+       0.253
+      ]
+     ],
+     "wn_freq": [
+      [
+       "outfit",
+       0.316
+      ],
+      [
+       "responsibility",
+       0.307
+      ],
+      [
+       "chore",
+       0.303
+      ],
+      [
+       "sex",
+       0.284
+      ],
+      [
+       "justification",
+       0.274
+      ],
+      [
+       "honeymoon",
+       0.273
+      ],
+      [
+       "house",
+       0.272
+      ],
+      [
+       "naked",
+       0.27
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "fingerprinting",
+       0.355
+      ],
+      [
+       "day watch",
+       0.349
+      ],
+      [
+       "solve",
+       0.328
+      ],
+      [
+       "electroshock therapy",
+       0.321
+      ],
+      [
+       "stylist",
+       0.305
+      ],
+      [
+       "first-nighter",
+       0.305
+      ],
+      [
+       "solder",
+       0.289
+      ],
+      [
+       "actinometer",
+       0.289
+      ]
+     ],
+     "wn_freq": [
+      [
+       "solve",
+       0.339
+      ],
+      [
+       "timing",
+       0.328
+      ],
+      [
+       "devise",
+       0.314
+      ],
+      [
+       "authenticity",
+       0.302
+      ],
+      [
+       "responsibility",
+       0.296
+      ],
+      [
+       "mount",
+       0.293
+      ],
+      [
+       "knife",
+       0.289
+      ],
+      [
+       "inventory",
+       0.289
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_1046",
+     "seconds": 1.77,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1046_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1046_0.png",
+     "own_clip_rank": 2,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "onrush",
+         0.339
+        ],
+        [
+         "gritty",
+         0.31
+        ],
+        [
+         "contamination",
+         0.294
+        ],
+        [
+         "block diagram",
+         0.293
+        ],
+        [
+         "digestible",
+         0.276
+        ],
+        [
+         "electroshock therapy",
+         0.262
+        ],
+        [
+         "textured",
+         0.261
+        ],
+        [
+         "high-resolution",
+         0.258
+        ]
+       ],
+       "wn_freq": [
+        [
+         "eat",
+         0.34
+        ],
+        [
+         "responsibility",
+         0.314
+        ],
+        [
+         "diet",
+         0.295
+        ],
+        [
+         "meal",
+         0.29
+        ],
+        [
+         "present-day",
+         0.278
+        ],
+        [
+         "muddy",
+         0.268
+        ],
+        [
+         "sugar",
+         0.268
+        ],
+        [
+         "incredible",
+         0.267
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "snack",
+         0.376
+        ],
+        [
+         "cracker",
+         0.341
+        ],
+        [
+         "gadgetry",
+         0.316
+        ],
+        [
+         "fingerprinting",
+         0.314
+        ],
+        [
+         "solve",
+         0.311
+        ],
+        [
+         "wrap up",
+         0.307
+        ],
+        [
+         "wafer",
+         0.304
+        ],
+        [
+         "sticky",
+         0.293
+        ]
+       ],
+       "wn_freq": [
+        [
+         "eat",
+         0.376
+        ],
+        [
+         "responsibility",
+         0.363
+        ],
+        [
+         "solve",
+         0.334
+        ],
+        [
+         "arrange",
+         0.324
+        ],
+        [
+         "manometer",
+         0.323
+        ],
+        [
+         "temptation",
+         0.322
+        ],
+        [
+         "razor",
+         0.313
+        ],
+        [
+         "knife",
+         0.308
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_1057",
+     "seconds": 1.18,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1057_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1057_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "daily",
+         0.366
+        ],
+        [
+         "photography",
+         0.288
+        ],
+        [
+         "camera",
+         0.278
+        ],
+        [
+         "crudity",
+         0.263
+        ],
+        [
+         "protein",
+         0.246
+        ],
+        [
+         "dent",
+         0.246
+        ],
+        [
+         "rehash",
+         0.243
+        ],
+        [
+         "photographic",
+         0.243
+        ]
+       ],
+       "wn_freq": [
+        [
+         "daily",
+         0.391
+        ],
+        [
+         "camera",
+         0.294
+        ],
+        [
+         "protein",
+         0.274
+        ],
+        [
+         "eat",
+         0.259
+        ],
+        [
+         "diet",
+         0.257
+        ],
+        [
+         "photographic",
+         0.253
+        ],
+        [
+         "responsibility",
+         0.248
+        ],
+        [
+         "meal",
+         0.248
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "day watch",
+         0.388
+        ],
+        [
+         "timer",
+         0.36
+        ],
+        [
+         "clocking",
+         0.358
+        ],
+        [
+         "tick",
+         0.323
+        ],
+        [
+         "watch over",
+         0.319
+        ],
+        [
+         "midwatch",
+         0.315
+        ],
+        [
+         "dimer",
+         0.307
+        ],
+        [
+         "sleep off",
+         0.305
+        ]
+       ],
+       "wn_freq": [
+        [
+         "o'clock",
+         0.401
+        ],
+        [
+         "date",
+         0.393
+        ],
+        [
+         "clock",
+         0.385
+        ],
+        [
+         "hour",
+         0.379
+        ],
+        [
+         "schedule",
+         0.371
+        ],
+        [
+         "noon",
+         0.317
+        ],
+        [
+         "timing",
+         0.303
+        ],
+        [
+         "meter",
+         0.295
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0683",
+     "seconds": 1.78,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0683_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0683_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "day watch",
+         0.335
+        ],
+        [
+         "chronicle",
+         0.326
+        ],
+        [
+         "behavior",
+         0.312
+        ],
+        [
+         "multiple",
+         0.284
+        ],
+        [
+         "internal",
+         0.283
+        ],
+        [
+         "wrist watch",
+         0.281
+        ],
+        [
+         "stand watch",
+         0.277
+        ],
+        [
+         "behavioral",
+         0.273
+        ]
+       ],
+       "wn_freq": [
+        [
+         "pursuant",
+         0.297
+        ],
+        [
+         "show",
+         0.293
+        ],
+        [
+         "commemorate",
+         0.283
+        ],
+        [
+         "house",
+         0.281
+        ],
+        [
+         "workout",
+         0.28
+        ],
+        [
+         "financial",
+         0.271
+        ],
+        [
+         "checklist",
+         0.262
+        ],
+        [
+         "historical",
+         0.262
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "day watch",
+         0.516
+        ],
+        [
+         "chronicle",
+         0.435
+        ],
+        [
+         "timer",
+         0.428
+        ],
+        [
+         "stand watch",
+         0.4
+        ],
+        [
+         "clocking",
+         0.384
+        ],
+        [
+         "watch",
+         0.383
+        ],
+        [
+         "pace",
+         0.376
+        ],
+        [
+         "wearisome",
+         0.368
+        ]
+       ],
+       "wn_freq": [
+        [
+         "clock",
+         0.387
+        ],
+        [
+         "schedule",
+         0.378
+        ],
+        [
+         "timing",
+         0.366
+        ],
+        [
+         "watch",
+         0.348
+        ],
+        [
+         "hour",
+         0.345
+        ],
+        [
+         "date",
+         0.336
+        ],
+        [
+         "pace",
+         0.334
+        ],
+        [
+         "o'clock",
+         0.33
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "n_train": 108,
+   "n_held_out": 46,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "enclose",
+       0.345
+      ],
+      [
+       "position",
+       0.328
+      ],
+      [
+       "trachea",
+       0.301
+      ],
+      [
+       "eyepiece",
+       0.298
+      ],
+      [
+       "denouement",
+       0.291
+      ],
+      [
+       "loiter",
+       0.288
+      ],
+      [
+       "skip",
+       0.274
+      ],
+      [
+       "detachable",
+       0.272
+      ]
+     ],
+     "wn_freq": [
+      [
+       "burrow",
+       0.363
+      ],
+      [
+       "sag",
+       0.363
+      ],
+      [
+       "weight",
+       0.347
+      ],
+      [
+       "intonation",
+       0.344
+      ],
+      [
+       "prone",
+       0.342
+      ],
+      [
+       "seated",
+       0.337
+      ],
+      [
+       "seat",
+       0.335
+      ],
+      [
+       "bob",
+       0.334
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "acoustically",
+       0.352
+      ],
+      [
+       "soulfully",
+       0.351
+      ],
+      [
+       "anhydrous",
+       0.339
+      ],
+      [
+       "nodule",
+       0.337
+      ],
+      [
+       "acoustical",
+       0.33
+      ],
+      [
+       "bluish",
+       0.327
+      ],
+      [
+       "melting",
+       0.323
+      ],
+      [
+       "fish",
+       0.299
+      ]
+     ],
+     "wn_freq": [
+      [
+       "sag",
+       0.412
+      ],
+      [
+       "drown",
+       0.395
+      ],
+      [
+       "engulf",
+       0.384
+      ],
+      [
+       "barge",
+       0.372
+      ],
+      [
+       "lull",
+       0.361
+      ],
+      [
+       "swim",
+       0.35
+      ],
+      [
+       "tug",
+       0.346
+      ],
+      [
+       "quietly",
+       0.343
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_0906",
+     "seconds": 1.32,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0906_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0906_0.png",
+     "own_clip_rank": 2,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "record player",
+         0.364
+        ],
+        [
+         "playback",
+         0.334
+        ],
+        [
+         "listen in",
+         0.324
+        ],
+        [
+         "readapt",
+         0.318
+        ],
+        [
+         "retch",
+         0.296
+        ],
+        [
+         "beget",
+         0.294
+        ],
+        [
+         "flocculation",
+         0.292
+        ],
+        [
+         "befuddle",
+         0.285
+        ]
+       ],
+       "wn_freq": [
+        [
+         "burrow",
+         0.334
+        ],
+        [
+         "dollar",
+         0.329
+        ],
+        [
+         "stomach",
+         0.32
+        ],
+        [
+         "belly",
+         0.308
+        ],
+        [
+         "age",
+         0.28
+        ],
+        [
+         "read",
+         0.277
+        ],
+        [
+         "picture",
+         0.277
+        ],
+        [
+         "swallow",
+         0.275
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "befuddle",
+         0.359
+        ],
+        [
+         "earsplitting",
+         0.335
+        ],
+        [
+         "unhitch",
+         0.334
+        ],
+        [
+         "record player",
+         0.326
+        ],
+        [
+         "soulfully",
+         0.319
+        ],
+        [
+         "prednisone",
+         0.305
+        ],
+        [
+         "clog",
+         0.296
+        ],
+        [
+         "cassocked",
+         0.296
+        ]
+       ],
+       "wn_freq": [
+        [
+         "stomach",
+         0.431
+        ],
+        [
+         "belly",
+         0.391
+        ],
+        [
+         "swallow",
+         0.379
+        ],
+        [
+         "lump",
+         0.342
+        ],
+        [
+         "needle",
+         0.342
+        ],
+        [
+         "uptake",
+         0.342
+        ],
+        [
+         "lean",
+         0.334
+        ],
+        [
+         "ellipsoid",
+         0.333
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_1085",
+     "seconds": 1.52,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1085_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1085_0.png",
+     "own_clip_rank": 24,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "stain",
+         0.276
+        ],
+        [
+         "enclose",
+         0.272
+        ],
+        [
+         "dispense",
+         0.264
+        ],
+        [
+         "excise",
+         0.262
+        ],
+        [
+         "position",
+         0.254
+        ],
+        [
+         "omit",
+         0.252
+        ],
+        [
+         "volume",
+         0.252
+        ],
+        [
+         "replenish",
+         0.251
+        ]
+       ],
+       "wn_freq": [
+        [
+         "furnish",
+         0.363
+        ],
+        [
+         "put",
+         0.353
+        ],
+        [
+         "regulate",
+         0.335
+        ],
+        [
+         "reference",
+         0.323
+        ],
+        [
+         "cylindrical",
+         0.321
+        ],
+        [
+         "household",
+         0.308
+        ],
+        [
+         "weight",
+         0.306
+        ],
+        [
+         "stain",
+         0.297
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "topsoil",
+         0.453
+        ],
+        [
+         "melt",
+         0.449
+        ],
+        [
+         "heated",
+         0.442
+        ],
+        [
+         "anhydrous",
+         0.402
+        ],
+        [
+         "reveller",
+         0.387
+        ],
+        [
+         "melting",
+         0.386
+        ],
+        [
+         "fried",
+         0.375
+        ],
+        [
+         "hydrophobic",
+         0.369
+        ]
+       ],
+       "wn_freq": [
+        [
+         "melt",
+         0.429
+        ],
+        [
+         "heated",
+         0.425
+        ],
+        [
+         "simmer",
+         0.414
+        ],
+        [
+         "cook",
+         0.414
+        ],
+        [
+         "boil",
+         0.404
+        ],
+        [
+         "cover",
+         0.395
+        ],
+        [
+         "tea",
+         0.352
+        ],
+        [
+         "stove",
+         0.335
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_1082",
+     "seconds": 1.52,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1082_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1082_0.png",
+     "own_clip_rank": 5,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "shipshape",
+         0.333
+        ],
+        [
+         "slivery",
+         0.312
+        ],
+        [
+         "squabble",
+         0.303
+        ],
+        [
+         "quench",
+         0.295
+        ],
+        [
+         "fastened",
+         0.284
+        ],
+        [
+         "twisting",
+         0.28
+        ],
+        [
+         "patter",
+         0.278
+        ],
+        [
+         "restricting",
+         0.272
+        ]
+       ],
+       "wn_freq": [
+        [
+         "sheet",
+         0.365
+        ],
+        [
+         "turned",
+         0.34
+        ],
+        [
+         "roof",
+         0.31
+        ],
+        [
+         "furnish",
+         0.308
+        ],
+        [
+         "window",
+         0.304
+        ],
+        [
+         "wing",
+         0.304
+        ],
+        [
+         "appetite",
+         0.293
+        ],
+        [
+         "gathering",
+         0.291
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "melting",
+         0.394
+        ],
+        [
+         "anhydrous",
+         0.38
+        ],
+        [
+         "hydrophilic",
+         0.372
+        ],
+        [
+         "hydrophobic",
+         0.37
+        ],
+        [
+         "arroyo",
+         0.345
+        ],
+        [
+         "overflow",
+         0.34
+        ],
+        [
+         "water",
+         0.33
+        ],
+        [
+         "sluice",
+         0.32
+        ]
+       ],
+       "wn_freq": [
+        [
+         "engulf",
+         0.373
+        ],
+        [
+         "trough",
+         0.322
+        ],
+        [
+         "well",
+         0.316
+        ],
+        [
+         "drown",
+         0.314
+        ],
+        [
+         "bulge",
+         0.313
+        ],
+        [
+         "huddle",
+         0.307
+        ],
+        [
+         "flood",
+         0.298
+        ],
+        [
+         "gain",
+         0.297
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "n_train": 107,
+   "n_held_out": 56,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "unfitting",
+       0.361
+      ],
+      [
+       "curtness",
+       0.341
+      ],
+      [
+       "furl",
+       0.314
+      ],
+      [
+       "glibness",
+       0.297
+      ],
+      [
+       "fuzzed",
+       0.291
+      ],
+      [
+       "blatancy",
+       0.288
+      ],
+      [
+       "hasty",
+       0.286
+      ],
+      [
+       "misrepresentation",
+       0.286
+      ]
+     ],
+     "wn_freq": [
+      [
+       "guilt",
+       0.34
+      ],
+      [
+       "swear",
+       0.34
+      ],
+      [
+       "mumble",
+       0.339
+      ],
+      [
+       "tolerate",
+       0.334
+      ],
+      [
+       "poorly",
+       0.306
+      ],
+      [
+       "mono-iodotyrosine",
+       0.304
+      ],
+      [
+       "mentally",
+       0.299
+      ],
+      [
+       "grumble",
+       0.297
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "mutuality",
+       0.35
+      ],
+      [
+       "electric circuit",
+       0.332
+      ],
+      [
+       "cassocked",
+       0.315
+      ],
+      [
+       "fuzzed",
+       0.313
+      ],
+      [
+       "transfusion",
+       0.313
+      ],
+      [
+       "electrical shock",
+       0.308
+      ],
+      [
+       "electric shock",
+       0.306
+      ],
+      [
+       "electroshock therapy",
+       0.299
+      ]
+     ],
+     "wn_freq": [
+      [
+       "buzz",
+       0.36
+      ],
+      [
+       "dim",
+       0.355
+      ],
+      [
+       "voltage",
+       0.321
+      ],
+      [
+       "electrical",
+       0.317
+      ],
+      [
+       "mental",
+       0.313
+      ],
+      [
+       "guilt",
+       0.311
+      ],
+      [
+       "mono-iodotyrosine",
+       0.31
+      ],
+      [
+       "magnetic",
+       0.309
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_0147",
+     "seconds": 1.67,
+     "sample_rate": 44100,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0147_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0147_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "spice",
+         0.304
+        ],
+        [
+         "fidget",
+         0.303
+        ],
+        [
+         "glare",
+         0.303
+        ],
+        [
+         "sticky",
+         0.291
+        ],
+        [
+         "scant",
+         0.283
+        ],
+        [
+         "pestilential",
+         0.277
+        ],
+        [
+         "flavor",
+         0.274
+        ],
+        [
+         "fuss",
+         0.271
+        ]
+       ],
+       "wn_freq": [
+        [
+         "grease",
+         0.342
+        ],
+        [
+         "eggs",
+         0.332
+        ],
+        [
+         "nickel",
+         0.316
+        ],
+        [
+         "fresh",
+         0.315
+        ],
+        [
+         "shave",
+         0.311
+        ],
+        [
+         "egg",
+         0.311
+        ],
+        [
+         "embarrassment",
+         0.311
+        ],
+        [
+         "stir",
+         0.306
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "solder",
+         0.32
+        ],
+        [
+         "anaerobic",
+         0.307
+        ],
+        [
+         "oiled",
+         0.304
+        ],
+        [
+         "sodium",
+         0.303
+        ],
+        [
+         "solvent",
+         0.301
+        ],
+        [
+         "electroshock",
+         0.3
+        ],
+        [
+         "viscosity",
+         0.296
+        ],
+        [
+         "rattlesnake",
+         0.291
+        ]
+       ],
+       "wn_freq": [
+        [
+         "odor",
+         0.373
+        ],
+        [
+         "solder",
+         0.33
+        ],
+        [
+         "spray",
+         0.315
+        ],
+        [
+         "rattlesnake",
+         0.305
+        ],
+        [
+         "viscosity",
+         0.304
+        ],
+        [
+         "scent",
+         0.301
+        ],
+        [
+         "smell",
+         0.293
+        ],
+        [
+         "shiver",
+         0.288
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0004",
+     "seconds": 2.11,
+     "sample_rate": 44100,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0004_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0004_0.png",
+     "own_clip_rank": 6,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "guam",
+         0.352
+        ],
+        [
+         "bustle",
+         0.34
+        ],
+        [
+         "cud",
+         0.323
+        ],
+        [
+         "abstention",
+         0.312
+        ],
+        [
+         "crudity",
+         0.308
+        ],
+        [
+         "hasty",
+         0.308
+        ],
+        [
+         "curtness",
+         0.305
+        ],
+        [
+         "cocaine",
+         0.301
+        ]
+       ],
+       "wn_freq": [
+        [
+         "guam",
+         0.327
+        ],
+        [
+         "rousseau",
+         0.327
+        ],
+        [
+         "sprawl",
+         0.318
+        ],
+        [
+         "graze",
+         0.316
+        ],
+        [
+         "mumble",
+         0.312
+        ],
+        [
+         "lump",
+         0.304
+        ],
+        [
+         "chew",
+         0.301
+        ],
+        [
+         "avocado",
+         0.298
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "hasty",
+         0.308
+        ],
+        [
+         "diethylstilbestrol",
+         0.306
+        ],
+        [
+         "curtness",
+         0.291
+        ],
+        [
+         "cocaine",
+         0.283
+        ],
+        [
+         "joint snake",
+         0.28
+        ],
+        [
+         "cassocked",
+         0.278
+        ],
+        [
+         "hiss",
+         0.273
+        ],
+        [
+         "mottle",
+         0.265
+        ]
+       ],
+       "wn_freq": [
+        [
+         "shunt",
+         0.392
+        ],
+        [
+         "sniff",
+         0.378
+        ],
+        [
+         "lick",
+         0.316
+        ],
+        [
+         "guilt",
+         0.302
+        ],
+        [
+         "snort",
+         0.301
+        ],
+        [
+         "neighbor",
+         0.3
+        ],
+        [
+         "graze",
+         0.297
+        ],
+        [
+         "hoarse",
+         0.286
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0108",
+     "seconds": 1.33,
+     "sample_rate": 44100,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0108_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0108_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "gear",
+         0.333
+        ],
+        [
+         "rattlesnake",
+         0.303
+        ],
+        [
+         "fidget",
+         0.282
+        ],
+        [
+         "rattler",
+         0.258
+        ],
+        [
+         "joggle",
+         0.25
+        ],
+        [
+         "geometrical",
+         0.249
+        ],
+        [
+         "flicker",
+         0.245
+        ],
+        [
+         "dipper",
+         0.245
+        ]
+       ],
+       "wn_freq": [
+        [
+         "rattlesnake",
+         0.331
+        ],
+        [
+         "conceive",
+         0.315
+        ],
+        [
+         "freeze",
+         0.289
+        ],
+        [
+         "devise",
+         0.279
+        ],
+        [
+         "shiver",
+         0.278
+        ],
+        [
+         "choreograph",
+         0.276
+        ],
+        [
+         "written",
+         0.265
+        ],
+        [
+         "solder",
+         0.264
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "underwrite",
+         0.326
+        ],
+        [
+         "geometrical",
+         0.326
+        ],
+        [
+         "ellipsoid",
+         0.311
+        ],
+        [
+         "rattlesnake",
+         0.298
+        ],
+        [
+         "gear",
+         0.28
+        ],
+        [
+         "timidity",
+         0.278
+        ],
+        [
+         "mutuality",
+         0.277
+        ],
+        [
+         "fidget",
+         0.271
+        ]
+       ],
+       "wn_freq": [
+        [
+         "rattlesnake",
+         0.304
+        ],
+        [
+         "ellipsoid",
+         0.304
+        ],
+        [
+         "fret",
+         0.303
+        ],
+        [
+         "fee",
+         0.296
+        ],
+        [
+         "shift",
+         0.294
+        ],
+        [
+         "freeze",
+         0.29
+        ],
+        [
+         "shiver",
+         0.281
+        ],
+        [
+         "wear",
+         0.277
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "n_train": 78,
+   "n_held_out": 29,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "vicious circle",
+       0.263
+      ],
+      [
+       "dual",
+       0.261
+      ],
+      [
+       "vicious cycle",
+       0.256
+      ],
+      [
+       "equator",
+       0.25
+      ],
+      [
+       "tick",
+       0.249
+      ],
+      [
+       "gear",
+       0.245
+      ],
+      [
+       "disentangle",
+       0.245
+      ],
+      [
+       "clickety-click",
+       0.234
+      ]
+     ],
+     "wn_freq": [
+      [
+       "angle",
+       0.318
+      ],
+      [
+       "spring",
+       0.311
+      ],
+      [
+       "triple",
+       0.287
+      ],
+      [
+       "cross",
+       0.281
+      ],
+      [
+       "alaska",
+       0.276
+      ],
+      [
+       "axis",
+       0.271
+      ],
+      [
+       "antelope",
+       0.268
+      ],
+      [
+       "tick",
+       0.267
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "traceable",
+       0.326
+      ],
+      [
+       "scientific",
+       0.305
+      ],
+      [
+       "bug",
+       0.299
+      ],
+      [
+       "retained",
+       0.295
+      ],
+      [
+       "insect",
+       0.291
+      ],
+      [
+       "ratable",
+       0.286
+      ],
+      [
+       "element",
+       0.28
+      ],
+      [
+       "ratify",
+       0.278
+      ]
+     ],
+     "wn_freq": [
+      [
+       "geometric",
+       0.319
+      ],
+      [
+       "shorten",
+       0.304
+      ],
+      [
+       "percent",
+       0.296
+      ],
+      [
+       "lurid",
+       0.293
+      ],
+      [
+       "motion",
+       0.283
+      ],
+      [
+       "cosmic",
+       0.275
+      ],
+      [
+       "parallel",
+       0.274
+      ],
+      [
+       "periodic",
+       0.273
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_1476",
+     "seconds": 1.8,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1476_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1476_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "gear",
+         0.282
+        ],
+        [
+         "collar",
+         0.274
+        ],
+        [
+         "existing",
+         0.268
+        ],
+        [
+         "motor",
+         0.246
+        ],
+        [
+         "wire",
+         0.242
+        ],
+        [
+         "tadpole",
+         0.239
+        ],
+        [
+         "fishing tackle",
+         0.238
+        ],
+        [
+         "garden heliotrope",
+         0.233
+        ]
+       ],
+       "wn_freq": [
+        [
+         "bicycle",
+         0.336
+        ],
+        [
+         "cyclist",
+         0.329
+        ],
+        [
+         "rider",
+         0.298
+        ],
+        [
+         "wheel",
+         0.264
+        ],
+        [
+         "saddle",
+         0.261
+        ],
+        [
+         "tire",
+         0.254
+        ],
+        [
+         "fishing",
+         0.253
+        ],
+        [
+         "rotor",
+         0.252
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "ratable",
+         0.324
+        ],
+        [
+         "traceable",
+         0.282
+        ],
+        [
+         "controlled",
+         0.281
+        ],
+        [
+         "collar",
+         0.27
+        ],
+        [
+         "gadget",
+         0.269
+        ],
+        [
+         "gear",
+         0.266
+        ],
+        [
+         "winding",
+         0.264
+        ],
+        [
+         "numerous",
+         0.262
+        ]
+       ],
+       "wn_freq": [
+        [
+         "event",
+         0.31
+        ],
+        [
+         "memorable",
+         0.288
+        ],
+        [
+         "outstanding",
+         0.287
+        ],
+        [
+         "adventure",
+         0.284
+        ],
+        [
+         "spectacle",
+         0.284
+        ],
+        [
+         "geometric",
+         0.275
+        ],
+        [
+         "notable",
+         0.273
+        ],
+        [
+         "periodic",
+         0.271
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0614",
+     "seconds": 2.03,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0614_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0614_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "traceable",
+         0.292
+        ],
+        [
+         "qualm",
+         0.287
+        ],
+        [
+         "controlled",
+         0.269
+        ],
+        [
+         "aerial",
+         0.241
+        ],
+        [
+         "caterpillar",
+         0.238
+        ],
+        [
+         "rabbit warren",
+         0.226
+        ],
+        [
+         "uncontrollable",
+         0.223
+        ],
+        [
+         "larva",
+         0.219
+        ]
+       ],
+       "wn_freq": [
+        [
+         "acre",
+         0.275
+        ],
+        [
+         "adventure",
+         0.26
+        ],
+        [
+         "race",
+         0.25
+        ],
+        [
+         "controlled",
+         0.245
+        ],
+        [
+         "saddle",
+         0.243
+        ],
+        [
+         "mile",
+         0.239
+        ],
+        [
+         "adam",
+         0.238
+        ],
+        [
+         "scientist",
+         0.231
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "traceable",
+         0.335
+        ],
+        [
+         "paved",
+         0.286
+        ],
+        [
+         "controlled",
+         0.283
+        ],
+        [
+         "ratable",
+         0.281
+        ],
+        [
+         "uncontrollable",
+         0.278
+        ],
+        [
+         "numerous",
+         0.276
+        ],
+        [
+         "multiple",
+         0.271
+        ],
+        [
+         "by design",
+         0.268
+        ]
+       ],
+       "wn_freq": [
+        [
+         "event",
+         0.393
+        ],
+        [
+         "manifestation",
+         0.329
+        ],
+        [
+         "geometric",
+         0.315
+        ],
+        [
+         "spectacle",
+         0.315
+        ],
+        [
+         "outstanding",
+         0.294
+        ],
+        [
+         "race",
+         0.289
+        ],
+        [
+         "continuous",
+         0.284
+        ],
+        [
+         "scientist",
+         0.284
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_1493",
+     "seconds": 2.15,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1493_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_1493_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "traceable",
+         0.354
+        ],
+        [
+         "printable",
+         0.329
+        ],
+        [
+         "reptile",
+         0.284
+        ],
+        [
+         "annual",
+         0.282
+        ],
+        [
+         "focal",
+         0.282
+        ],
+        [
+         "aerial",
+         0.28
+        ],
+        [
+         "trace",
+         0.275
+        ],
+        [
+         "truculent",
+         0.267
+        ]
+       ],
+       "wn_freq": [
+        [
+         "acre",
+         0.315
+        ],
+        [
+         "geometric",
+         0.308
+        ],
+        [
+         "flock",
+         0.273
+        ],
+        [
+         "feather",
+         0.261
+        ],
+        [
+         "handful",
+         0.254
+        ],
+        [
+         "lawn",
+         0.252
+        ],
+        [
+         "calf",
+         0.252
+        ],
+        [
+         "peasant",
+         0.251
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "traceable",
+         0.408
+        ],
+        [
+         "technological",
+         0.401
+        ],
+        [
+         "schematic",
+         0.331
+        ],
+        [
+         "ratable",
+         0.304
+        ],
+        [
+         "sputter",
+         0.285
+        ],
+        [
+         "rattler",
+         0.284
+        ],
+        [
+         "text",
+         0.283
+        ],
+        [
+         "carry over",
+         0.283
+        ]
+       ],
+       "wn_freq": [
+        [
+         "geometric",
+         0.402
+        ],
+        [
+         "technological",
+         0.328
+        ],
+        [
+         "frequently",
+         0.3
+        ],
+        [
+         "periodic",
+         0.28
+        ],
+        [
+         "rotor",
+         0.276
+        ],
+        [
+         "cosmic",
+         0.276
+        ],
+        [
+         "event",
+         0.275
+        ],
+        [
+         "trooper",
+         0.275
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "n_train": 47,
+   "n_held_out": 18,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "poplin",
+       0.286
+      ],
+      [
+       "telegraph",
+       0.283
+      ],
+      [
+       "interdepartmental",
+       0.28
+      ],
+      [
+       "recorder",
+       0.267
+      ],
+      [
+       "arc",
+       0.265
+      ],
+      [
+       "column",
+       0.261
+      ],
+      [
+       "recopy",
+       0.26
+      ],
+      [
+       "fingertip",
+       0.247
+      ]
+     ],
+     "wn_freq": [
+      [
+       "margin",
+       0.326
+      ],
+      [
+       "resume",
+       0.316
+      ],
+      [
+       "deliver",
+       0.287
+      ],
+      [
+       "register",
+       0.279
+      ],
+      [
+       "tug",
+       0.277
+      ],
+      [
+       "secretary",
+       0.271
+      ],
+      [
+       "mail",
+       0.263
+      ],
+      [
+       "grade",
+       0.262
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "recorder",
+       0.285
+      ],
+      [
+       "postulate",
+       0.281
+      ],
+      [
+       "poplin",
+       0.266
+      ],
+      [
+       "ellipsoid",
+       0.262
+      ],
+      [
+       "flit",
+       0.254
+      ],
+      [
+       "scot",
+       0.249
+      ],
+      [
+       "typify",
+       0.248
+      ],
+      [
+       "pituitary",
+       0.247
+      ]
+     ],
+     "wn_freq": [
+      [
+       "tug",
+       0.331
+      ],
+      [
+       "secretary",
+       0.317
+      ],
+      [
+       "uptake",
+       0.31
+      ],
+      [
+       "intonation",
+       0.3
+      ],
+      [
+       "publish",
+       0.297
+      ],
+      [
+       "assess",
+       0.288
+      ],
+      [
+       "bob",
+       0.283
+      ],
+      [
+       "nod",
+       0.283
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_0807",
+     "seconds": 1.83,
+     "sample_rate": 96000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0807_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0807_0.png",
+     "own_clip_rank": 2,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "rapid",
+         0.305
+        ],
+        [
+         "quadriceps",
+         0.295
+        ],
+        [
+         "bunter",
+         0.294
+        ],
+        [
+         "redoubled",
+         0.294
+        ],
+        [
+         "ellipsoid",
+         0.291
+        ],
+        [
+         "recorder",
+         0.277
+        ],
+        [
+         "equator",
+         0.274
+        ],
+        [
+         "fast",
+         0.269
+        ]
+       ],
+       "wn_freq": [
+        [
+         "grade",
+         0.322
+        ],
+        [
+         "secretary",
+         0.321
+        ],
+        [
+         "route",
+         0.316
+        ],
+        [
+         "margin",
+         0.309
+        ],
+        [
+         "main",
+         0.3
+        ],
+        [
+         "airplane",
+         0.277
+        ],
+        [
+         "student",
+         0.271
+        ],
+        [
+         "plane",
+         0.271
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "bric-a-brac",
+         0.345
+        ],
+        [
+         "redoubled",
+         0.343
+        ],
+        [
+         "orthicon",
+         0.328
+        ],
+        [
+         "blinker",
+         0.322
+        ],
+        [
+         "recorder",
+         0.296
+        ],
+        [
+         "mouth",
+         0.293
+        ],
+        [
+         "puckish",
+         0.286
+        ],
+        [
+         "rededicate",
+         0.279
+        ]
+       ],
+       "wn_freq": [
+        [
+         "volley",
+         0.375
+        ],
+        [
+         "nod",
+         0.36
+        ],
+        [
+         "sportsman",
+         0.332
+        ],
+        [
+         "obtain",
+         0.326
+        ],
+        [
+         "co-optation",
+         0.322
+        ],
+        [
+         "golf",
+         0.321
+        ],
+        [
+         "wallop",
+         0.315
+        ],
+        [
+         "blink",
+         0.313
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0796",
+     "seconds": 1.31,
+     "sample_rate": 96000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0796_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0796_0.png",
+     "own_clip_rank": 6,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "column",
+         0.308
+        ],
+        [
+         "quench",
+         0.261
+        ],
+        [
+         "plaque",
+         0.254
+        ],
+        [
+         "penciled",
+         0.239
+        ],
+        [
+         "pulley",
+         0.236
+        ],
+        [
+         "budge",
+         0.235
+        ],
+        [
+         "imprecate",
+         0.226
+        ],
+        [
+         "whirring",
+         0.226
+        ]
+       ],
+       "wn_freq": [
+        [
+         "column",
+         0.315
+        ],
+        [
+         "page",
+         0.272
+        ],
+        [
+         "publish",
+         0.27
+        ],
+        [
+         "year",
+         0.267
+        ],
+        [
+         "cite",
+         0.26
+        ],
+        [
+         "falter",
+         0.251
+        ],
+        [
+         "window",
+         0.25
+        ],
+        [
+         "cardinal",
+         0.248
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "anhydrous",
+         0.418
+        ],
+        [
+         "sludge",
+         0.389
+        ],
+        [
+         "hemorrhage",
+         0.35
+        ],
+        [
+         "inure",
+         0.35
+        ],
+        [
+         "clogged",
+         0.348
+        ],
+        [
+         "sluice",
+         0.329
+        ],
+        [
+         "bluish",
+         0.318
+        ],
+        [
+         "befuddle",
+         0.316
+        ]
+       ],
+       "wn_freq": [
+        [
+         "babble",
+         0.354
+        ],
+        [
+         "dwindle",
+         0.331
+        ],
+        [
+         "engulf",
+         0.327
+        ],
+        [
+         "sip",
+         0.327
+        ],
+        [
+         "prey",
+         0.323
+        ],
+        [
+         "ailment",
+         0.316
+        ],
+        [
+         "drinking",
+         0.304
+        ],
+        [
+         "unlike",
+         0.297
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0811",
+     "seconds": 1.82,
+     "sample_rate": 96000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0811_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0811_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "redoubled",
+         0.323
+        ],
+        [
+         "poplin",
+         0.301
+        ],
+        [
+         "ellipsoid",
+         0.293
+        ],
+        [
+         "stereophonic",
+         0.279
+        ],
+        [
+         "dial",
+         0.271
+        ],
+        [
+         "rapid",
+         0.271
+        ],
+        [
+         "repeat",
+         0.27
+        ],
+        [
+         "open sesame",
+         0.264
+        ]
+       ],
+       "wn_freq": [
+        [
+         "margin",
+         0.331
+        ],
+        [
+         "german",
+         0.317
+        ],
+        [
+         "grade",
+         0.307
+        ],
+        [
+         "regain",
+         0.303
+        ],
+        [
+         "germany",
+         0.287
+        ],
+        [
+         "marvel",
+         0.285
+        ],
+        [
+         "prize",
+         0.283
+        ],
+        [
+         "deem",
+         0.283
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "redoubled",
+         0.357
+        ],
+        [
+         "stereophonic",
+         0.334
+        ],
+        [
+         "bric-a-brac",
+         0.332
+        ],
+        [
+         "recorder",
+         0.323
+        ],
+        [
+         "puckish",
+         0.3
+        ],
+        [
+         "beget",
+         0.296
+        ],
+        [
+         "quadriceps",
+         0.284
+        ],
+        [
+         "blinker",
+         0.282
+        ]
+       ],
+       "wn_freq": [
+        [
+         "athlete",
+         0.344
+        ],
+        [
+         "nod",
+         0.342
+        ],
+        [
+         "volley",
+         0.34
+        ],
+        [
+         "golf",
+         0.339
+        ],
+        [
+         "uptake",
+         0.333
+        ],
+        [
+         "sportsman",
+         0.33
+        ],
+        [
+         "gallop",
+         0.315
+        ],
+        [
+         "regain",
+         0.313
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "n_train": 35,
+   "n_held_out": 21,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "encipher",
+       0.401
+      ],
+      [
+       "divergence",
+       0.387
+      ],
+      [
+       "data processing",
+       0.387
+      ],
+      [
+       "unreliable",
+       0.381
+      ],
+      [
+       "receiver",
+       0.368
+      ],
+      [
+       "ionized",
+       0.366
+      ],
+      [
+       "unknown quantity",
+       0.365
+      ],
+      [
+       "paramagnetic",
+       0.363
+      ]
+     ],
+     "wn_freq": [
+      [
+       "data",
+       0.378
+      ],
+      [
+       "beam",
+       0.374
+      ],
+      [
+       "paramagnetic",
+       0.368
+      ],
+      [
+       "receiver",
+       0.365
+      ],
+      [
+       "probe",
+       0.361
+      ],
+      [
+       "transmission",
+       0.361
+      ],
+      [
+       "projection",
+       0.357
+      ],
+      [
+       "planetary",
+       0.348
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "beech",
+       0.399
+      ],
+      [
+       "unknown quantity",
+       0.375
+      ],
+      [
+       "encipher",
+       0.368
+      ],
+      [
+       "telegraph form",
+       0.367
+      ],
+      [
+       "quick-frozen",
+       0.363
+      ],
+      [
+       "unfixed",
+       0.353
+      ],
+      [
+       "carry over",
+       0.348
+      ],
+      [
+       "receiver",
+       0.346
+      ]
+     ],
+     "wn_freq": [
+      [
+       "data",
+       0.412
+      ],
+      [
+       "particle",
+       0.409
+      ],
+      [
+       "cosmic",
+       0.394
+      ],
+      [
+       "probe",
+       0.388
+      ],
+      [
+       "planetary",
+       0.379
+      ],
+      [
+       "projection",
+       0.378
+      ],
+      [
+       "beam",
+       0.366
+      ],
+      [
+       "superior",
+       0.366
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_0836",
+     "seconds": 2.47,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0836_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0836_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "quick-frozen",
+         0.33
+        ],
+        [
+         "readapt",
+         0.325
+        ],
+        [
+         "unreliable",
+         0.321
+        ],
+        [
+         "confessor",
+         0.319
+        ],
+        [
+         "intermittent",
+         0.317
+        ],
+        [
+         "erroneous",
+         0.309
+        ],
+        [
+         "data processing",
+         0.305
+        ],
+        [
+         "random memory",
+         0.305
+        ]
+       ],
+       "wn_freq": [
+        [
+         "generate",
+         0.396
+        ],
+        [
+         "particle",
+         0.33
+        ],
+        [
+         "nucleus",
+         0.313
+        ],
+        [
+         "unified",
+         0.31
+        ],
+        [
+         "beam",
+         0.302
+        ],
+        [
+         "grouping",
+         0.3
+        ],
+        [
+         "array",
+         0.297
+        ],
+        [
+         "delegate",
+         0.293
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "closed circuit",
+         0.399
+        ],
+        [
+         "schematic",
+         0.353
+        ],
+        [
+         "centralized",
+         0.341
+        ],
+        [
+         "optical",
+         0.337
+        ],
+        [
+         "integrated",
+         0.324
+        ],
+        [
+         "connective",
+         0.318
+        ],
+        [
+         "wired",
+         0.314
+        ],
+        [
+         "intermittent",
+         0.31
+        ]
+       ],
+       "wn_freq": [
+        [
+         "particle",
+         0.31
+        ],
+        [
+         "collective",
+         0.305
+        ],
+        [
+         "verify",
+         0.29
+        ],
+        [
+         "immediacy",
+         0.29
+        ],
+        [
+         "compute",
+         0.289
+        ],
+        [
+         "combination",
+         0.277
+        ],
+        [
+         "differentiation",
+         0.277
+        ],
+        [
+         "generate",
+         0.277
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0846",
+     "seconds": 1.82,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0846_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0846_0.png",
+     "own_clip_rank": 2,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "inaccuracy",
+         0.31
+        ],
+        [
+         "unknown quantity",
+         0.305
+        ],
+        [
+         "befuddle",
+         0.292
+        ],
+        [
+         "random memory",
+         0.29
+        ],
+        [
+         "flint",
+         0.289
+        ],
+        [
+         "unreliable",
+         0.287
+        ],
+        [
+         "incompletely",
+         0.285
+        ],
+        [
+         "quick-frozen",
+         0.276
+        ]
+       ],
+       "wn_freq": [
+        [
+         "typically",
+         0.309
+        ],
+        [
+         "generate",
+         0.3
+        ],
+        [
+         "intermediate",
+         0.297
+        ],
+        [
+         "unreconstructed",
+         0.285
+        ],
+        [
+         "grouping",
+         0.274
+        ],
+        [
+         "splinter",
+         0.274
+        ],
+        [
+         "defect",
+         0.273
+        ],
+        [
+         "nucleus",
+         0.272
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "closed circuit",
+         0.395
+        ],
+        [
+         "beech",
+         0.379
+        ],
+        [
+         "schematic",
+         0.348
+        ],
+        [
+         "intermittent",
+         0.337
+        ],
+        [
+         "coil",
+         0.324
+        ],
+        [
+         "milligram",
+         0.318
+        ],
+        [
+         "random memory",
+         0.302
+        ],
+        [
+         "induct",
+         0.301
+        ]
+       ],
+       "wn_freq": [
+        [
+         "particle",
+         0.387
+        ],
+        [
+         "compute",
+         0.328
+        ],
+        [
+         "nucleus",
+         0.322
+        ],
+        [
+         "data",
+         0.319
+        ],
+        [
+         "charged",
+         0.317
+        ],
+        [
+         "generate",
+         0.317
+        ],
+        [
+         "electron",
+         0.295
+        ],
+        [
+         "milligram",
+         0.295
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0850",
+     "seconds": 1.8,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0850_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0850_0.png",
+     "own_clip_rank": 5,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "erroneous",
+         0.335
+        ],
+        [
+         "readapt",
+         0.32
+        ],
+        [
+         "inaccuracy",
+         0.308
+        ],
+        [
+         "paramagnetic",
+         0.304
+        ],
+        [
+         "unreliable",
+         0.297
+        ],
+        [
+         "optical",
+         0.297
+        ],
+        [
+         "unknown quantity",
+         0.297
+        ],
+        [
+         "reproduce",
+         0.294
+        ]
+       ],
+       "wn_freq": [
+        [
+         "lookup",
+         0.311
+        ],
+        [
+         "paramagnetic",
+         0.308
+        ],
+        [
+         "generate",
+         0.296
+        ],
+        [
+         "datum",
+         0.284
+        ],
+        [
+         "particle",
+         0.282
+        ],
+        [
+         "locate",
+         0.278
+        ],
+        [
+         "reproduce",
+         0.276
+        ],
+        [
+         "milligram",
+         0.275
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "unknown quantity",
+         0.372
+        ],
+        [
+         "beech",
+         0.341
+        ],
+        [
+         "randomization",
+         0.323
+        ],
+        [
+         "centralized",
+         0.32
+        ],
+        [
+         "encipher",
+         0.319
+        ],
+        [
+         "carry over",
+         0.318
+        ],
+        [
+         "quick-frozen",
+         0.318
+        ],
+        [
+         "no-account",
+         0.315
+        ]
+       ],
+       "wn_freq": [
+        [
+         "data",
+         0.353
+        ],
+        [
+         "array",
+         0.335
+        ],
+        [
+         "particle",
+         0.332
+        ],
+        [
+         "inherit",
+         0.322
+        ],
+        [
+         "foresee",
+         0.316
+        ],
+        [
+         "nucleus",
+         0.311
+        ],
+        [
+         "compute",
+         0.309
+        ],
+        [
+         "generate",
+         0.304
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "n_train": 28,
+   "n_held_out": 10,
+   "top_label": null,
+   "top_label_share": null,
+   "words": {
+    "map": {
+     "wn_rel": [
+      [
+       "math",
+       0.384
+      ],
+      [
+       "superintend",
+       0.381
+      ],
+      [
+       "graphical",
+       0.356
+      ],
+      [
+       "electronics",
+       0.337
+      ],
+      [
+       "circuitry",
+       0.336
+      ],
+      [
+       "deter",
+       0.335
+      ],
+      [
+       "data processing",
+       0.328
+      ],
+      [
+       "technological",
+       0.318
+      ]
+     ],
+     "wn_freq": [
+      [
+       "so-called",
+       0.362
+      ],
+      [
+       "survey",
+       0.354
+      ],
+      [
+       "compute",
+       0.35
+      ],
+      [
+       "superior",
+       0.324
+      ],
+      [
+       "planetary",
+       0.302
+      ],
+      [
+       "status",
+       0.295
+      ],
+      [
+       "elevate",
+       0.294
+      ],
+      [
+       "data",
+       0.286
+      ]
+     ]
+    },
+    "clap": {
+     "wn_rel": [
+      [
+       "graphical",
+       0.4
+      ],
+      [
+       "telegraph form",
+       0.396
+      ],
+      [
+       "technological",
+       0.393
+      ],
+      [
+       "technology",
+       0.349
+      ],
+      [
+       "telegraphy",
+       0.342
+      ],
+      [
+       "telegraph",
+       0.338
+      ],
+      [
+       "electronic device",
+       0.331
+      ],
+      [
+       "carry over",
+       0.33
+      ]
+     ],
+     "wn_freq": [
+      [
+       "compute",
+       0.385
+      ],
+      [
+       "superior",
+       0.378
+      ],
+      [
+       "so-called",
+       0.375
+      ],
+      [
+       "electronics",
+       0.368
+      ],
+      [
+       "survey",
+       0.34
+      ],
+      [
+       "data",
+       0.33
+      ],
+      [
+       "projection",
+       0.328
+      ],
+      [
+       "planetary",
+       0.328
+      ]
+     ]
+    }
+   },
+   "examples": [
+    {
+     "key": "coda_0484",
+     "seconds": 2.34,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0484_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0484_0.png",
+     "own_clip_rank": 5,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "math",
+         0.42
+        ],
+        [
+         "circuitry",
+         0.365
+        ],
+        [
+         "superintend",
+         0.359
+        ],
+        [
+         "graphical",
+         0.348
+        ],
+        [
+         "deter",
+         0.337
+        ],
+        [
+         "data processing",
+         0.333
+        ],
+        [
+         "electronics",
+         0.327
+        ],
+        [
+         "spectroscopy",
+         0.323
+        ]
+       ],
+       "wn_freq": [
+        [
+         "so-called",
+         0.347
+        ],
+        [
+         "compute",
+         0.338
+        ],
+        [
+         "survey",
+         0.333
+        ],
+        [
+         "data",
+         0.313
+        ],
+        [
+         "superior",
+         0.301
+        ],
+        [
+         "status",
+         0.298
+        ],
+        [
+         "hormone",
+         0.283
+        ],
+        [
+         "alarm",
+         0.28
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "technological",
+         0.389
+        ],
+        [
+         "technology",
+         0.365
+        ],
+        [
+         "electronic device",
+         0.344
+        ],
+        [
+         "graphical",
+         0.343
+        ],
+        [
+         "telegraph form",
+         0.339
+        ],
+        [
+         "carry over",
+         0.331
+        ],
+        [
+         "randomization",
+         0.315
+        ],
+        [
+         "modification",
+         0.308
+        ]
+       ],
+       "wn_freq": [
+        [
+         "superior",
+         0.389
+        ],
+        [
+         "electronics",
+         0.36
+        ],
+        [
+         "so-called",
+         0.357
+        ],
+        [
+         "survey",
+         0.35
+        ],
+        [
+         "probe",
+         0.349
+        ],
+        [
+         "planetary",
+         0.329
+        ],
+        [
+         "projection",
+         0.325
+        ],
+        [
+         "any",
+         0.324
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0490",
+     "seconds": 2.52,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0490_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0490_0.png",
+     "own_clip_rank": 3,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "math",
+         0.39
+        ],
+        [
+         "circuitry",
+         0.373
+        ],
+        [
+         "superintend",
+         0.354
+        ],
+        [
+         "electronics",
+         0.352
+        ],
+        [
+         "deter",
+         0.332
+        ],
+        [
+         "graphical",
+         0.323
+        ],
+        [
+         "data processing",
+         0.32
+        ],
+        [
+         "telegraph form",
+         0.31
+        ]
+       ],
+       "wn_freq": [
+        [
+         "survey",
+         0.35
+        ],
+        [
+         "so-called",
+         0.346
+        ],
+        [
+         "superior",
+         0.324
+        ],
+        [
+         "compute",
+         0.305
+        ],
+        [
+         "planetary",
+         0.293
+        ],
+        [
+         "hormone",
+         0.292
+        ],
+        [
+         "electronics",
+         0.288
+        ],
+        [
+         "data",
+         0.282
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "telegraph form",
+         0.377
+        ],
+        [
+         "carry over",
+         0.346
+        ],
+        [
+         "technological",
+         0.345
+        ],
+        [
+         "graphical",
+         0.339
+        ],
+        [
+         "technology",
+         0.334
+        ],
+        [
+         "randomization",
+         0.318
+        ],
+        [
+         "telegraphy",
+         0.318
+        ],
+        [
+         "telegraph",
+         0.317
+        ]
+       ],
+       "wn_freq": [
+        [
+         "superior",
+         0.408
+        ],
+        [
+         "so-called",
+         0.36
+        ],
+        [
+         "survey",
+         0.352
+        ],
+        [
+         "electronics",
+         0.351
+        ],
+        [
+         "data",
+         0.343
+        ],
+        [
+         "compute",
+         0.333
+        ],
+        [
+         "jupiter",
+         0.333
+        ],
+        [
+         "probe",
+         0.328
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "key": "coda_0500",
+     "seconds": 1.83,
+     "sample_rate": 48000,
+     "audio": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0500_0.wav",
+     "spec": "bridge_examples/2026-11-28_bridge_dswp_wham/coda_0500_0.png",
+     "own_clip_rank": 1,
+     "label": null,
+     "words": {
+      "map": {
+       "wn_rel": [
+        [
+         "superintend",
+         0.394
+        ],
+        [
+         "math",
+         0.362
+        ],
+        [
+         "technological",
+         0.337
+        ],
+        [
+         "electronics",
+         0.31
+        ],
+        [
+         "circuitry",
+         0.309
+        ],
+        [
+         "electronic device",
+         0.308
+        ],
+        [
+         "graphical",
+         0.305
+        ],
+        [
+         "procedural",
+         0.303
+        ]
+       ],
+       "wn_freq": [
+        [
+         "survey",
+         0.36
+        ],
+        [
+         "superior",
+         0.33
+        ],
+        [
+         "so-called",
+         0.326
+        ],
+        [
+         "trooper",
+         0.321
+        ],
+        [
+         "lead",
+         0.312
+        ],
+        [
+         "compute",
+         0.309
+        ],
+        [
+         "elevate",
+         0.309
+        ],
+        [
+         "planetary",
+         0.296
+        ]
+       ]
+      },
+      "clap": {
+       "wn_rel": [
+        [
+         "technological",
+         0.389
+        ],
+        [
+         "graphical",
+         0.366
+        ],
+        [
+         "technology",
+         0.366
+        ],
+        [
+         "telegraph form",
+         0.366
+        ],
+        [
+         "electronic device",
+         0.363
+        ],
+        [
+         "carry over",
+         0.334
+        ],
+        [
+         "randomization",
+         0.326
+        ],
+        [
+         "editor",
+         0.326
+        ]
+       ],
+       "wn_freq": [
+        [
+         "superior",
+         0.37
+        ],
+        [
+         "so-called",
+         0.349
+        ],
+        [
+         "survey",
+         0.344
+        ],
+        [
+         "compute",
+         0.344
+        ],
+        [
+         "electronics",
+         0.342
+        ],
+        [
+         "any",
+         0.311
+        ],
+        [
+         "scan",
+         0.31
+        ],
+        [
+         "planetary",
+         0.309
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "created": "2026-11-29T00:28:55+0100",
+ "host": "atcremers120"
+}

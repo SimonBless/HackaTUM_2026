@@ -1,0 +1,270 @@
+{
+  "run_id": "2026-11-28T06-49_animal_mix_animal2vec_larger_clap_general_pivot_s0_fit_pivot_c2e6d3e",
+  "dataset": "animal_mix",
+  "audio_encoder": "animal2vec",
+  "audio_variant": "resample",
+  "layer": 24,
+  "text_encoder": "larger_clap_general",
+  "text_set": "descriptions_v1",
+  "text_reduce": "none",
+  "method": "pivot",
+  "pivot_audio_encoder": "larger_clap_general",
+  "pivot_text_encoder": "larger_clap_general",
+  "text_pivot": null,
+  "seed": 0,
+  "params": {
+    "center": true,
+    "whiten": "x",
+    "pca_dim_x": 64
+  },
+  "split": "fit",
+  "tag": "pivot",
+  "oracle": false,
+  "oracle_level": null,
+  "anchor_classes": [],
+  "n_anchor_classes": 0,
+  "anchors_per_class": null,
+  "n_fit_clips": 3716,
+  "n_eval_clips": 3716,
+  "n_texts": 473,
+  "fit_info": {
+    "seed": 0,
+    "center": true,
+    "pivot_map": "ridge",
+    "ridge_alpha": 1.0,
+    "ridge_cv": {
+      "0.001": 0.632239682897311,
+      "0.01": 0.6322405428874344,
+      "0.1": 0.6322490087613242,
+      "1.0": 0.6323210145724922,
+      "10.0": 0.6322669308157585,
+      "100.0": 0.6264083067230868
+    },
+    "bridge_cos": 0.6504468007630676,
+    "n_bridge": 3716,
+    "d_x": 64,
+    "d_p": 512,
+    "pca_dim": 64,
+    "whiten": "x",
+    "pivot_audio_encoder": "larger_clap_general",
+    "n_bridge_missing": 0,
+    "unsup": {
+      "mean_nn": 0.45017093256892166,
+      "mutual_knn": 0.5162790697674419,
+      "ot_cost": 0.6308277295649266,
+      "gw_cost": 0.10273022758400063,
+      "group_entropy": 0.8560815516027274
+    }
+  },
+  "metrics": {
+    "species": {
+      "acc": 0.06754574811625404,
+      "acc_top3": 0.17115177610333693,
+      "acc_mean": 0.09472551130247578,
+      "acc_mean_top3": 0.20156081808396126,
+      "acc_csls": 0.0756189451022605,
+      "acc_balanced": 0.06001076426264801,
+      "cluster_acc": 0.08288482238966631,
+      "chance": 0.011904761904761904,
+      "chance_top3": 0.03571428571428571,
+      "majority": 0.021797631862217438,
+      "n_clips": 3716,
+      "n_clips_unscored": 0,
+      "n_classes": 84,
+      "n_texts": 473,
+      "n_null": 20,
+      "cluster_oracle_acc": 0.36867599569429493,
+      "p_value": 0.047619047619047616,
+      "p_shuffled_acc": 0.047619047619047616,
+      "p_acc_top3": 0.047619047619047616,
+      "p_shuffled_acc_top3": 0.047619047619047616,
+      "p_acc_mean": 0.047619047619047616,
+      "p_shuffled_acc_mean": 0.047619047619047616,
+      "p_acc_mean_top3": 0.047619047619047616,
+      "p_shuffled_acc_mean_top3": 0.047619047619047616,
+      "p_acc_csls": 0.047619047619047616,
+      "p_shuffled_acc_csls": 0.047619047619047616,
+      "p_acc_balanced": 0.047619047619047616,
+      "p_shuffled_acc_balanced": 0.047619047619047616,
+      "p_cluster_acc": 0.047619047619047616,
+      "p_shuffled_cluster_acc": 0.047619047619047616,
+      "per_class_acc": {
+        "Atlantic spotted dolphin whistling and clicking": 0.0,
+        "Atlantic white-sided dolphin whistling": 0.1590909090909091,
+        "Clymene dolphin whistling": 0.0,
+        "Fraser's dolphin whistling": 0.0,
+        "North Atlantic right whale upcalls and moans": 0.023255813953488372,
+        "Risso's dolphin clicking and buzzing": 0.0,
+        "Ross seal siren call": 0.0,
+        "bearded seal trilling underwater": 0.0,
+        "beluga whale chirping and whistling": 0.025,
+        "birds chirping": 0.0967741935483871,
+        "bottlenose dolphin whistling and clicking": 0.05263157894736842,
+        "bowhead whale moaning": 0.0,
+        "cat meowing": 0.03225806451612903,
+        "common dolphin whistling and clicking": 0.0,
+        "cow mooing": 0.34375,
+        "crickets chirping": 0.0,
+        "crow cawing": 0.0,
+        "dog barking": 0.0,
+        "dog barking aggressively at a stranger": 0.039473684210526314,
+        "dog barking during play": 0.0375,
+        "dog barking when left alone": 0.7777777777777778,
+        "false killer whale whistling and clicking": 0.0,
+        "fin whale low-frequency pulses": 0.85,
+        "flying insects buzzing": 0.03125,
+        "frog croaking": 0.1875,
+        "giant otter alarm bark": 0.5882352941176471,
+        "giant otter ascending scream": 0.0,
+        "giant otter begging call": 0.11764705882352941,
+        "giant otter begging scream": 0.0,
+        "giant otter close call": 0.0,
+        "giant otter contact call": 0.0,
+        "giant otter double whistle": 0.0,
+        "giant otter graded begging scream": 0.0,
+        "giant otter graded contact call": 0.0,
+        "giant otter graded hum": 0.0,
+        "giant otter growl": 0.0,
+        "giant otter hah sound": 0.0,
+        "giant otter hum": 0.0,
+        "giant otter isolation call": 0.0,
+        "giant otter snort": 0.0,
+        "giant otter suckling call": 0.1,
+        "giant otter wavering scream": 0.7777777777777778,
+        "giant otter whine": 0.0,
+        "giant otter whistle": 0.0,
+        "harp seal calling underwater": 0.0,
+        "hen clucking": 0.0,
+        "humpback whale song": 0.0,
+        "killer whale calling": 0.0,
+        "leopard seal trilling underwater": 0.125,
+        "long-finned pilot whale whistling and calling": 0.0,
+        "macaque coo call": 0.175,
+        "meerkat aggression call": 0.0,
+        "meerkat alarm call": 0.0,
+        "meerkat close call": 0.0,
+        "meerkat lead call": 0.0,
+        "meerkat move call": 0.0,
+        "meerkat short note call": 0.025,
+        "meerkat social call": 0.0,
+        "melon-headed whale whistling and clicking": 0.0,
+        "minke whale pulse trains": 0.14285714285714285,
+        "narwhal clicking and whistling": 0.15,
+        "pantropical spotted dolphin whistling": 0.019230769230769232,
+        "pig grunting": 0.125,
+        "rooster crowing": 0.1875,
+        "rough-toothed dolphin whistling and clicking": 0.0,
+        "sheep bleating": 0.03225806451612903,
+        "short-finned pilot whale whistling and calling": 0.0,
+        "southern right whale moaning": 0.05,
+        "sperm whale clicking": 0.0625,
+        "spinner dolphin whistling and clicking": 0.5,
+        "striped dolphin whistling": 0.03076923076923077,
+        "walrus knocking and bell sounds underwater": 0.0,
+        "white-beaked dolphin whistling and clicking": 0.10869565217391304,
+        "zebra finch aggressive wsst call": 0.012345679012345678,
+        "zebra finch chick begging call": 0.0125,
+        "zebra finch distance call": 0.0,
+        "zebra finch distress call": 0.06666666666666667,
+        "zebra finch juvenile long tonal call": 0.0,
+        "zebra finch nest call": 0.02531645569620253,
+        "zebra finch song": 0.0125,
+        "zebra finch tet call": 0.0,
+        "zebra finch thuk alarm call": 0.0,
+        "zebra finch tuck alarm call": 0.012658227848101266,
+        "zebra finch whine call": 0.012345679012345678
+      },
+      "gate": true
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "species": {
+        "acc": {
+          "mean": 0.01128902045209903,
+          "std": 0.003365957348002282,
+          "q95": 0.016442411194833154
+        },
+        "acc_top3": {
+          "mean": 0.03616792249730893,
+          "std": 0.007368509293583093,
+          "q95": 0.047766415500538215
+        },
+        "acc_mean": {
+          "mean": 0.010427879440258341,
+          "std": 0.002615841791099195,
+          "q95": 0.014020452099031216
+        },
+        "acc_mean_top3": {
+          "mean": 0.03227933261571582,
+          "std": 0.006864314565895707,
+          "q95": 0.044456404736275566
+        },
+        "acc_csls": {
+          "mean": 0.011087190527448868,
+          "std": 0.003342342552930751,
+          "q95": 0.015621636167922498
+        },
+        "acc_balanced": {
+          "mean": 0.011100645855758878,
+          "std": 0.003260384588633732,
+          "q95": 0.01579655543595264
+        },
+        "cluster_acc": {
+          "mean": 0.012096340150699676,
+          "std": 0.00600021655108006,
+          "q95": 0.021932185145317546
+        }
+      }
+    },
+    "shuffled_text": {
+      "species": {
+        "acc": {
+          "mean": 0.012634553283100106,
+          "std": 0.006510752383418658,
+          "q95": 0.02747578040904198
+        },
+        "acc_top3": {
+          "mean": 0.037701829924650154,
+          "std": 0.014782966969491561,
+          "q95": 0.06228471474703983
+        },
+        "acc_mean": {
+          "mean": 0.008557588805166846,
+          "std": 0.004431360756186155,
+          "q95": 0.015513993541442414
+        },
+        "acc_mean_top3": {
+          "mean": 0.03214477933261571,
+          "std": 0.012505922417535736,
+          "q95": 0.05261033369214209
+        },
+        "acc_csls": {
+          "mean": 0.012446178686759955,
+          "std": 0.0070153119199448085,
+          "q95": 0.02907696447793326
+        },
+        "acc_balanced": {
+          "mean": 0.012365446716899892,
+          "std": 0.0053351522051730185,
+          "q95": 0.021192142088266957
+        },
+        "cluster_acc": {
+          "mean": 0.011019913885898815,
+          "std": 0.005294274170132304,
+          "q95": 0.021044133476856835
+        }
+      }
+    }
+  },
+  "seconds": 110.76,
+  "seconds_fit": 3.53,
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "species": false
+    }
+  }
+}

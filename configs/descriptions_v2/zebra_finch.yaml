@@ -1,0 +1,227 @@
+# Text sets v2 per raw zebra finch call-type code. Each line is its own text point.
+#   acoustic -> `acoustic_v2`: acoustic properties only, in a shared vocabulary (pitch, duration, tonal vs noisy,
+#               frequency modulation, rhythm/repetition, loudness, onset). Never names the bird or the call type.
+#   context  -> `context_v2`: behavioural context / function only (who, when, why). No acoustics.
+#   names    -> `names_v2`: class name and synonyms, no template.
+# Basis: Elie & Theunissen (2016), Anim. Cogn. 19; Zann (1996), The Zebra Finch. Numbers are rough ranges.
+# Less certain (kept generic on purpose): Th vs Tu (who gives which alarm call), Wh, Ne, LT fine structure.
+Ag:
+  acoustic:
+    - "A loud, noisy, broadband hiss with no clear pitch and energy spread over a wide frequency range."
+    - "A harsh, unpitched burst of noise of variable length, from a tenth of a second to about half a second."
+    - "A rough, hissing sound without harmonic structure, loud, with an abrupt onset."
+    - "A broadband noise burst with energy up to high frequencies, no tonal quality, given singly or a few in a row."
+    - "A loud, harsh sound of medium duration whose spectrum is flat and noisy rather than a stack of harmonics."
+    - "A noisy, high-energy hiss with slight downward drift in frequency, abrupt start, loud."
+    - "An unpitched, raspy, broadband sound, loud and medium-long, with irregular repetition."
+    - "A loud, harsh, atonal sound: wide bandwidth, no frequency modulation of a fundamental, variable duration."
+  context:
+    - "Given by a bird that attacks or threatens another bird."
+    - "Produced while supplanting a rival from a perch, a feeder or a nest site."
+    - "Used in fights and chases between flock members."
+    - "A threat signal directed at an intruder that comes too close to the nest or the mate."
+    - "Given by either sex during aggressive encounters, often together with pecking."
+    - "Accompanies competition over food, space or nesting material."
+    - "Uttered by the aggressor in a conflict, just before or during a lunge at the opponent."
+    - "Signals hostility and tells the other bird to move away."
+  names: ["aggressive call", "wsst call", "zebra finch aggressive call", "threat call", "attack call"]
+Be:
+  acoustic:
+    - "Loud, noisy, broadband notes repeated very rapidly in long series that can last several seconds."
+    - "A fast train of harsh, raspy notes with high-frequency energy, each about a tenth of a second long."
+    - "Rapidly repeated, loud, rough notes with weak harmonic structure and a wide bandwidth."
+    - "A long, rhythmic sequence of short noisy notes at a high repetition rate, growing louder over the bout."
+    - "High-pitched, harsh, broadband notes with abrupt onsets, many per second, in bouts."
+    - "A continuous series of short, loud, noisy notes with little frequency modulation and short gaps."
+    - "Short raspy notes with a high spectral centre, repeated regularly and quickly, loud."
+    - "A loud, repetitive, noisy sequence: short notes, wide bandwidth, steady fast rhythm, long total duration."
+  context:
+    - "Given by nestlings and fledglings that solicit food from a parent."
+    - "Produced by hungry chicks when a parent arrives at the nest."
+    - "Directed by a young bird at its mother or father while it is being fed."
+    - "Used by dependent young to ask for food, with gaping and wing-shivering."
+    - "Given by juveniles in the first weeks of life, before they can feed themselves."
+    - "Produced by a fledgling that follows a parent and asks to be fed."
+    - "Signals the hunger of a chick and stimulates the parents to regurgitate seeds."
+    - "Stops once the young bird is independent and feeds on its own."
+  names: ["begging call", "chick begging call", "zebra finch begging call", "food-begging call", "nestling begging"]
+DC:
+  acoustic:
+    - "A loud harmonic stack lasting about 0.1 to 0.3 seconds, with a fundamental between roughly 500 and 1000 Hz."
+    - "A loud, tonal, nasal note with many evenly spaced harmonics and a clear pitch."
+    - "A loud, medium-length harmonic note, either with a flat pitch or with a fast downward frequency sweep."
+    - "A single loud note with a rich harmonic series, energy up to several kilohertz, and an abrupt onset."
+    - "A clear, bright, harmonic sound of about a fifth of a second, loud, repeated at intervals of seconds."
+    - "A loud tonal note, longer and louder than the soft short notes, with an arched or falling pitch contour."
+    - "A strongly harmonic, loud sound with a stable or descending fundamental and a sharp start."
+    - "A loud, pitched, harmonic note of medium duration, given singly and repeated irregularly."
+  context:
+    - "Given by an adult bird that has lost visual contact with its mate or its flock."
+    - "Used to keep contact over long distances and to locate other birds."
+    - "Produced by both males and females; the call differs between the sexes."
+    - "Given by an isolated bird and answered by its partner."
+    - "Carries the identity of the caller, so mates can recognise each other."
+    - "Exchanged between separated pair members until they are reunited."
+    - "Produced in flight or when a bird arrives at or leaves a group."
+    - "Given when a bird hears others but cannot see them."
+  names: ["distance call", "long call", "zebra finch distance call", "long-distance contact call", "loud contact call"]
+Di:
+  acoustic:
+    - "A very loud, long, high-pitched sound, harmonic but with added noise, lasting several tenths of a second."
+    - "A loud, shrill, drawn-out scream with a high fundamental and strong high-frequency energy."
+    - "A long, very loud note with harmonic structure and harsh, noisy parts, with an abrupt onset."
+    - "A high-pitched, intense, sustained sound with irregular frequency modulation."
+    - "A loud, long, piercing sound with energy at high frequencies, repeated a few times."
+    - "A long, harsh, high-pitched note, much louder and longer than short soft notes."
+    - "A very loud scream-like sound with wavering pitch, a mix of harmonics and noise, and a long duration."
+    - "A loud, long, high sound: high fundamental, wide bandwidth, rough quality, abrupt start."
+  context:
+    - "Given by a bird that is seized by a predator."
+    - "Produced when the bird is caught and held in the hand."
+    - "Emitted in extreme fear, when escape is impossible."
+    - "Given by a bird that is trapped or attacked and injured by another bird."
+    - "A rare call that occurs only in life-threatening situations."
+    - "Given by adults and juveniles of both sexes when they are grabbed."
+    - "May startle the attacker or alert other birds to the danger."
+    - "Produced by a bird that struggles to get free."
+  names: ["distress call", "zebra finch distress call", "distress scream", "fear scream", "capture call"]
+LT:
+  acoustic:
+    - "A loud, long, tonal note with a clear pitch and harmonic structure, lasting about 0.2 seconds or more."
+    - "A long, pure, whistle-like note with few strong harmonics and a steady pitch."
+    - "A loud, sustained tonal sound with a high fundamental and little noise."
+    - "A long harmonic note with a flat or slightly wavering pitch, loud, repeated at intervals of seconds."
+    - "A clear, tonal, drawn-out note, longer than typical short notes, with a gradual to abrupt onset."
+    - "A loud, long, pitched sound with regular harmonics and slow frequency modulation."
+    - "A single long tonal note, loud, with a smooth pitch contour and little roughness."
+    - "A sustained, loud, harmonic note of medium-high pitch, given singly and repeated irregularly."
+  context:
+    - "Given by a fledgling that is separated from its parents or siblings."
+    - "The contact call of young birds before they develop the adult form."
+    - "Produced by juveniles that have lost sight of their family."
+    - "Used by a chick outside the nest to help its parents find it."
+    - "Given by young birds in the weeks after they leave the nest."
+    - "Answered by the parents, who recognise their own offspring."
+    - "Produced by an isolated juvenile that seeks contact with the group."
+    - "Later replaced by the contact call of adults as the bird matures."
+  names: ["long tonal call", "juvenile long tonal call", "juvenile contact call", "fledgling distance call", "zebra finch long tonal call"]
+Ne:
+  acoustic:
+    - "Soft, short notes of about a tenth of a second, with low pitch and weak harmonic structure."
+    - "Quiet, brief, slightly raspy notes repeated in loose series."
+    - "Low-amplitude short notes with energy mostly at low frequencies, given in sequences."
+    - "Soft, short sounds, some harmonic and some rough and creaky, with little frequency modulation."
+    - "A series of quiet, short, low-pitched notes at an irregular, fairly fast rhythm."
+    - "Soft notes with a low spectral centre, short duration and gradual onset, repeated many times."
+    - "Quiet, short, hoarse notes in a sequence, softer and lower than loud harmonic notes."
+    - "A soft, repetitive sequence of brief notes with low pitch and a mix of tonal and noisy quality."
+  context:
+    - "Exchanged by the two partners of a pair at the nest."
+    - "Given while a pair searches for and chooses a nest site."
+    - "Produced during nest building and when partners meet in the nest."
+    - "Used by mates at close range when one relieves the other during incubation."
+    - "Given by a bird sitting in the nest when its partner arrives."
+    - "Part of the private duet of a bonded pair around the nest."
+    - "Produced by both sexes in the breeding period, inside or next to the nest."
+    - "Accompanies pair-bonding behaviour at the nest."
+  names: ["nest call", "zebra finch nest call", "ark call", "kackle call", "nest-site call"]
+So:
+  acoustic:
+    - "A long sequence of one to several seconds made of many different short elements in a fixed, repeated order."
+    - "A fast series of varied notes: harmonic stacks, noisy buzzes and short clicks, at moderate loudness."
+    - "A structured sequence with a few repeated identical soft notes at the start, then a repeated pattern of several different notes."
+    - "A rhythmic, complex sound with rapid changes between tonal and noisy elements and strong frequency modulation."
+    - "Many short elements of 0.05 to 0.2 seconds separated by short gaps, repeated as a stereotyped pattern."
+    - "A long, varied sequence covering a wide frequency range, with both pitched and rough elements."
+    - "A moderately loud, long sound with a regular fast rhythm and a pattern of notes that repeats several times."
+    - "A multi-note sequence, much longer than a single note, with diverse spectral shapes and a stereotyped order."
+  context:
+    - "Produced only by males."
+    - "Sung by a male to a female during courtship, with a dance."
+    - "Learned by a young male from his father or another adult tutor."
+    - "Sung by a male alone, without a specific receiver."
+    - "Used to attract a female and to maintain the pair bond."
+    - "Each male has his own individual version that stays the same throughout adult life."
+    - "Practised by juvenile males during a sensitive period of development."
+    - "Given by a male to his mate during the breeding period."
+  names: ["song", "zebra finch song", "male song", "courtship song", "song motif", "song bout"]
+Te:
+  acoustic:
+    - "A soft, very short harmonic note of about 0.05 to 0.1 seconds."
+    - "A quiet, brief harmonic stack with a slight upward or downward frequency sweep."
+    - "A short, soft, tonal note with a fundamental of several hundred hertz and evenly spaced harmonics."
+    - "Soft, short notes repeated often at irregular intervals."
+    - "A low-amplitude, brief note with clear harmonics, much shorter and softer than a loud harmonic note."
+    - "A very short pitched sound, soft, with a fast onset and a small frequency modulation."
+    - "A quiet, short harmonic note of medium pitch, given singly or in loose series."
+    - "A soft, brief, tonal sound: short duration, harmonic spectrum, low loudness, frequent repetition."
+  context:
+    - "Given constantly by birds that are close to each other and in visual contact."
+    - "The most frequent call, used during hopping, feeding and other daily activity."
+    - "Exchanged between mates and flock members at short range."
+    - "Produced when a bird hops from perch to perch or moves on the ground."
+    - "Keeps nearby birds informed of each other's position."
+    - "Given by both sexes all day long in a calm group."
+    - "Exchanged in a rapid back-and-forth between two partners."
+    - "Used for close contact, when there is no danger and no separation."
+  names: ["tet call", "zebra finch tet call", "tet", "short contact call", "soft contact call", "close contact call"]
+Th:
+  acoustic:
+    - "A very short, soft, low-pitched note of only a few hundredths of a second."
+    - "A brief, dull, click-like sound with an abrupt onset and energy at low frequencies."
+    - "A very short note with little harmonic structure and a low spectral centre."
+    - "A soft, extremely brief, percussive sound, given singly or repeated slowly."
+    - "A short, low, muffled note with no audible frequency modulation."
+    - "A quiet, abrupt note, shorter and lower than a short harmonic note."
+    - "A very short, soft, low sound with a sharp start and immediate end."
+    - "A brief, low-pitched, weakly tonal note, soft, repeated at irregular intervals."
+  context:
+    - "An alarm call given when a potential predator is near."
+    - "Produced by a breeding bird at or near the nest when it perceives a threat."
+    - "Given by parents when a danger approaches their young."
+    - "Makes the chicks fall silent and stop begging."
+    - "Used when a bird watches something suspicious without fleeing."
+    - "Produced by an alert bird that has noticed an intruder near the nest."
+    - "Warns the mate and the offspring of a possible danger."
+    - "Given in situations of mild alarm during the breeding period."
+  names: ["thuk call", "zebra finch thuk call", "thuk", "thuk alarm call", "nest alarm call"]
+Tu:
+  acoustic:
+    - "A very short, soft note of a few hundredths of a second with a sharp, click-like onset."
+    - "A brief, abrupt sound with a wide bandwidth and energy at medium to high frequencies."
+    - "A short, clicky note with weak harmonic structure, soft to moderately loud."
+    - "A very short percussive sound, given singly or as a few notes in quick succession."
+    - "A brief note with a higher spectral centre than a low dull note, and no clear frequency modulation."
+    - "A quick, sharp, short sound, shorter than a short harmonic note, with an abrupt start."
+    - "A very short broadband note, soft, with an immediate onset and fast decay."
+    - "A short, sharp, weakly tonal note of medium pitch, repeated at irregular intervals."
+  context:
+    - "An alarm call given by a bird that has been startled."
+    - "Produced when something unknown or threatening appears."
+    - "Given just before a bird takes off and flees."
+    - "Used by adult birds in the flock when they are disturbed."
+    - "Produced by a nervous bird that is ready to fly away."
+    - "Alerts the other flock members to a sudden disturbance."
+    - "Given in response to a sudden movement or an approaching human."
+    - "Signals alarm outside the nest, in the group."
+  names: ["tuck call", "zebra finch tuck call", "tuck", "tuck alarm call", "alarm call"]
+Wh:
+  acoustic:
+    - "A soft, long note that can last several tenths of a second, with a high and wavering pitch."
+    - "A quiet, drawn-out, nasal sound with slow frequency modulation."
+    - "A long, soft note with harmonic structure and some noise, and a gradual onset."
+    - "A soft, sustained, high-pitched sound whose pitch rises and falls slowly."
+    - "A long, low-amplitude note of variable duration, tonal but slightly rough."
+    - "A quiet, long, whining sound with a narrow bandwidth and a smooth start."
+    - "A soft, long note, much longer than a short harmonic note, with an unstable pitch."
+    - "A soft, long, weakly harmonic sound with a wavering pitch, given singly or in loose series."
+  context:
+    - "Given by a bird to its mate during pair-bonding behaviour."
+    - "Produced at the nest when the two partners are together."
+    - "Used by a pair during nest-site search and nest building."
+    - "Given by either sex in intimate interactions with the partner."
+    - "Produced when a bird invites its mate to the nest."
+    - "Accompanies the meeting of the partners at a possible nest site."
+    - "Part of the private exchange of a pair in the breeding period."
+    - "Given in a calm, affiliative situation between bonded birds."
+  names: ["whine call", "zebra finch whine call", "whine", "whining call", "pair-bonding whine"]

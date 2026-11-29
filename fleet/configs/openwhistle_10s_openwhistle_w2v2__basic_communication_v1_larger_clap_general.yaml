@@ -1,0 +1,20 @@
+# Dolphin run (2026-11-29): OpenWhistle recordings in 10 s windows, embedded with OpenWhistle-Wav2Vec2.0, against the
+# 200 words of basic_communication_v1 (CLAP text tower). Tested by translation, not by comparing embeddings: the
+# projection turns every 10 s window of a DOLPHINFREE recording into its nearest word, and an LLM judges how close
+# the resulting sentence is to the behaviour the observers recorded.
+audio:
+  dataset: openwhistle
+  window: 10s          # 10 s windows, stride 10 s
+  model: openwhistle_w2v2
+  layer: last          # 12 of 12
+text:
+  dataset: vocab
+  list: basic_communication_v1
+  model: larger_clap_general
+  layer: last
+validation: []         # no embedding-space benchmark
+translation:           # step 4 of this run (pipeline/validation/scripts/translate.py, judge_translation.py)
+  - benchmark: dolphinfree_behaviour
+    subject: "a group of free-ranging common dolphins (underwater recording, one minute)"   # told to the judge; no label
+    judge_model: gpt-5.4-mini-2026-03-17   # OpenAI, pinned snapshot; temperature 0
+note: "Asked for on 2026-11-29: OpenWhistle model and data, the same 200 words, validation by translation + LLM judge on DOLPHINFREE."

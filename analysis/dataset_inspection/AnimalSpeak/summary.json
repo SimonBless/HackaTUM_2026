@@ -1,0 +1,757 @@
+{
+ "files_in_dir": [
+  ".cache",
+  ".gitattributes",
+  "AnimalSpeak_limited.csv",
+  "README.md"
+ ],
+ "n_rows": 894256,
+ "columns": [
+  "Unnamed: 0",
+  "caption",
+  "caption2",
+  "url",
+  "source",
+  "recordist",
+  "species_common",
+  "species_scientific"
+ ],
+ "dtypes": {
+  "Unnamed: 0": "int64",
+  "caption": "str",
+  "caption2": "str",
+  "url": "str",
+  "source": "str",
+  "recordist": "str",
+  "species_common": "str",
+  "species_scientific": "str"
+ },
+ "null_counts": {
+  "Unnamed: 0": 0,
+  "caption": 0,
+  "caption2": 1,
+  "url": 1,
+  "source": 0,
+  "recordist": 222687,
+  "species_common": 1203,
+  "species_scientific": 30763
+ },
+ "n_unique": {
+  "Unnamed: 0": 894256,
+  "caption": 329778,
+  "caption2": 351852,
+  "url": 894255,
+  "source": 5,
+  "recordist": 11536,
+  "species_common": 13940,
+  "species_scientific": 26368
+ },
+ "local_audio_files": [],
+ "caption_words": {
+  "min": 1.0,
+  "p5": 2.0,
+  "median": 6.0,
+  "mean": 8.122156295289045,
+  "p95": 20.0,
+  "max": 87.0
+ },
+ "caption_words_hist": {
+  "(-1.0, 0.0]": 0,
+  "(0.0, 2.0]": 174293,
+  "(2.0, 4.0]": 30181,
+  "(4.0, 6.0]": 285776,
+  "(6.0, 8.0]": 85242,
+  "(8.0, 10.0]": 61640,
+  "(10.0, 15.0]": 151345,
+  "(15.0, 20.0]": 68314,
+  "(20.0, 30.0]": 32229,
+  "(30.0, 50.0]": 4381,
+  "(50.0, 1000000000.0]": 855
+ },
+ "caption2_words": {
+  "min": 0.0,
+  "p5": 2.0,
+  "median": 6.0,
+  "mean": 8.13912123597717,
+  "p95": 20.0,
+  "max": 87.0
+ },
+ "caption2_words_hist": {
+  "(-1.0, 0.0]": 1,
+  "(0.0, 2.0]": 195259,
+  "(2.0, 4.0]": 4012,
+  "(4.0, 6.0]": 292705,
+  "(6.0, 8.0]": 82386,
+  "(8.0, 10.0]": 60139,
+  "(10.0, 15.0]": 153679,
+  "(15.0, 20.0]": 67986,
+  "(20.0, 30.0]": 32772,
+  "(30.0, 50.0]": 4522,
+  "(50.0, 1000000000.0]": 795
+ },
+ "caption_equals_common_name": 198150,
+ "caption_equals_scientific_name": 0,
+ "caption_template_the_sound_of": 55842,
+ "caption_identical_caption2": 7657,
+ "n_distinct_captions": 329778,
+ "source_counts": {
+  "Xeno-canto": 606779,
+  "iNaturalist": 256714,
+  "Animal Sound Archive": 16187,
+  "Watkins": 14575,
+  "AudioCaps": 1
+ },
+ "url_host_counts": {
+  "xeno-canto.org": 606779,
+  "static.inaturalist.org": 256714,
+  "www.tierstimmenarchiv.de": 16187,
+  "cis.whoi.edu": 14575,
+  "": 1
+ },
+ "url_ext_counts": {
+  ".mp3": 676186,
+  ".m4a": 114962,
+  ".wav": 100122,
+  ".mpga": 2577,
+  ".3gp": 343,
+  ".mp4": 29,
+  ".x-hx-aac-adts": 29,
+  ".3gpp": 6,
+  ".mpeg": 1,
+  "": 1
+ },
+ "source_x_host": {
+  "Animal Sound Archive": {
+   "www.tierstimmenarchiv.de": 16187
+  },
+  "AudioCaps": {
+   "": 1
+  },
+  "Watkins": {
+   "cis.whoi.edu": 14575
+  },
+  "Xeno-canto": {
+   "xeno-canto.org": 606779
+  },
+  "iNaturalist": {
+   "static.inaturalist.org": 256714
+  }
+ },
+ "url_examples_by_source": {
+  "Animal Sound Archive": [
+   "http://www.tierstimmenarchiv.de/recordings/Upupa_epops_Kr0051_11_short.mp3",
+   "http://www.tierstimmenarchiv.de/recordings/Upupa_epops_Kr0004_15_short.mp3",
+   "http://www.tierstimmenarchiv.de/recordings/Vanellus_vanellus_Kr0002_24_short.mp3"
+  ],
+  "AudioCaps": [
+   NaN
+  ],
+  "Watkins": [
+   "https://cis.whoi.edu/science/B/whalesounds/WhaleSounds/74008003.wav",
+   "https://cis.whoi.edu/science/B/whalesounds/WhaleSounds/74008002.wav",
+   "https://cis.whoi.edu/science/B/whalesounds/WhaleSounds/66014001.wav"
+  ],
+  "Xeno-canto": [
+   "https://xeno-canto.org/sounds/uploaded/WOEAFQRMUD/XC368533-Rallus%20elegans170413_T1431.mp3",
+   "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC600586-Sittelle%20torchepot%20douits%20en%20serie%20%2B.mp3",
+   "https://xeno-canto.org/sounds/uploaded/FSCGENVPXK/XC139086-AMERICAN%20ROBIN%20whistle%20call%20Palmyra%20NJ%2052506%20%282%29.mp3"
+  ],
+  "iNaturalist": [
+   "https://static.inaturalist.org/sounds/586406.wav?1674143831",
+   "https://static.inaturalist.org/sounds/657290.wav?1682531003",
+   "https://static.inaturalist.org/sounds/280076.wav?1626915061"
+  ]
+ },
+ "duplicate_urls": 0,
+ "n_species_scientific": 26368,
+ "n_species_common": 13940,
+ "scientific_name_word_count": {
+  "2": 742223,
+  "3": 117146,
+  "0": 30763,
+  "4": 1800,
+  "7": 1687,
+  "1": 296,
+  "5": 229,
+  "6": 79,
+  "8": 21,
+  "9": 6,
+  "12": 2,
+  "14": 2,
+  "13": 1,
+  "10": 1
+ },
+ "n_genera": 2999,
+ "top_species": {
+  "": 30763,
+  "Sonus naturalis": 10495,
+  "Turdus merula": 7496,
+  "Parus major": 7308,
+  "Fringilla coelebs": 6358,
+  "Erithacus rubecula": 6356,
+  "Mystery mystery": 5594,
+  "Cardinalis cardinalis": 5531,
+  "Sylvia atricapilla": 5462,
+  "Phylloscopus collybita": 5030,
+  "Thryothorus ludovicianus": 5021,
+  "Turdus philomelos": 4736,
+  "Passer domesticus": 4497,
+  "Turdus migratorius": 3710,
+  "Troglodytes troglodytes": 3682,
+  "Cyanistes caeruleus": 3621,
+  "Cyanocitta cristata": 3606,
+  "Pseudacris crucifer": 3496,
+  "Melospiza melodia": 3214,
+  "Agelaius phoeniceus": 3210,
+  "Chloris chloris": 2857,
+  "Corvus corax": 2807,
+  "Strix aluco": 2773,
+  "Phylloscopus trochilus": 2751,
+  "Corvus brachyrhynchos": 2738,
+  "Luscinia megarhynchos": 2657,
+  "Sitta europaea": 2528,
+  "Cuculus canorus": 2475,
+  "Emberiza citrinella": 2456,
+  "Dendrocopos major": 2418,
+  "Sturnus vulgaris": 2381,
+  "Carduelis carduelis": 2381,
+  "Emberiza calandra": 2298,
+  "Troglodytes aedon": 2263,
+  "Poecile atricapillus": 2211,
+  "Curruca communis": 2139,
+  "Alauda arvensis": 2136,
+  "Mimus polyglottos": 2119,
+  "Baeolophus bicolor": 2118,
+  "Bubo virginianus": 2019
+ },
+ "species_count_thresholds": {
+  "ge1": 26369,
+  "ge5": 14894,
+  "ge20": 6166,
+  "ge100": 1244,
+  "ge1000": 126
+ },
+ "species_per_source": {
+  "Animal Sound Archive": 0,
+  "AudioCaps": 0,
+  "Watkins": 0,
+  "Xeno-canto": 24295,
+  "iNaturalist": 6278
+ },
+ "rows_with_recordist": 671569,
+ "overlap_with_local_species": {
+  "zebra finch": {
+   "rows": 11,
+   "species": {
+    "Taeniopygia guttata | Zebra Finch": 3
+   },
+   "sources": {
+    "Animal Sound Archive": 8,
+    "iNaturalist": 3
+   },
+   "caption_examples": [
+    "The sound of a Sunda Zebra Finch",
+    "Zebra Finch and other birds singing, including Pink Galah, Topknot, and Ravens.",
+    "The sound of a Zebra Finch.",
+    "Zebra Finch"
+   ]
+  },
+  "meerkat": {
+   "rows": 2,
+   "species": {},
+   "sources": {
+    "Animal Sound Archive": 2
+   },
+   "caption_examples": [
+    "The sound of a Brazza-Meerkatze"
+   ]
+  },
+  "Egyptian fruit bat": {
+   "rows": 2,
+   "species": {
+    "Rousettus aegyptiacus | Egyptian Rousette": 1,
+    "Rousettus leschenaultii | Leschenault\u2019s Rousette": 1
+   },
+   "sources": {
+    "iNaturalist": 2
+   },
+   "caption_examples": [
+    "The sound of a large colony of Leschenault's Rousette bats in a cave.",
+    "The sound of an Egyptian Rousette from its roosting site in the park."
+   ]
+  },
+  "giant otter": {
+   "rows": 4,
+   "species": {
+    "Pteronura brasiliensis | Giant Otter": 2
+   },
+   "sources": {
+    "Animal Sound Archive": 2,
+    "iNaturalist": 2
+   },
+   "caption_examples": [
+    "The sound of a Giant Otter",
+    "Giant Otter"
+   ]
+  },
+  "orca": {
+   "rows": 1,
+   "species": {
+    "Alytes muletensis | Mallorcan Midwife Toad": 1
+   },
+   "sources": {
+    "iNaturalist": 1
+   },
+   "caption_examples": [
+    "Mallorcan Midwife Toad males calling."
+   ]
+  },
+  "macaque": {
+   "rows": 28,
+   "species": {
+    "Macaca assamensis | Assam Macaque": 1,
+    "Macaca cyclopis | Formosan Rock Macaque": 17,
+    "Macaca fascicularis | Long-tailed Macaque": 4,
+    "Macaca mulatta | Rhesus Macaque": 1,
+    "Macaca munzala | Arunachal Macaque": 1,
+    "Macaca nemestrina | Southern Pig-tailed Macaque": 1,
+    "Macaca radiata | Bonnet Macaque": 2
+   },
+   "sources": {
+    "iNaturalist": 27,
+    "Animal Sound Archive": 1
+   },
+   "caption_examples": [
+    "The sound of a Con Song Long-tailed Macaque (condorensis)",
+    "Formosan Rock Macaque",
+    "Assam Macaque",
+    "Formosan Rock Macaques calling in the forest from a distance.",
+    "The sound of Southern Pig-tailed Macaque",
+    "Long-tailed Macaque",
+    "The sound of Long-tailed Macaque",
+    "The alarm call of an Arunachal Macaque from a large troop raiding a farm and being chased by a villager."
+   ]
+  },
+  "dog": {
+   "rows": 42,
+   "species": {
+    "Canis familiaris | Domestic Dog": 10,
+    "Canis familiaris dingo | Dingo": 4,
+    "Canis familiaris familiaris | Western Domestic Dog": 2,
+    "Canis lupus | Gray Wolf": 26
+   },
+   "sources": {
+    "iNaturalist": 42
+   },
+   "caption_examples": [
+    "The sound of a Gray Wolf pack with pups nearby.",
+    "Gray Wolf",
+    "A pack of Gray Wolves barking and howling near tree edge as a distant jet flies overhead.",
+    "The sound of a Gray Wolf.",
+    "The sound of Western Domestic Dog puppies.",
+    "Howls of several Gray Wolves in the background, along with sounds of a fire, Barred Owl, and possibly a moose call and wolf snarls.",
+    "Three Gray Wolves howling in a mixed wood boreal forest with various bird sounds in the background.",
+    "Domestic Dog"
+   ]
+  },
+  "captions_mentioning_dog_or_bark": 1401,
+  "captions_mentioning_NIPS4B_species_example_robin": 6356
+ },
+ "caption_term_counts": {
+  "song": 304084,
+  "call": 329617,
+  "calls": 13194,
+  "calling": 4916,
+  "sings": 32,
+  "singing": 4471,
+  "alarm": 23681,
+  "contact": 933,
+  "flight call": 70275,
+  "begging": 7455,
+  "chorus": 3712,
+  "drum": 146,
+  "drumming": 3730,
+  "echolocation": 63,
+  "click": 945,
+  "whistle": 1366,
+  "trill": 449,
+  "chirp": 150,
+  "chip": 150,
+  "bark": 372,
+  "growl": 175,
+  "howl": 5,
+  "hoot": 24,
+  "duet": 3960,
+  "territorial": 352,
+  "courtship": 527,
+  "advertisement": 12,
+  "distress": 122,
+  "scold": 210,
+  "mating": 185,
+  "juvenile": 10505,
+  "female": 6667,
+  "male": 57416,
+  "background": 215019,
+  "in the background": 6916,
+  "dawn": 3001,
+  "night": 1799
+ },
+ "captions_mentioning_any_vocalisation_type": 617685,
+ "captions_mentioning_song_or_call": 590763,
+ "captions_specific_call_type": 98395,
+ "caption_examples_random": [
+  {
+   "caption": "Call of a House Wren in a tropical forest.",
+   "source": "iNaturalist",
+   "species_common": "House Wren"
+  },
+  {
+   "caption": "Sound of a chestnut-sided warbler sex: male. life stage: adult with background sounds from ovenbird.",
+   "source": "Xeno-canto",
+   "species_common": "Chestnut-sided Warbler"
+  },
+  {
+   "caption": "The sound of a Water Rail in the background with a Nightingale and a Sedge Warbler.",
+   "source": "iNaturalist",
+   "species_common": "Water Rail"
+  },
+  {
+   "caption": "Flight call of a common greenshank",
+   "source": "Xeno-canto",
+   "species_common": "Common Greenshank"
+  },
+  {
+   "caption": "Song of a worm-eating warbler with background sounds from ovenbird.",
+   "source": "Xeno-canto",
+   "species_common": "Worm-eating Warbler"
+  },
+  {
+   "caption": "Song of a mountain plover",
+   "source": "Xeno-canto",
+   "species_common": "Mountain Plover"
+  },
+  {
+   "caption": "Song of a olive-faced flatbill",
+   "source": "Xeno-canto",
+   "species_common": "Olive-faced Flatbill"
+  },
+  {
+   "caption": "Barn Swallow",
+   "source": "iNaturalist",
+   "species_common": "Barn Swallow"
+  },
+  {
+   "caption": "Call of a rufous-sided pygmy tyrant",
+   "source": "Xeno-canto",
+   "species_common": "Rufous-sided Pygmy Tyrant"
+  },
+  {
+   "caption": "Warbling Vireo",
+   "source": "iNaturalist",
+   "species_common": "Warbling Vireo"
+  },
+  {
+   "caption": "Bird-voiced Treefrog",
+   "source": "iNaturalist",
+   "species_common": "Bird-voiced Treefrog"
+  },
+  {
+   "caption": "Song, and nocturnal flight call of a identity unknown sex: undetermined. life stage: uncertain.",
+   "source": "Xeno-canto",
+   "species_common": "Identity unknown"
+  },
+  {
+   "caption": "Flight call of a identity unknown with background sounds from pipit..",
+   "source": "Xeno-canto",
+   "species_common": "Identity unknown"
+  },
+  {
+   "caption": "Flight call, and wing flutter of a common goldeneye",
+   "source": "Xeno-canto",
+   "species_common": "Common Goldeneye"
+  },
+  {
+   "caption": "The sound of a Field cricket",
+   "source": "Animal Sound Archive",
+   "species_common": "Field cricket"
+  },
+  {
+   "caption": "Call, flight call, and zeeh-call of a hawfinch",
+   "source": "Xeno-canto",
+   "species_common": "Hawfinch"
+  },
+  {
+   "caption": "Song of a house wren sex: undetermined. life stage: adult with background sounds from picazuro pigeon.",
+   "source": "Xeno-canto",
+   "species_common": "House Wren"
+  },
+  {
+   "caption": "The sound of a Wood Thrush, Scarlet Tanager, and Ovenbird.",
+   "source": "iNaturalist",
+   "species_common": "Wood Thrush"
+  },
+  {
+   "caption": "Song of a long-tailed mockingbird",
+   "source": "Xeno-canto",
+   "species_common": "Long-tailed Mockingbird"
+  },
+  {
+   "caption": "Call of a red spurfowl",
+   "source": "Xeno-canto",
+   "species_common": "Red Spurfowl"
+  },
+  {
+   "caption": "Song of a indian cuckoo",
+   "source": "Xeno-canto",
+   "species_common": "Indian Cuckoo"
+  },
+  {
+   "caption": "Song of a chestnut-fronted macaw with background sounds from black-faced antbird, orange-winged amazon.",
+   "source": "Xeno-canto",
+   "species_common": "Chestnut-fronted Macaw"
+  },
+  {
+   "caption": "Song of a greater swamp warbler",
+   "source": "Xeno-canto",
+   "species_common": "Greater Swamp Warbler"
+  },
+  {
+   "caption": "Wood Thrush",
+   "source": "iNaturalist",
+   "species_common": "Wood Thrush"
+  },
+  {
+   "caption": "Song of a pink-necked green pigeon",
+   "source": "Xeno-canto",
+   "species_common": "Pink-necked Green Pigeon"
+  }
+ ],
+ "caption_examples_longest": [
+  "The sound of Common Quail chirping intermittently from the middle of a field, with rustling and occasional cries from the shrubbery nearby the railroad tracks. (Translation: \"Somewhere in the grass in the middle of a field, there was periodic 'peeping.' A couple of days later, I walked there in the evening. I couldn't lure them out to see them, but I noticed that in addition to the active cries of \"vit-wilwit\" in the field, they rustle and sometimes cry out in the thickets along the railway tracks.\")",
+  "Sound of a soundscape with background sounds from eurasian blue tit, common firecrest, mistle thrush, common wood pigeon, common chaffinch, common cuckoo, willow warbler, hawfinch, song thrush, eurasian blackcap, collared flycatcher, common blackbird, black woodpecker, eurasian nuthatch, spotted flycatcher, dunnock, northern raven, great tit, european robin, northern goshawk, tawny owl, short-toed treecreeper, stock dove, great spotted woodpecker, eurasian jay, eurasian wren, common chiffchaff, european green woodpecker, european greenfinch, coal tit, eurasian bullfinch, eurasian treecreeper, scolopax rusticola, roe deer (capreolus capreolus).",
+  "Sound of a soundscape with background sounds from eurasian blue tit, common firecrest, mistle thrush, common wood pigeon, common chaffinch, common cuckoo, willow warbler, hawfinch, song thrush, eurasian blackcap, collared flycatcher, common blackbird, black woodpecker, eurasian nuthatch, spotted flycatcher, dunnock, northern raven, great tit, european robin, northern goshawk, tawny owl, short-toed treecreeper, stock dove, great spotted woodpecker, eurasian jay, eurasian wren, common chiffchaff, european green woodpecker, european greenfinch, coal tit, eurasian bullfinch, eurasian treecreeper, scolopax rusticola, roe deer (capreolus capreolus).",
+  "Sound of a soundscape with background sounds from eurasian blue tit, common firecrest, mistle thrush, common wood pigeon, common chaffinch, common cuckoo, willow warbler, hawfinch, song thrush, eurasian blackcap, collared flycatcher, common blackbird, black woodpecker, eurasian nuthatch, spotted flycatcher, dunnock, northern raven, great tit, european robin, northern goshawk, tawny owl, short-toed treecreeper, stock dove, great spotted woodpecker, eurasian jay, eurasian wren, common chiffchaff, european green woodpecker, european greenfinch, coal tit, eurasian bullfinch, eurasian treecreeper, scolopax rusticola, roe deer (capreolus capreolus).",
+  "Sound of a soundscape with background sounds from eurasian blue tit, common firecrest, mistle thrush, common wood pigeon, common chaffinch, common cuckoo, willow warbler, hawfinch, song thrush, eurasian blackcap, collared flycatcher, common blackbird, black woodpecker, eurasian nuthatch, spotted flycatcher, dunnock, northern raven, great tit, european robin, northern goshawk, tawny owl, short-toed treecreeper, stock dove, great spotted woodpecker, eurasian jay, eurasian wren, common chiffchaff, european green woodpecker, european greenfinch, coal tit, eurasian bullfinch, eurasian treecreeper, scolopax rusticola, roe deer (capreolus capreolus).",
+  "Sound of a soundscape with background sounds from eurasian blue tit, common firecrest, mistle thrush, common wood pigeon, common chaffinch, common cuckoo, willow warbler, hawfinch, song thrush, eurasian blackcap, collared flycatcher, common blackbird, black woodpecker, eurasian nuthatch, spotted flycatcher, dunnock, northern raven, great tit, european robin, northern goshawk, tawny owl, short-toed treecreeper, stock dove, great spotted woodpecker, eurasian jay, eurasian wren, common chiffchaff, european green woodpecker, european greenfinch, coal tit, eurasian bullfinch, eurasian treecreeper, scolopax rusticola, roe deer (capreolus capreolus).",
+  "Sound of a soundscape with background sounds from eurasian blue tit, common firecrest, mistle thrush, common wood pigeon, common chaffinch, common cuckoo, willow warbler, hawfinch, song thrush, eurasian blackcap, collared flycatcher, common blackbird, black woodpecker, eurasian nuthatch, spotted flycatcher, dunnock, northern raven, great tit, european robin, northern goshawk, tawny owl, short-toed treecreeper, stock dove, great spotted woodpecker, eurasian jay, eurasian wren, common chiffchaff, european green woodpecker, european greenfinch, coal tit, eurasian bullfinch, eurasian treecreeper, scolopax rusticola, roe deer (capreolus capreolus).",
+  "Sound of a soundscape with background sounds from eurasian blue tit, common firecrest, goldcrest, mistle thrush, common wood pigeon, common chaffinch, common cuckoo, common buzzard, hawfinch, song thrush, eurasian golden oriole, eurasian blackcap, common blackbird, black woodpecker, spotted flycatcher, dunnock, middle spotted woodpecker, carrion crow, northern raven, great tit, european robin, northern goshawk, tawny owl, great spotted woodpecker, eurasian jay, eurasian wren, european greenfinch, coal tit, marsh tit, sturnus vulgaris, roe deer (capreolus capreolus)."
+ ],
+ "caption_examples_by_source": {
+  "Animal Sound Archive": [
+   "The sound of a Blue Crane",
+   "The sound of a Asiatic Steppe Wildcat",
+   "The sound of a Blue Eared Pheasant",
+   "The sound of a Common little bittern",
+   "The sound of a Emberiza hortulana"
+  ],
+  "AudioCaps": [
+   "A woman talks nearby as water pours"
+  ],
+  "Watkins": [
+   "A single Spinner Dolphin making clicks in the ocean.",
+   "A single Killer Whale making a squeal sound with some reverberation present.",
+   "A pod of at least ten Long-Finned Pilot Whales making clicks and whistles.",
+   "Loud buzz series of pulsed clicks made by a Risso's Dolphin.",
+   "Single killer whale emitting a pulsed call, recorded on hi-fi L&R hydrophones with SMPTE code in the background."
+  ],
+  "Xeno-canto": [
+   "Song of a dark hawk-cuckoo",
+   "Call of a identity unknown",
+   "Song of a white-tipped dove",
+   "Nocturnal flight call of a western barn owl",
+   "Song of a olivaceous piculet sex: male."
+  ],
+  "iNaturalist": [
+   "The sound of a Grey Shrikethrush.",
+   "Marsh Warbler",
+   "Pileated Woodpecker",
+   "Melodious Warbler",
+   "Yellow-rumped Warbler"
+  ]
+ },
+ "first_col_is_index": false,
+ "index_column": {
+  "min": 0,
+  "max": 1073173,
+  "monotonic": true,
+  "n_missing_ids_in_range": 178918,
+  "note": "ids up to max present -> 'limited' file appears to be a subset of a larger table"
+ },
+ "species_fields_per_source": {
+  "Animal Sound Archive": {
+   "species_common_nonnull": 14985,
+   "species_scientific_nonnull": 0,
+   "n_species_common": 1737,
+   "recordist_nonnull": 0
+  },
+  "AudioCaps": {
+   "species_common_nonnull": 0,
+   "species_scientific_nonnull": 0,
+   "n_species_common": 0,
+   "recordist_nonnull": 0
+  },
+  "Watkins": {
+   "species_common_nonnull": 14575,
+   "species_scientific_nonnull": 0,
+   "n_species_common": 55,
+   "recordist_nonnull": 0
+  },
+  "Xeno-canto": {
+   "species_common_nonnull": 606779,
+   "species_scientific_nonnull": 606779,
+   "n_species_common": 10227,
+   "recordist_nonnull": 606779
+  },
+  "iNaturalist": {
+   "species_common_nonnull": 256714,
+   "species_scientific_nonnull": 256714,
+   "n_species_common": 6265,
+   "recordist_nonnull": 64790
+  }
+ },
+ "watkins_species_common_counts": {
+  "Killer Whale": 2633,
+  "Sperm Whale": 1345,
+  "Long- Finned Pilot Whale": 1078,
+  "Pantropical Spotted Dolphin": 1008,
+  "Common Dolphin": 863,
+  "Striped Dolphin": 642,
+  "Short- Finned( Pacific) Pilot Whale": 581,
+  "Humpback Whale": 578,
+  "Fin- Finback Whale": 557,
+  "White-sided Dolphin": 538,
+  "False Killer Whale": 484,
+  "Spinner Dolphin": 479,
+  "Northern Right Whale": 464,
+  "Bowhead Whale": 380,
+  "Grampus- Risso's Dolphin": 332,
+  "Clymene Dolphin": 303,
+  "Walrus": 257,
+  "Atlantic Spotted Dolphin": 221,
+  "Bottlenose Dolphin": 174,
+  "White-beaked Dolphin": 173,
+  "Fraser's Dolphin": 164,
+  "Weddell Seal": 133,
+  "Beluga- White Whale": 130,
+  "Melon Headed Whale": 126,
+  "Ross Seal": 93,
+  "West Indian Manatee": 78,
+  "Rough- Toothed Dolphin": 78,
+  "Long Beaked (Pacific) Common Dolphin": 69,
+  "Narwhal": 66,
+  "Bearded Seal": 55,
+  "Dall's Porpoise": 52,
+  "Leopard Seal": 47,
+  "Ringed Seal": 46,
+  "Harbor Porpoise": 46,
+  "Ribbon Seal": 42,
+  "Southern Right Whale": 39,
+  "Gray Whale": 36,
+  "Boutu- Amazon River Dolphin": 30,
+  "Harp Seal": 28,
+  "Dusky Dolphin": 27,
+  "Spotted Seal": 22,
+  "Minke Whale": 17,
+  "Heaviside's Dolphin": 14,
+  "Tucuxi Dolphin": 12,
+  "Gray Seal": 7,
+  "Steller Sea Lion": 6,
+  "Irawaddy Dolphin": 5,
+  "Juan Fernandez Fur Seal": 4,
+  "Blue Whale": 3,
+  "Hooded Seal": 2,
+  "Finless Porpoise": 2,
+  "New Zealand Fur Seal": 2,
+  "Sea Otter": 2,
+  "Commerson's Dolphin": 1,
+  "Harbour Seal": 1
+ },
+ "placeholder_species": {
+  "('Mystery mystery', 'Identity unknown')": 5594,
+  "('Sonus naturalis', 'Soundscape')": 10495
+ },
+ "caption_equals_common_name_by_source": {
+  "Animal Sound Archive": 0,
+  "AudioCaps": 0,
+  "Watkins": 0,
+  "Xeno-canto": 0,
+  "iNaturalist": 198150
+ },
+ "caption_contains_xc_metadata_sex_lifestage": 141178,
+ "caption_contains_background_sounds_from": 206813,
+ "caption_keyword_hits": {
+  "killer whale": {
+   "rows": 4578,
+   "by_source": {
+    "Watkins": 4578
+   }
+  },
+  "orca": {
+   "rows": 36,
+   "by_source": {
+    "Watkins": 36
+   }
+  },
+  "zebra finch": {
+   "rows": 11,
+   "by_source": {
+    "Animal Sound Archive": 8,
+    "iNaturalist": 3
+   }
+  },
+  "meerkat": {
+   "rows": 0,
+   "by_source": {}
+  },
+  "giant otter": {
+   "rows": 4,
+   "by_source": {
+    "Animal Sound Archive": 2,
+    "iNaturalist": 2
+   }
+  },
+  "fruit bat": {
+   "rows": 26,
+   "by_source": {
+    "iNaturalist": 20,
+    "Xeno-canto": 6
+   }
+  },
+  "rousette": {
+   "rows": 2,
+   "by_source": {
+    "iNaturalist": 2
+   }
+  },
+  "macaque": {
+   "rows": 30,
+   "by_source": {
+    "iNaturalist": 27,
+    "Xeno-canto": 2,
+    "Animal Sound Archive": 1
+   }
+  },
+  "dog": {
+   "rows": 792,
+   "by_source": {
+    "iNaturalist": 534,
+    "Xeno-canto": 173,
+    "Animal Sound Archive": 84,
+    "Watkins": 1
+   }
+  }
+ },
+ "killer_whale_species_common_rows": 2633,
+ "killer_whale_caption_examples": [
+  "A single Killer Whale's squeal with some reverberation.",
+  "A Killer Whale emitting a squeal sound in 'Moby Doll'.",
+  "A single Killer Whale vocalizing, with no other audible behaviors, locations, or background information.",
+  "A solitary Killer Whale with whistling and clicking activity, while Keiko plays with a ball at the start of the recording.",
+  "A single killer whale emitting a clear, whistling chirp with harmonics.",
+  "A Killer Whale vocalizing, with no visual information.",
+  "A single Killer Whale vocalizing, recorded on hydrophones with good spectrogram resolution.",
+  "A single killer whale vocalizing, without any visual confirmation."
+ ],
+ "note_meerkat": "species_common match 'Meerkat' only hit German 'Brazza-Meerkatze' (De Brazza's monkey) -> 0 true meerkat rows",
+ "note_orca_scientific": "Watkins rows have no species_scientific; orca is only identifiable via species_common 'Killer Whale'"
+}

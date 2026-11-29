@@ -1,0 +1,131 @@
+{
+ "run": "zf_whole_birdmae_large__zf_labels_qwen3_8b",
+ "config": "fleet/configs/zf_whole_birdmae_large__zf_labels_qwen3_8b.yaml",
+ "updated": "2026-11-28T17:31:36+00:00",
+ "agent": null,
+ "blockers": [],
+ "steps": {
+  "audio": {
+   "state": "done",
+   "items": [
+    {
+     "entry": "audio/zebra_finch/whole/birdmae_large",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "detail": "",
+   "progress": [
+    1,
+    1
+   ]
+  },
+  "text": {
+   "state": "done",
+   "items": [
+    {
+     "entry": "text/zebra_finch/labels/qwen3_8b_mean",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "detail": "",
+   "progress": [
+    1,
+    1
+   ]
+  },
+  "align": {
+   "name": "birdmae_large.L24.zebra_finch-whole__qwen3_8b_mean.L36.zebra_finch-labels",
+   "seeds": {
+    "734796314": "finished",
+    "576165995": "finished",
+    "2197670066": "finished",
+    "839703249": "finished",
+    "2584932063": "finished"
+   },
+   "items": [
+    {
+     "entry": "alignments/birdmae_large.L24.zebra_finch-whole__qwen3_8b_mean.L36.zebra_finch-labels",
+     "state": "",
+     "detail": "5/5 seeds finished"
+    }
+   ],
+   "actions": [],
+   "info": [
+    "clusters 12 (num_clusters 30 capped to 12: side B has 12 rows)",
+    "matching about 1 s to 2 s per restart, up to 68 s per seed for 30 restarts on 1 worker (rough, measured on E5-2697 nodes)",
+    "WARNING underdetermined: at most 12 pseudo-pairs per Procrustes step for a 1024-d map",
+    "memory  about 0.4 GB peak (rough, 1 worker)"
+   ],
+   "progress": [
+    5,
+    5
+   ],
+   "state": "done",
+   "detail": "5 seeds"
+  },
+  "validate": {
+   "state": "done",
+   "items": [
+    {
+     "entry": "benchmark zebra_finch_call_types",
+     "state": "done",
+     "detail": "done"
+    }
+   ],
+   "actions": [],
+   "progress": [
+    1,
+    1
+   ],
+   "detail": "1/1 benchmarks scored"
+  }
+ },
+ "result": [
+  {
+   "benchmark": "zebra_finch_call_types",
+   "mode": "whole",
+   "seeds": 5,
+   "top1": 0.10736964753859597,
+   "top1_std": 0.012487494793752113,
+   "top5": 0.31261287503641133,
+   "top5_std": 0.0056760536943371775,
+   "chance_top1": 0.09090909090909091,
+   "chance_top5": 0.45454545454545453,
+   "control_top1": 0.08908301776871541,
+   "control_top1_std": 0.040915172678811354,
+   "n_scored": 3433,
+   "n_classes": 11,
+   "in_fit_share": 1.0
+  }
+ ],
+ "inputs": {
+  "audio": {
+   "datasets": [
+    "zebra_finch"
+   ],
+   "unit": "whole",
+   "model": "birdmae_large",
+   "layer": "default"
+  },
+  "text": {
+   "datasets": [
+    "zebra_finch"
+   ],
+   "unit": "labels",
+   "model": "qwen3_8b_mean",
+   "layer": "default"
+  },
+  "validation": [
+   "zebra_finch_call_types"
+  ],
+  "note": ""
+ },
+ "percent": 100,
+ "overall": "done",
+ "sha256": "84a64a874438edb9fd4e863dc61b59d9e24a79a7b5f0ea059305cd09a932ce0f",
+ "projection": "birdmae_large.L24.zebra_finch-whole__qwen3_8b_mean.L36.zebra_finch-labels"
+}

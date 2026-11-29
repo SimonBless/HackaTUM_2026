@@ -1,0 +1,53 @@
+{
+ "name": "wham.L20.dswp-whole__larger_clap_general.L13.vocab-basic_communication_v1",
+ "output": "~/alignments/wham.L20.dswp-whole__larger_clap_general.L13.vocab-basic_communication_v1",
+ "seeds": [
+  734796314,
+  576165995,
+  2197670066,
+  839703249,
+  2584932063
+ ],
+ "a": {
+  "modality": "audio",
+  "model": "wham",
+  "layer": 20,
+  "layer_requested": "last",
+  "sources": [
+   {
+    "modality": "audio",
+    "dataset": "dswp",
+    "unit": "whole",
+    "model": "wham",
+    "layer": 20,
+    "n_rows": 1501,
+    "dim": 1280,
+    "meta_created": "2026-11-28T22:56:14+00:00",
+    "meta_git_commit": "d39f92d",
+    "layer_file": "~/embeddings/audio/dswp/whole/wham/layer_20.npy",
+    "row_table": "~/embeddings/audio/dswp/whole/windows.parquet"
+   }
+  ]
+ },
+ "b": {
+  "modality": "text",
+  "model": "larger_clap_general",
+  "layer": 13,
+  "layer_requested": "last",
+  "sources": [
+   {
+    "modality": "text",
+    "dataset": "vocab",
+    "unit": "basic_communication_v1",
+    "model": "larger_clap_general",
+    "layer": 13,
+    "n_rows": 200,
+    "dim": 512,
+    "meta_created": "2026-11-29T00:55:35+00:00",
+    "meta_git_commit": "1295b73",
+    "layer_file": "~/embeddings/text/vocab/basic_communication_v1/larger_clap_general/layer_13.npy",
+    "row_table": "~/embeddings/text/vocab/basic_communication_v1/texts.parquet"
+   }
+  ]
+ }
+}

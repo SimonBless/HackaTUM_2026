@@ -1,0 +1,53 @@
+{
+ "name": "birdmae_large.L24.zebra_finch-whole__qwen3_8b_mean.L36.zebra_finch-labels",
+ "output": "~/alignments/birdmae_large.L24.zebra_finch-whole__qwen3_8b_mean.L36.zebra_finch-labels",
+ "seeds": [
+  734796314,
+  576165995,
+  2197670066,
+  839703249,
+  2584932063
+ ],
+ "a": {
+  "modality": "audio",
+  "model": "birdmae_large",
+  "layer": 24,
+  "layer_requested": "default",
+  "sources": [
+   {
+    "modality": "audio",
+    "dataset": "zebra_finch",
+    "unit": "whole",
+    "model": "birdmae_large",
+    "layer": 24,
+    "n_rows": 3433,
+    "dim": 1024,
+    "meta_created": "2026-11-28T12:33:12+00:00",
+    "meta_git_commit": "8bb97ec",
+    "layer_file": "~/embeddings/audio/zebra_finch/whole/birdmae_large/layer_24.npy",
+    "row_table": "~/embeddings/audio/zebra_finch/whole/windows.parquet"
+   }
+  ]
+ },
+ "b": {
+  "modality": "text",
+  "model": "qwen3_8b_mean",
+  "layer": 36,
+  "layer_requested": "default",
+  "sources": [
+   {
+    "modality": "text",
+    "dataset": "zebra_finch",
+    "unit": "labels",
+    "model": "qwen3_8b_mean",
+    "layer": 36,
+    "n_rows": 12,
+    "dim": 4096,
+    "meta_created": "2026-11-28T13:48:45+00:00",
+    "meta_git_commit": "f699cc3",
+    "layer_file": "~/embeddings/text/zebra_finch/labels/qwen3_8b_mean/layer_36.npy",
+    "row_table": "~/embeddings/text/zebra_finch/labels/texts.parquet"
+   }
+  ]
+ }
+}

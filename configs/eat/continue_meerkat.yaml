@@ -1,0 +1,130 @@
+# @package _group_
+# EAT continued self-supervised pretraining of esp-aves2-eat-all on unlabelled MeerKAT audio.
+# Based on external/EAT/config/pretraining_AS2M.yaml (official recipe). Every deviation is marked "# CHANGED".
+# Values marked "set by launcher" are passed on the command line by scripts/run_eat_continue.sh.
+
+common:
+  fp16: true
+  log_format: json
+  log_interval: 50                       # CHANGED (200): short run, denser logs
+  tensorboard_logdir: tb
+  min_loss_scale: 1e-6
+  fp16_no_flatten_grads: true
+  user_dir: ???                          # set by launcher: <repo>/external/EAT
+  seed: 1
+
+checkpoint:
+  save_dir: ???                          # set by launcher
+  finetune_from_model: ???               # set by launcher: converted eat-all checkpoint (weights only; resets optimizer/lr/meters)
+  save_interval: 1000                    # CHANGED: no per-epoch checkpoints (epochs are long, run is short)
+  save_interval_updates: 5000            # CHANGED (10000): each save (1.4 GB incl. optimizer) took 38 s on NFS;
+                                         # stop_time_hours (launcher) also saves before the Slurm limit
+  keep_interval_updates: 1
+  no_epoch_checkpoints: true
+
+task:
+  _name: mae_image_pretraining
+  data: ???                              # set by launcher: folder with train.tsv
+  rebuild_batches: true
+  key: source
+  precompute_mask_config: {}
+  downsr_16hz: true                      # MeerKAT is 8 kHz -> resampled to 16 kHz in the loader
+  audio_mae: true
+  h5_format: false
+  target_length: 1024                    # 10.24 s, MeerKAT clips are exactly 10 s
+  flexible_mask: false
+  norm_mean: -5.553                      # CHANGED: eat-all normalisation (ESP train_config.yaml / avex official config)
+  norm_std: 4.606                        # CHANGED
+
+dataset:
+  num_workers: 10
+  batch_size: 12                         # per GPU, as in EAT (4 GPUs -> 48 clips x 16 masked clones)
+  skip_invalid_size_inputs_valid_test: true
+  required_batch_size_multiple: 1
+  disable_validation: true
+
+distributed_training:
+  distributed_world_size: 4              # overridden by launcher (= number of GPUs)
+  ddp_backend: c10d
+
+criterion:
+  _name: model
+  log_keys:
+    - ema_decay
+    - target_var
+    - pred_var
+    - model_norm
+    - ema_norm
+    - masked_pct
+
+optimization:
+  max_update: ???                        # set by launcher
+  lr: [ 0.00005 ]                        # CHANGED (5e-4): continued pretraining, 1/10 of the original peak
+  debug_param_names: true
+  clip_norm: 4
+
+optimizer:
+  _name: composite
+  dynamic_groups: true
+  groups:
+    default:
+      lr_float: 0.00005                  # CHANGED (5e-4)
+      optimizer:
+        _name: adam
+        adam_betas: [0.9,0.95]
+        weight_decay: 0.05
+      lr_scheduler:
+        _name: cosine
+        warmup_updates: 2000             # CHANGED (53333): ~3 % of the run
+
+lr_scheduler: pass_through
+
+model:
+  _name: data2vec_multi
+
+  ema_decay: 0.9999                      # CHANGED (0.9998): teacher starts as a copy of the converged student
+  ema_end_decay: 0.99999
+  ema_anneal_end_step: ???               # set by launcher (= max_update; EAT: 100k of 400k)
+  instance_norm_target_layer: true
+  layer_norm_target_layer: false
+  layer_norm_targets: true
+  end_of_block_targets: false
+
+  depth: 12
+  average_top_k_layers: 12
+  clone_batch: 16
+
+  norm_eps: 1e-6
+
+  min_target_var: 0
+  min_pred_var: 0
+
+  encoder_dropout: 0
+  post_mlp_drop: 0
+  attention_dropout: 0
+  activation_dropout: 0
+
+  supported_modality: IMAGE
+  cls_loss: 1
+
+  ema_encoder_only: false
+
+  modalities:
+    image:
+      in_chans: 1
+      inverse_mask: true
+      mask_prob: 0.8
+      mask_prob_adjust: 0.07
+      mask_length: 5
+      mask_noise_std: 0.01
+      prenet_depth: 0
+      ema_local_encoder: true
+      num_extra_tokens: 1
+      init_extra_token_zero: false
+      use_alibi_encoder: false
+      decoder:
+        decoder_dim: 768
+        decoder_groups: 16
+        decoder_kernel: 3
+        decoder_layers: 6
+        input_dropout: 0

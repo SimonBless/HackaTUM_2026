@@ -1,0 +1,213 @@
+{
+  "run_id": "2026-11-28T08-57_watkins_animal2vec_clap2_large_pseudo_procrustes_s0_fit_clap2L_cd35ee7",
+  "dataset": "watkins",
+  "audio_encoder": "animal2vec",
+  "audio_variant": "resample",
+  "layer": 24,
+  "text_encoder": "clap2_large",
+  "text_set": "rich_v2",
+  "text_reduce": "none",
+  "method": "pseudo_procrustes",
+  "pivot_audio_encoder": "clap2_large",
+  "pivot_text_encoder": "clap2_large",
+  "text_pivot": null,
+  "seed": 0,
+  "params": {
+    "pseudo_frac": 0.5,
+    "pseudo_center": true
+  },
+  "split": "fit",
+  "tag": "clap2L",
+  "oracle": false,
+  "oracle_level": null,
+  "anchor_classes": [],
+  "n_anchor_classes": 0,
+  "anchors_per_class": null,
+  "n_fit_clips": 1317,
+  "n_eval_clips": 1317,
+  "n_texts": 673,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 960,
+    "d_y": 960,
+    "pca_dim": null,
+    "pseudo_frac": 0.5,
+    "pseudo_per_class": true,
+    "pseudo_assign": "nearest",
+    "n_pseudo": 657,
+    "pseudo_classes_used": 30,
+    "pseudo_mean_margin": 0.07408253262258918,
+    "pseudo_center": true,
+    "pivot_audio_encoder": "clap2_large",
+    "pivot_text_encoder": "clap2_large",
+    "pseudo_score": "mean",
+    "n_bridge_missing": 0,
+    "zs_fit_acc": 0.18375094912680334,
+    "pseudo_label_acc": 0.2328767123287671,
+    "unsup": {
+      "mean_nn": 0.37106749506832276,
+      "mutual_knn": 0.37043090638930165,
+      "ot_cost": 0.7198998343025387,
+      "gw_cost": 0.10791905072415016,
+      "group_entropy": 0.8736404299757322
+    }
+  },
+  "metrics": {
+    "species": {
+      "acc": 0.11845102505694761,
+      "acc_top3": 0.2604403948367502,
+      "acc_mean": 0.14350797266514806,
+      "acc_mean_top3": 0.2900531511009871,
+      "acc_csls": 0.1252847380410023,
+      "acc_balanced": 0.13059984813971146,
+      "cluster_acc": 0.15945330296127563,
+      "chance": 0.03225806451612903,
+      "chance_top3": 0.0967741935483871,
+      "majority": 0.06909643128321943,
+      "n_clips": 1317,
+      "n_clips_unscored": 0,
+      "n_classes": 31,
+      "n_texts": 673,
+      "n_null": 20,
+      "cluster_oracle_acc": 0.4214123006833713,
+      "p_value": 0.047619047619047616,
+      "p_shuffled_acc": 0.047619047619047616,
+      "p_acc_top3": 0.047619047619047616,
+      "p_shuffled_acc_top3": 0.047619047619047616,
+      "p_acc_mean": 0.047619047619047616,
+      "p_shuffled_acc_mean": 0.047619047619047616,
+      "p_acc_mean_top3": 0.047619047619047616,
+      "p_shuffled_acc_mean_top3": 0.047619047619047616,
+      "p_acc_csls": 0.047619047619047616,
+      "p_shuffled_acc_csls": 0.047619047619047616,
+      "p_acc_balanced": 0.047619047619047616,
+      "p_shuffled_acc_balanced": 0.047619047619047616,
+      "p_cluster_acc": 0.047619047619047616,
+      "p_shuffled_cluster_acc": 0.047619047619047616,
+      "per_class_acc": {
+        "Atlantic_Spotted_Dolphin": 0.0,
+        "Bearded_Seal": 0.22727272727272727,
+        "Beluga,_White_Whale": 0.025,
+        "Bottlenose_Dolphin": 0.0,
+        "Bowhead_Whale": 0.2,
+        "Clymene_Dolphin": 0.0,
+        "Common_Dolphin": 0.0,
+        "False_Killer_Whale": 0.2978723404255319,
+        "Fin,_Finback_Whale": 1.0,
+        "Frasers_Dolphin": 0.0,
+        "Grampus,_Rissos_Dolphin": 0.05555555555555555,
+        "Harp_Seal": 0.10526315789473684,
+        "Humpback_Whale": 0.0196078431372549,
+        "Killer_Whale": 0.07142857142857142,
+        "Leopard_Seal": 1.0,
+        "Long-Finned_Pilot_Whale": 0.0,
+        "Melon_Headed_Whale": 0.044444444444444446,
+        "Minke_Whale": 0.42857142857142855,
+        "Narwhal": 0.0,
+        "Northern_Right_Whale": 0.11627906976744186,
+        "Pantropical_Spotted_Dolphin": 0.0,
+        "Ross_Seal": 0.7,
+        "Rough-Toothed_Dolphin": 0.1,
+        "Short-Finned_Pacific_Pilot_Whale": 0.0,
+        "Southern_Right_Whale": 0.75,
+        "Sperm_Whale": 0.16666666666666666,
+        "Spinner_Dolphin": 0.01098901098901099,
+        "Striped_Dolphin": 0.0,
+        "Walrus": 0.03333333333333333,
+        "White-beaked_Dolphin": 0.0,
+        "White-sided_Dolphin": 0.0
+      },
+      "gate": true
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "species": {
+        "acc": {
+          "mean": 0.028321943811693246,
+          "std": 0.00871081257897322,
+          "q95": 0.04331814730447988
+        },
+        "acc_top3": {
+          "mean": 0.09198936977980257,
+          "std": 0.017132766771069546,
+          "q95": 0.11526195899772211
+        },
+        "acc_mean": {
+          "mean": 0.02410782080485953,
+          "std": 0.010377389789745678,
+          "q95": 0.04331814730447988
+        },
+        "acc_mean_top3": {
+          "mean": 0.07835990888382686,
+          "std": 0.02058057111135448,
+          "q95": 0.10975702353834473
+        },
+        "acc_csls": {
+          "mean": 0.030030372057706915,
+          "std": 0.00792906689336361,
+          "q95": 0.04107820804859529
+        },
+        "acc_balanced": {
+          "mean": 0.0296127562642369,
+          "std": 0.008540031798938492,
+          "q95": 0.04347000759301443
+        },
+        "cluster_acc": {
+          "mean": 0.021412300683371296,
+          "std": 0.011791440466395846,
+          "q95": 0.040698557327258925
+        }
+      }
+    },
+    "shuffled_text": {
+      "species": {
+        "acc": {
+          "mean": 0.03439635535307518,
+          "std": 0.015294035053104421,
+          "q95": 0.05895975702353835
+        },
+        "acc_top3": {
+          "mean": 0.09798785117691723,
+          "std": 0.023926400519055247,
+          "q95": 0.13246013667425968
+        },
+        "acc_mean": {
+          "mean": 0.032270311313591496,
+          "std": 0.016702043010566332,
+          "q95": 0.059377372817008355
+        },
+        "acc_mean_top3": {
+          "mean": 0.0955960516324981,
+          "std": 0.03539265215387113,
+          "q95": 0.1564540622627183
+        },
+        "acc_csls": {
+          "mean": 0.03397873955960516,
+          "std": 0.016399636821607912,
+          "q95": 0.0699696279422931
+        },
+        "acc_balanced": {
+          "mean": 0.031548974943052394,
+          "std": 0.010230794502905947,
+          "q95": 0.05026575550493546
+        },
+        "cluster_acc": {
+          "mean": 0.03428246013667426,
+          "std": 0.01997161270959932,
+          "q95": 0.07141230068337129
+        }
+      }
+    }
+  },
+  "seconds": 18.57,
+  "seconds_fit": 1.62,
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "species": false
+    }
+  }
+}

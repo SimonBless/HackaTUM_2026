@@ -1,0 +1,32 @@
+# Positive control for the Clotho run (not in the paper's grid; cf. its text-text benchmark NQ in Sec. 4.2):
+# X = MPNet, Y = Qwen3-Embedding-8B, both embedding the SAME Clotho captions (5 per clip, averaged per clip).
+# Two text encoders on identical text should share a lot of geometry, so GeoWarP must align them at our corpus size
+# (two disjoint halves of 2,442 items). If it fails here, size or setup is the problem, not audio.
+# Same protocol and code as rosetta_clotho.yaml; no zero-shot sets (X is text).
+name: clotho_textctrl
+storage: $HK_WORK/rosetta
+
+items:
+  wds: clotho
+  validation: {column: split, values: [evaluation]}
+
+audio:                                 # X (here: text)
+  - name: mpnet_captions
+    source: text
+    dataset: clotho
+    list: captions
+    model: mpnet_paper
+
+text:                                  # Y
+  models: [qwen3_emb_8b_paper]
+  layer: last
+  corpus: {dataset: clotho, list: captions, assign: by_item, texts_per_item: 0}
+
+zero_shot: []
+
+experiments:
+  seeds: 5
+  unpaired:
+    methods: [ours, mini-vec2vec]
+  supervised:                          # reference: all training pairs
+    methods: [orthogonal]

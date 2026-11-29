@@ -1,0 +1,33 @@
+# Alignment env (GeoWarP / unpaired-rosetta, evaluation, experiment runner).
+# Verified 2026-11-28 (python 3.14.x, torch 2.14.0+cu130, numpy 2.5.3, scipy 1.18.0, sklearn 1.9.1, POT 0.9.7.post1,
+# pylibmgm 1.1.2). Create from the repo root; keep temp files off the nearly full /tmp and use a PRIVATE conda
+# package cache (the shared one got corrupted when several envs were created at once):
+#   export TMPDIR=$HOME/.hk_tmp && mkdir -p $TMPDIR
+#   CONDA_PKGS_DIRS=$HOME/.hk_tmp/conda_pkgs_align conda env create -f environments/hk-align.yml
+#   conda activate hk-align
+#   pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130   # ~10 min download
+#   pip install -e .
+# No PYTHONPATH needed: hackatum.deprecated.align imports the vendored unpaired-rosetta/ from the repo root itself.
+# Nothing in the alignment code needs a GPU; unpaired_rosetta runs k-means, MPOpt, Hungarian and SVD on CPU.
+# deprecated/scripts/run_experiment.py caps BLAS threads (HK_BLAS_THREADS, default 2): on the shared box, oversubscribed
+# OpenBLAS was ~30x slower.
+name: hk-align
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - pip
+  - pip:
+      - numpy==2.5.3
+      - scipy==1.18.0
+      - scikit-learn==1.9.1
+      - pylibmgm==1.1.2
+      - pot==0.9.7.post1
+      - threadpoolctl
+      - tqdm
+      - pandas
+      - pyarrow
+      - pyyaml  # pipeline/alignment configs
+      - pytest
+      - soundfile  # only for tests/test_viewer.py, so the whole suite runs in this env
+      - matplotlib  # figures of pipeline/alignment/scripts/rosetta_audio.py report

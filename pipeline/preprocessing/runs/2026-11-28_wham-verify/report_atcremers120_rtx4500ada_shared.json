@@ -1,0 +1,402 @@
+{
+ "device": "NVIDIA RTX 4500 Ada Generation",
+ "torch": "2.8.0+cu128",
+ "info": {
+  "encoder": "wham",
+  "checkpoint": "~/models/wham/coarse.pth",
+  "codec_checkpoint": "~/models/wham/codec.pth",
+  "md5": {
+   "coarse.pth": "0c1194ac517cd969aee295a362f60761",
+   "codec.pth": "478875644e1591ea771903c18e8b71c7"
+  },
+  "revision": "https://zenodo.org/records/17633708 (coarse.pth, codec.pth)",
+  "license": "CC-BY-NC-ND-4.0",
+  "code": "https://github.com/Project-CETI/wham @ 00a8b787c040db23cd51ac4417481a09ac354985 (vampnet fork; recipe: wham/embedding/models.py VampNetWrapper.vampnet_embed)",
+  "code_commit": "00a8b787c040db23cd51ac4417481a09ac354985",
+  "code_installed_commit": "00a8b787c040db23cd51ac4417481a09ac354985",
+  "code_checkout": "~/models/wham/code",
+  "provenance": "self-supervised (masked acoustic token modelling; VampNet pretrained on music, adapted to animal sounds, fine-tuned on sperm-whale codas)",
+  "sample_rate": 44100,
+  "num_layers": 20,
+  "dim": 1280,
+  "n_codebooks": 4,
+  "tokens_per_second": 57.421875,
+  "default_layer": 11,
+  "authors_layer": "activations[10] (0-based) in the authors' code = key 11 here (output of block 11)",
+  "pooling": "mean over codec tokens (17.4 ms) of each block output; layer 0 = input to block 1; chunks of a long clip averaged weighted by chunk length",
+  "preprocessing": "authors' Interface.preprocess per chunk (mono, -24 LUFS, peak <= 1), codec tokens of the first 4 codebooks (codec run one clip at a time); equal-length groups, no batch padding; clips longer than 441600 samples (10.01 s, the training length) are split into chunks of that length (a trailing chunk < 1 s is dropped unless it is the only one), embedded separately and averaged, weighted by chunk length",
+  "chunk_seconds": 10.013605442176871
+ },
+ "clips": [
+  {
+   "name": "dswp/1.wav",
+   "native_rate": 44100,
+   "seconds": 2.19
+  },
+  {
+   "name": "dswp/188.wav",
+   "native_rate": 44100,
+   "seconds": 1.839
+  },
+  {
+   "name": "dswp/375.wav",
+   "native_rate": 44100,
+   "seconds": 1.504
+  },
+  {
+   "name": "dswp/562.wav",
+   "native_rate": 48000,
+   "seconds": 2.339
+  },
+  {
+   "name": "dswp/749.wav",
+   "native_rate": 48000,
+   "seconds": 1.428
+  },
+  {
+   "name": "dswp/936.wav",
+   "native_rate": 48000,
+   "seconds": 1.899
+  },
+  {
+   "name": "dswp/1123.wav",
+   "native_rate": 48000,
+   "seconds": 1.325
+  },
+  {
+   "name": "dswp/1310.wav",
+   "native_rate": 120000,
+   "seconds": 1.889
+  },
+  {
+   "name": "dog_1/0_chihuahua_M_dog_1.wav",
+   "native_rate": 16000,
+   "seconds": 0.96
+  },
+  {
+   "name": "dog_1/100_chihuahua_M_dog_1.wav",
+   "native_rate": 16000,
+   "seconds": 0.128
+  },
+  {
+   "name": "dog_1/101_chihuahua_M_dog_1.wav",
+   "native_rate": 16000,
+   "seconds": 0.704
+  },
+  {
+   "name": "dog_1/102_chihuahua_M_dog_1.wav",
+   "native_rate": 16000,
+   "seconds": 0.832
+  },
+  {
+   "name": "dog_1/10_chihuahua_M_dog_1.wav",
+   "native_rate": 16000,
+   "seconds": 0.576
+  },
+  {
+   "name": "dog_1/11_chihuahua_M_dog_1.wav",
+   "native_rate": 16000,
+   "seconds": 0.832
+  },
+  {
+   "name": "dog_1/12_chihuahua_M_dog_1.wav",
+   "native_rate": 16000,
+   "seconds": 0.832
+  },
+  {
+   "name": "dog_1/13_chihuahua_M_dog_1.wav",
+   "native_rate": 16000,
+   "seconds": 1.344
+  }
+ ],
+ "recipe": {
+  "what": "relative error ||wrapper - authors|| / ||authors|| of the time-mean, same 44.1 kHz input, per clip",
+  "authors_layer_10_vs_key_11": {
+   "max": 0.0,
+   "per_clip": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "all_layers_max": 0.0,
+  "wrong_key_10_vs_authors_layer_10_min": 0.1851576864719391
+ },
+ "from_16k": {
+  "what": "authors: 16 kHz clip -> vampnet_embed (julius 16 -> 44.1 kHz). same_16k_audio: wrapper on that 16 kHz clip resampled with soxr. native_rate_audio: wrapper on the clip resampled once from its native rate (band above 8 kHz kept when the recording has it)",
+  "rel_err_same_16k_audio_max": 0.23821915686130524,
+  "cos_same_16k_audio_min": 0.9715522527694702,
+  "cos_native_rate_audio_min": 0.5790500640869141,
+  "per_clip": [
+   {
+    "name": "dswp/1.wav",
+    "rel_err_same_16k_audio": 0.04630041494965553,
+    "cos_same_16k_audio": 0.9989280104637146,
+    "cos_native_rate_audio": 0.7637800574302673
+   },
+   {
+    "name": "dswp/188.wav",
+    "rel_err_same_16k_audio": 0.08120834827423096,
+    "cos_same_16k_audio": 0.9968194961547852,
+    "cos_native_rate_audio": 0.7214522361755371
+   },
+   {
+    "name": "dswp/375.wav",
+    "rel_err_same_16k_audio": 0.05904604494571686,
+    "cos_same_16k_audio": 0.9983070492744446,
+    "cos_native_rate_audio": 0.7232305407524109
+   },
+   {
+    "name": "dswp/562.wav",
+    "rel_err_same_16k_audio": 0.05199408158659935,
+    "cos_same_16k_audio": 0.9986665844917297,
+    "cos_native_rate_audio": 0.6588152647018433
+   },
+   {
+    "name": "dswp/749.wav",
+    "rel_err_same_16k_audio": 0.10661633312702179,
+    "cos_same_16k_audio": 0.9943006038665771,
+    "cos_native_rate_audio": 0.5790500640869141
+   },
+   {
+    "name": "dswp/936.wav",
+    "rel_err_same_16k_audio": 0.06993033736944199,
+    "cos_same_16k_audio": 0.9976093769073486,
+    "cos_native_rate_audio": 0.6607966423034668
+   },
+   {
+    "name": "dswp/1123.wav",
+    "rel_err_same_16k_audio": 0.07421673834323883,
+    "cos_same_16k_audio": 0.997242271900177,
+    "cos_native_rate_audio": 0.7624337077140808
+   },
+   {
+    "name": "dswp/1310.wav",
+    "rel_err_same_16k_audio": 0.02183464914560318,
+    "cos_same_16k_audio": 0.9997645020484924,
+    "cos_native_rate_audio": 0.992191731929779
+   },
+   {
+    "name": "dog_1/0_chihuahua_M_dog_1.wav",
+    "rel_err_same_16k_audio": 0.08354984223842621,
+    "cos_same_16k_audio": 0.9966960549354553,
+    "cos_native_rate_audio": 0.9966960549354553
+   },
+   {
+    "name": "dog_1/100_chihuahua_M_dog_1.wav",
+    "rel_err_same_16k_audio": 0.23821915686130524,
+    "cos_same_16k_audio": 0.9715522527694702,
+    "cos_native_rate_audio": 0.9715522527694702
+   },
+   {
+    "name": "dog_1/101_chihuahua_M_dog_1.wav",
+    "rel_err_same_16k_audio": 0.12109923362731934,
+    "cos_same_16k_audio": 0.9926480650901794,
+    "cos_native_rate_audio": 0.9926480650901794
+   },
+   {
+    "name": "dog_1/102_chihuahua_M_dog_1.wav",
+    "rel_err_same_16k_audio": 0.13246051967144012,
+    "cos_same_16k_audio": 0.9919259548187256,
+    "cos_native_rate_audio": 0.9919259548187256
+   },
+   {
+    "name": "dog_1/10_chihuahua_M_dog_1.wav",
+    "rel_err_same_16k_audio": 0.11972038447856903,
+    "cos_same_16k_audio": 0.9928130507469177,
+    "cos_native_rate_audio": 0.9928130507469177
+   },
+   {
+    "name": "dog_1/11_chihuahua_M_dog_1.wav",
+    "rel_err_same_16k_audio": 0.11148219555616379,
+    "cos_same_16k_audio": 0.9938519597053528,
+    "cos_native_rate_audio": 0.9938519597053528
+   },
+   {
+    "name": "dog_1/12_chihuahua_M_dog_1.wav",
+    "rel_err_same_16k_audio": 0.09049638360738754,
+    "cos_same_16k_audio": 0.9959427714347839,
+    "cos_native_rate_audio": 0.9959427714347839
+   },
+   {
+    "name": "dog_1/13_chihuahua_M_dog_1.wav",
+    "rel_err_same_16k_audio": 0.04830212891101837,
+    "cos_same_16k_audio": 0.9988340139389038,
+    "cos_native_rate_audio": 0.9988340139389038
+   }
+  ]
+ },
+ "batching": {
+  "what": "relative error, one embed() call (batches of up to 16 equal-length clips) vs one call per clip",
+  "clips": 48,
+  "max_by_layer": {
+   "0": 0.0,
+   "11": 5.3734052016807254e-06,
+   "20": 4.828538294532336e-06
+  },
+  "median_layer_11": 5.651202457102045e-07
+ },
+ "long_clip": {
+  "seconds": 27.3,
+  "chunks": [
+   10.014,
+   10.014,
+   7.273
+  ],
+  "rel_err_vs_weighted_chunk_mean": {
+   "0": 2.6158771211509046e-08,
+   "11": 4.671615036902335e-08,
+   "20": 8.20897049658597e-08
+  },
+  "cos_layer_11_vs_authors_unchunked": 0.988572895526886,
+  "rel_err_layer_11_vs_authors_unchunked": 0.1554558277130127,
+  "short_tail_dropped_rel_err": 0.0
+ },
+ "edge_cases": {
+  "empty": {
+   "finite": true,
+   "norm_layer_11": 184.73818969726562
+  },
+  "one_sample": {
+   "finite": true,
+   "norm_layer_11": 186.79368591308594
+  },
+  "0.1s_noise": {
+   "finite": true,
+   "norm_layer_11": 763.9442749023438
+  },
+  "1s_silence": {
+   "finite": true,
+   "norm_layer_11": 200.58029174804688
+  },
+  "0.1s_clip": {
+   "finite": true,
+   "norm_layer_11": 203.3339080810547
+  }
+ },
+ "timing": {
+  "1s": [
+   {
+    "clips": 256,
+    "batch": "default",
+    "clips_per_s": 49.57,
+    "audio_s_per_s": 49.6,
+    "peak_alloc_gb": 2.15,
+    "peak_reserved_gb": 4.46
+   },
+   {
+    "clips": 256,
+    "batch": 1,
+    "clips_per_s": 18.13,
+    "audio_s_per_s": 18.1,
+    "peak_alloc_gb": 2.01,
+    "peak_reserved_gb": 4.46
+   },
+   {
+    "clips": 256,
+    "batch": 16,
+    "clips_per_s": 49.61,
+    "audio_s_per_s": 49.6,
+    "peak_alloc_gb": 2.15,
+    "peak_reserved_gb": 4.46
+   },
+   {
+    "clips": 256,
+    "batch": 64,
+    "clips_per_s": 51.49,
+    "audio_s_per_s": 51.5,
+    "peak_alloc_gb": 2.73,
+    "peak_reserved_gb": 4.81
+   }
+  ],
+  "5s": [
+   {
+    "clips": 64,
+    "batch": "default",
+    "clips_per_s": 10.25,
+    "audio_s_per_s": 51.3,
+    "peak_alloc_gb": 2.45,
+    "peak_reserved_gb": 4.81
+   },
+   {
+    "clips": 64,
+    "batch": 1,
+    "clips_per_s": 8.3,
+    "audio_s_per_s": 41.5,
+    "peak_alloc_gb": 2.22,
+    "peak_reserved_gb": 4.81
+   },
+   {
+    "clips": 64,
+    "batch": 16,
+    "clips_per_s": 9.78,
+    "audio_s_per_s": 48.9,
+    "peak_alloc_gb": 2.93,
+    "peak_reserved_gb": 5.25
+   }
+  ],
+  "10s": [
+   {
+    "clips": 48,
+    "batch": "default",
+    "clips_per_s": 4.68,
+    "audio_s_per_s": 46.8,
+    "peak_alloc_gb": 2.5,
+    "peak_reserved_gb": 5.25
+   },
+   {
+    "clips": 48,
+    "batch": 1,
+    "clips_per_s": 4.54,
+    "audio_s_per_s": 45.4,
+    "peak_alloc_gb": 2.49,
+    "peak_reserved_gb": 5.25
+   },
+   {
+    "clips": 48,
+    "batch": 16,
+    "clips_per_s": 4.68,
+    "audio_s_per_s": 46.8,
+    "peak_alloc_gb": 3.91,
+    "peak_reserved_gb": 6.52
+   }
+  ],
+  "120s": [
+   {
+    "clips": 4,
+    "batch": "default",
+    "clips_per_s": 0.39,
+    "audio_s_per_s": 47.1,
+    "peak_alloc_gb": 2.5,
+    "peak_reserved_gb": 6.52
+   }
+  ],
+  "dswp_whole_as_is": [
+   {
+    "clips": 200,
+    "batch": "default",
+    "clips_per_s": 15.94,
+    "audio_s_per_s": 25.4,
+    "peak_alloc_gb": 2.09,
+    "peak_reserved_gb": 6.53
+   }
+  ],
+  "default_limits": {
+   "max_batch": 16,
+   "max_tokens": 2400
+  }
+ }
+}

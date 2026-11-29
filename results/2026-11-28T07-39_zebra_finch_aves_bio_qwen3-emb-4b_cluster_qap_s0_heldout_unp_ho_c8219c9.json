@@ -1,0 +1,222 @@
+{
+  "run_id": "2026-11-28T07-39_zebra_finch_aves_bio_qwen3-emb-4b_cluster_qap_s0_heldout_unp_ho_c8219c9",
+  "dataset": "zebra_finch",
+  "audio_encoder": "aves_bio",
+  "audio_variant": "resample",
+  "layer": 3,
+  "text_encoder": "qwen3-emb-4b",
+  "text_set": "descriptions_v1",
+  "text_reduce": "class_mean",
+  "method": "cluster_qap",
+  "seed": 0,
+  "params": {
+    "remove_top_y": 1,
+    "m": 3,
+    "solver": "ls",
+    "n_kmeans_init": 5
+  },
+  "split": "heldout",
+  "tag": "unp_ho",
+  "oracle": false,
+  "oracle_level": null,
+  "anchor_classes": [],
+  "n_anchor_classes": 0,
+  "anchors_per_class": null,
+  "n_fit_clips": 2703,
+  "n_eval_clips": 681,
+  "n_texts": 73,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 768,
+    "d_y": 2560,
+    "pca_dim": null,
+    "remove_top_y": 1,
+    "num_clusters": 33,
+    "m": 3,
+    "n_kmeans_init": 5,
+    "solver": "ls",
+    "consensus": "mean",
+    "matching": [
+      {
+        "solver": "ls",
+        "best_start": "restart5",
+        "classes_used": 9,
+        "cka": 0.8590874981802579
+      },
+      {
+        "solver": "ls",
+        "best_start": "restart7",
+        "classes_used": 10,
+        "cka": 0.8554561844847963
+      },
+      {
+        "solver": "ls",
+        "best_start": "merge",
+        "classes_used": 9,
+        "cka": 0.8541531075184943
+      },
+      {
+        "solver": "ls",
+        "best_start": "restart6",
+        "classes_used": 10,
+        "cka": 0.8566013918578914
+      },
+      {
+        "solver": "ls",
+        "best_start": "merge",
+        "classes_used": 9,
+        "cka": 0.841813698066814
+      }
+    ],
+    "kmeans_agreement": 0.5687014428412874,
+    "unsup": {
+      "mean_nn": 0.3978973951745038,
+      "mutual_knn": 0.9753424657534246,
+      "ot_cost": 0.6607021759159962,
+      "gw_cost": 0.07571083235032061,
+      "group_entropy": 0.9338384406786525
+    },
+    "pseudo_label_acc": 0.10210876803551609,
+    "pseudo_label_coverage": 1.0
+  },
+  "metrics": {
+    "call_type": {
+      "acc": 0.07488986784140969,
+      "acc_top3": 0.33186490455212925,
+      "acc_mean": 0.0763582966226138,
+      "acc_mean_top3": 0.2657856093979442,
+      "acc_csls": 0.07488986784140969,
+      "acc_balanced": 0.07195301027900147,
+      "cluster_acc": 0.09838472834067548,
+      "chance": 0.09090909090909091,
+      "chance_top3": 0.2727272727272727,
+      "majority": 0.17914831130690162,
+      "n_clips": 681,
+      "n_clips_unscored": 0,
+      "n_classes": 11,
+      "n_texts": 73,
+      "n_null": 50,
+      "cluster_oracle_acc": 0.5110132158590308,
+      "p_value": 0.6470588235294118,
+      "p_shuffled_acc": 0.6666666666666666,
+      "p_acc_top3": 0.23529411764705882,
+      "p_shuffled_acc_top3": 0.23529411764705882,
+      "p_acc_mean": 0.49019607843137253,
+      "p_shuffled_acc_mean": 0.6274509803921569,
+      "p_acc_mean_top3": 0.49019607843137253,
+      "p_shuffled_acc_mean_top3": 0.6274509803921569,
+      "p_acc_csls": 0.6666666666666666,
+      "p_shuffled_acc_csls": 0.5882352941176471,
+      "p_acc_balanced": 0.6274509803921569,
+      "p_shuffled_acc_balanced": 0.6274509803921569,
+      "p_cluster_acc": 0.29411764705882354,
+      "p_shuffled_cluster_acc": 0.47058823529411764,
+      "per_class_acc": {
+        "Ag": 0.05263157894736842,
+        "Be": 0.0,
+        "DC": 0.0,
+        "Di": 0.3333333333333333,
+        "LT": 0.0,
+        "Ne": 0.05785123966942149,
+        "So": 0.0,
+        "Te": 0.25833333333333336,
+        "Th": 0.14285714285714285,
+        "Tu": 0.02,
+        "Wh": 0.0
+      },
+      "gate": false
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "call_type": {
+        "acc": {
+          "mean": 0.09174743024963287,
+          "std": 0.0399188414220517,
+          "q95": 0.16336270190895735
+        },
+        "acc_top3": {
+          "mean": 0.2772687224669603,
+          "std": 0.07084750544968771,
+          "q95": 0.3907488986784141
+        },
+        "acc_mean": {
+          "mean": 0.08205580029368574,
+          "std": 0.03898908212280621,
+          "q95": 0.16541850220264315
+        },
+        "acc_mean_top3": {
+          "mean": 0.2606461086637298,
+          "std": 0.0780813444984444,
+          "q95": 0.39515418502202637
+        },
+        "acc_csls": {
+          "mean": 0.09083700440528633,
+          "std": 0.03588620030706088,
+          "q95": 0.15535976505139495
+        },
+        "acc_balanced": {
+          "mean": 0.08684287812041117,
+          "std": 0.03436626593166752,
+          "q95": 0.14632892804698971
+        },
+        "cluster_acc": {
+          "mean": 0.07958883994126285,
+          "std": 0.054866599037674935,
+          "q95": 0.18458149779735677
+        }
+      }
+    },
+    "shuffled_text": {
+      "call_type": {
+        "acc": {
+          "mean": 0.09324522760646108,
+          "std": 0.03797102428297892,
+          "q95": 0.15264317180616738
+        },
+        "acc_top3": {
+          "mean": 0.2854038179148311,
+          "std": 0.06798223269670484,
+          "q95": 0.3990455212922172
+        },
+        "acc_mean": {
+          "mean": 0.10085168869309839,
+          "std": 0.060215922610077736,
+          "q95": 0.2062408223201174
+        },
+        "acc_mean_top3": {
+          "mean": 0.28455212922173273,
+          "std": 0.09237772837979333,
+          "q95": 0.4254772393538913
+        },
+        "acc_csls": {
+          "mean": 0.09265785609397943,
+          "std": 0.038447324270764076,
+          "q95": 0.15565345080763582
+        },
+        "acc_balanced": {
+          "mean": 0.08684287812041115,
+          "std": 0.03952339283196853,
+          "q95": 0.16681350954478702
+        },
+        "cluster_acc": {
+          "mean": 0.0985022026431718,
+          "std": 0.06590012583633978,
+          "q95": 0.21453744493392068
+        }
+      }
+    }
+  },
+  "seconds": 177.0,
+  "seconds_fit": 133.94,
+  "per_clip": "per_clip/2026-11-28T07-39_zebra_finch_aves_bio_qwen3-emb-4b_cluster_qap_s0_heldout_unp_ho_c8219c9.parquet",
+  "mapped": "per_clip/2026-11-28T07-39_zebra_finch_aves_bio_qwen3-emb-4b_cluster_qap_s0_heldout_unp_ho_c8219c9_mapped.npz",
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "call_type": false
+    }
+  }
+}

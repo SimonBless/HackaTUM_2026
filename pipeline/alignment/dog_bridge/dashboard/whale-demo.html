@@ -1,0 +1,197 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whale translator</title>
+<style>
+  /* Demo view of the whale preview (data: pipeline/alignment/scripts/whale_preview.py, the same files as /whale):
+     player, the five nearest words, the full translation. Everything else lives on /whale. */
+  :root { --bg:#060b14; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.10); --ink:#eef4fb; --muted:#8fa3bb;
+          --accent:#39d5c8; --accent2:#5b8cff; --font:system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; color:var(--ink); font:15px/1.5 var(--font);
+         background:radial-gradient(1200px 700px at 12% -10%, #12305a 0%, transparent 60%), radial-gradient(900px 600px at 100% 0%, #0b3f47 0%, transparent 55%), var(--bg); }
+  main { max-width:1280px; margin:0 auto; padding:22px max(18px, env(safe-area-inset-right, 0px)) 48px max(18px, env(safe-area-inset-left, 0px)); display:flex; flex-direction:column; gap:18px; }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  h1 { margin:0 auto 0 0; font:700 22px/1.2 var(--font); letter-spacing:-.01em; }
+  h1 span { background:linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); min-width:0; }
+  select { appearance:none; font:500 14px/1.2 var(--font); color:var(--ink); background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238fa3bb' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+           border:1px solid var(--line); border-radius:10px; padding:9px 32px 9px 12px; max-width:100%; cursor:pointer; text-transform:none; letter-spacing:0; }
+  select:hover { border-color:rgba(255,255,255,.22); } select:focus-visible, button:focus-visible, .toggle input:focus-visible + i { outline:2px solid var(--accent); outline-offset:2px; }
+  select option, select optgroup { background:#101a2a; color:var(--ink); }
+  #src { min-width:min(360px, 100%); } #map { max-width:340px; }
+  .toggle { flex-direction:row; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:14px; color:var(--ink); padding:8px 0; cursor:pointer; }
+  .toggle input { position:absolute; opacity:0; } .toggle i { width:36px; height:20px; border-radius:20px; background:rgba(255,255,255,.16); position:relative; transition:background .15s; }
+  .toggle i::after { content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s; }
+  .toggle input:checked + i { background:var(--accent); } .toggle input:checked + i::after { transform:translateX(16px); }
+  .stage { display:grid; grid-template-columns:minmax(0, max-content) minmax(300px, 1fr); gap:18px; align-items:start; }
+  @media (max-width:900px) { .stage { grid-template-columns:minmax(0, 1fr); } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; backdrop-filter:blur(10px); }
+  .vwrap { position:relative; width:fit-content; max-width:100%; line-height:0; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+  .vwrap video { display:block; max-width:100%; max-height:70vh; background:#000; }
+  .cap { position:absolute; left:50%; bottom:64px; transform:translateX(-50%); max-width:92%; text-align:center; pointer-events:none;
+         font:700 clamp(22px, 3.6vw, 40px)/1.15 var(--font); color:#fff; padding:6px 18px; border-radius:12px; background:rgba(4,10,20,.62); backdrop-filter:blur(6px); overflow-wrap:anywhere; }
+  .cap:empty { display:none; }
+  .astage { width:860px; display:flex; flex-direction:column; line-height:1.5; background:#0b0a22; }
+  .astage audio { display:block; width:100%; }
+  .spec { position:relative; height:280px; overflow:hidden; cursor:pointer; }
+  .spec img { position:absolute; top:0; left:50%; height:100%; max-width:none; will-change:transform; }
+  .spec .ph { position:absolute; top:0; bottom:0; left:50%; width:2px; margin-left:-1px; background:#fff; pointer-events:none; }
+  .spec .wbox { position:absolute; top:8px; bottom:8px; border:2px solid rgba(255,255,255,.8); border-radius:8px; background:rgba(255,255,255,.07); pointer-events:none; }
+  .spec .cap { bottom:auto; top:50%; transform:translate(-50%, -50%); }
+  .top { padding:6px 0; overflow:hidden; }
+  .row { display:grid; grid-template-columns:22px minmax(0, 1fr) auto; gap:6px 12px; align-items:baseline; padding:12px 18px; }
+  .row + .row { border-top:1px solid var(--line); }
+  .row .n { color:var(--muted); font-variant-numeric:tabular-nums; font-size:13px; }
+  .row .w { font:600 20px/1.2 var(--font); overflow-wrap:break-word; min-width:0; }
+  .row .s { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+  .row .b { grid-column:2 / 4; height:5px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .row .b i { display:block; height:100%; border-radius:3px; background:linear-gradient(90deg, var(--accent), var(--accent2)); transition:width .12s; }
+  .row:first-child .w { font-size:30px; } .row.on .w { color:var(--accent); }
+  .empty { padding:18px; color:var(--muted); }
+  .sentence { padding:16px 20px; font:500 19px/1.9 var(--font); max-height:230px; overflow-y:auto; }
+  .sentence button { all:unset; cursor:pointer; padding:1px 7px; border-radius:8px; color:var(--muted); transition:color .12s, background .12s; }
+  .sentence button:hover { color:var(--ink); background:rgba(255,255,255,.08); }
+  .sentence button.past { color:var(--ink); } .sentence button.cur { color:#04121a; background:var(--accent); }
+</style>
+<main>
+  <header>
+    <h1><span>Whale</span> translator</h1>
+    <div class="bar">
+      <label>Recording <select id="src"></select></label>
+      <label>Transformation <select id="map"></select></label>
+      <label>Vocabulary <select id="vocab"></select></label>
+      <label>Window <select id="win"></select></label>
+      <label>Stride <select id="stride"></select></label>
+      <label class="toggle"><input type="checkbox" id="clean" checked><i></i>Clean up</label>
+    </div>
+  </header>
+  <div class="stage">
+    <div id="player"></div>
+    <div class="card top" id="top"><p class="empty">–</p></div>
+  </div>
+  <div class="card sentence" id="sentence"></div>
+</main>
+<script>
+// Playback of results computed in advance by whale_preview.py (see /whale for the full dashboard and explanations).
+// The cleaning rules are the same as on /whale: drop quiet windows and the least confident tenth, replace one odd
+// word between two equal neighbours when windows overlap by at least half, merge repeats.
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get = u => fetch(u, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); });
+const VOCABS = [20, 50, 100, 200].map(n => ["handmade/basic_communication_v1/" + n, n + " words"]).concat([["handmade/basic_communication_v2/500", "500 words"]]);
+// the whale-world list (v3) shares its first 50 words with the general list, so only its larger sizes are separate lists
+const WHALE = [100, 200, 500].map(n => ["handmade/basic_communication_v3/" + n, n + " words"]);
+const P = {src: null, map: null, segs: [], wins: null, time: () => 0, seek: () => {}};
+
+function setPlayer(s) {
+  cancelAnimationFrame(P.raf); P.stage = null;
+  const start = el => { ["seeked", "pause", "loadedmetadata"].forEach(e => el.addEventListener(e, () => { P.cur = undefined; tick(); }));
+    const loop = () => { tick(); P.raf = requestAnimationFrame(loop); }; P.raf = requestAnimationFrame(loop); };
+  if (s.video) {
+    $("player").innerHTML = `<div class="vwrap"><video id="media" controls playsinline preload="auto" src="${esc(s.video)}"></video><div class="cap" id="cap"></div></div>`;
+    const v = $("media");
+    P.time = () => v.currentTime; P.seek = t => { v.currentTime = t; v.play(); };
+    start(v);
+  } else if (s.audio) {
+    const pxs = s.spec_px_per_s || 80;
+    $("player").innerHTML = `<div class="vwrap astage"><div class="spec" id="spec">` + (s.spectrogram ? `<img id="specimg" src="${esc(s.spectrogram)}" alt="" style="width:${(s.duration * pxs).toFixed(0)}px">` : "") +
+      `<div class="wbox" id="wbox" hidden></div><span class="ph"></span><div class="cap" id="cap"></div></div><audio id="media" controls preload="auto" src="${esc(s.audio)}"></audio></div>`;
+    const au = $("media");
+    P.time = () => au.currentTime; P.seek = t => { au.currentTime = Math.max(0, Math.min(s.duration, t)); au.play(); };
+    P.stage = t => { const img = $("specimg"), box = $("wbox"), x = P.wins && P.wins[P.curWin];
+      if (img) img.style.transform = `translateX(${(-t * pxs).toFixed(1)}px)`;
+      box.hidden = !x;
+      if (x) { box.style.left = `calc(50% + ${((x.i * s.hop - t) * pxs).toFixed(1)}px)`; box.style.width = `${(P.W * pxs).toFixed(1)}px`; } };
+    $("spec").addEventListener("click", e => { const r = e.currentTarget.getBoundingClientRect(); P.seek(P.time() + (e.clientX - r.left - r.width / 2) / pxs); });
+    start(au);
+  } else { $("player").innerHTML = `<p class="empty card">This recording has no playable file.</p>`; P.time = () => 0; P.seek = () => {}; }
+}
+function quantile(xs, q) { const s = xs.slice().sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(q * s.length))] : 0; }
+function translate() {
+  const s = P.src, md = P.map;
+  if (!s || !md) return;
+  const w = $("win").value, W = Number(w), stride = Number($("stride").value === "w" ? w : $("stride").value), step = Math.max(1, Math.round(stride / s.hop));
+  const v = md.vocabs.find(x => x.id === $("vocab").value) || md.vocabs.find(x => x.id === VOCABS[2][0]), win = md.windows[w], k = win.k || 1;
+  const pred = win.pred[v.id], sim = win.sim[v.id], rms = s.rms_db[w], clean = $("clean").checked;
+  const shift = (W - Math.min(stride, W)) / 2;   // a word is shown around the middle of its window
+  let seq = [];
+  for (let i = 0; i < pred.length / k; i += step) seq.push({i, t0: i * s.hop + shift, end: i * s.hop + shift + Math.min(stride, W), word: v.words[pred[i * k]], sim: sim[i * k] / 1000, rms: rms[i]});
+  Object.assign(P, {wins: seq.slice(), k, v, pred, sim, W, shift, every: step * s.hop, curWin: undefined, cur: undefined});
+  if (clean) {
+    const loud = Math.max(...seq.map(x => x.rms));
+    const a = seq.filter(x => x.rms > loud - 35), thr = quantile(a.map(x => x.sim), 0.1), b = a.filter(x => x.sim >= thr);
+    if (stride <= W / 2) for (let i = 1; i < b.length - 1; i++)
+      if (b[i].word !== b[i - 1].word && b[i - 1].word === b[i + 1].word && b[i + 1].t0 - b[i - 1].t0 <= 2.5 * stride) b[i].word = b[i - 1].word;
+    seq = b;
+  }
+  const segs = [];
+  for (const x of seq) { const last = segs[segs.length - 1];
+    if (clean && last && last.word === x.word && x.t0 - last.lastT0 <= Math.max(W, 3 * stride) + 1e-9) last.lastT0 = x.t0;
+    else segs.push({word: x.word, t0: x.t0, lastT0: x.t0}); }
+  segs.forEach(g => g.end = g.lastT0 + Math.min(stride, W));
+  P.segs = segs;
+  $("sentence").innerHTML = segs.map((g, i) => `<button data-i="${i}">${esc(g.word)}</button>`).join(" ") || `<span class="empty">–</span>`;
+  $("sentence").querySelectorAll("button").forEach(b => b.addEventListener("click", () => P.segs[+b.dataset.i] && P.seek(P.segs[+b.dataset.i].t0)));
+  tick();
+}
+function tick() {
+  if (!P.src || !P.wins) return;
+  const t = P.time(), i = P.segs.findIndex(g => t >= g.t0 && t < g.end);
+  let j = Math.floor((t - P.shift) / P.every + 1e-9);
+  if (!(j >= 0 && j < P.wins.length && t >= P.wins[j].t0 && t < P.wins[j].end)) j = -1;
+  const moved = j !== P.curWin;
+  P.curWin = j;
+  if (P.stage) P.stage(t);
+  if (i === P.cur && !moved) return;
+  topFive(j, i >= 0 ? P.segs[i].word : null);
+  if (i === P.cur) return;
+  P.cur = i;
+  if ($("cap")) $("cap").textContent = i >= 0 ? P.segs[i].word : "";
+  const last = i >= 0 ? i : P.segs.findLastIndex(g => g.t0 <= t);
+  const box = $("sentence");
+  box.querySelectorAll("button").forEach((b, n) => { b.classList.toggle("cur", n === i); b.classList.toggle("past", n < last || (n === last && i < 0)); });
+  const cur = box.querySelector(".cur");
+  if (cur) { const r = cur.getBoundingClientRect(), bx = box.getBoundingClientRect(); if (r.top < bx.top || r.bottom > bx.bottom) box.scrollTop += r.top - bx.top - bx.height / 3; }
+}
+function topFive(j, shown) {
+  const x = P.wins && P.wins[j];
+  if (!x) { $("top").innerHTML = `<p class="empty">–</p>`; return; }
+  const rows = [];
+  for (let r = 0; r < P.k; r++) rows.push({word: P.v.words[P.pred[x.i * P.k + r]], sim: P.sim[x.i * P.k + r] / 1000});
+  const top = Math.max(rows[0].sim, 1e-6);
+  $("top").innerHTML = rows.map((r, n) => `<div class="row ${r.word === shown ? "on" : ""}"><span class="n">${n + 1}</span><span class="w">${esc(r.word)}</span><span class="s">${r.sim.toFixed(2)}</span><span class="b"><i style="width:${Math.max(0, 100 * r.sim / top).toFixed(1)}%"></i></span></div>`).join("");
+}
+function loadMap() {
+  const sid = P.src.id, key = $("map").value;
+  return get(`whale/${sid}/map_${key}.json`).then(md => { if (P.src.id !== sid || $("map").value !== key) return; P.map = md; translate(); });
+}
+function loadSource(id) {
+  P.map = null; P.segs = []; P.wins = null; P.cur = undefined;
+  return get(`whale/${id}/index.json`).then(s => {
+    if ($("src").value !== id) return;
+    P.src = s;
+    const old = $("map").value, kinds = [["linear", "Linear"], ["non-linear", "Non-linear"], ["retrained", "Strongest map, other seeds"], ["unpaired", "Unsupervised"], ["reference", "Reference"]];
+    $("map").innerHTML = kinds.map(([k, lab]) => { const ms = s.maps.filter(x => x.kind === k); return ms.length ? `<optgroup label="${lab}">${ms.map(x => `<option value="${esc(x.key)}">${esc(x.kind === "retrained" ? "Seed " + x.key.split("_s").pop() : x.title)}${x.top1 != null ? " · " + (100 * x.top1).toFixed(1) + " %" : ""}</option>`).join("")}</optgroup>` : ""; }).join("");
+    $("map").value = s.maps.some(x => x.key === old) ? old : s.maps.some(x => x.key === "res_nce_only") ? "res_nce_only" : s.maps[0].key;
+    if (!$("win").options.length) { $("win").innerHTML = s.sizes.map(x => `<option value="${x}">${x} s</option>`).join(""); $("win").value = "2"; }
+    setPlayer(s);
+    return loadMap();
+  });
+}
+$("vocab").innerHTML = [["General", VOCABS], ["Whale world", WHALE]].map(([g, vs]) => `<optgroup label="${g}">${vs.map(([id, lab]) => `<option value="${id}">${lab}</option>`).join("")}</optgroup>`).join(""); $("vocab").value = VOCABS[2][0];
+$("stride").innerHTML = [0.25, 0.5, 1, 2].map(x => `<option value="${x}">${x} s</option>`).join("") + `<option value="w">= window</option>`; $("stride").value = "0.5";
+$("map").addEventListener("change", loadMap);
+["vocab", "win", "stride", "clean"].forEach(id => $(id).addEventListener("change", translate));
+$("src").addEventListener("change", () => { const u = new URL(location.href); u.searchParams.set("rec", $("src").value); history.replaceState(null, "", u); loadSource($("src").value); });
+get("whale/sources.json").then(list => {
+  const order = ["video", "audio"];
+  list = list.filter(x => order.includes(x.kind)).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || (a.id === "HS9OIBifQVw" ? -1 : b.id === "HS9OIBifQVw" ? 1 : a.duration - b.duration));
+  const opt = x => `<option value="${esc(x.id)}">${esc(x.title.length > 52 ? x.title.slice(0, 50) + "…" : x.title)}</option>`;
+  $("src").innerHTML = [["video", "Video"], ["audio", "Audio"]].map(([k, lab]) => `<optgroup label="${lab}">${list.filter(x => x.kind === k).map(opt).join("")}</optgroup>`).join("");
+  const want = new URLSearchParams(location.search).get("rec");
+  $("src").value = list.some(x => x.id === want) ? want : list[0].id;
+  return loadSource($("src").value);
+}).catch(e => { $("sentence").textContent = String(e); });
+</script>

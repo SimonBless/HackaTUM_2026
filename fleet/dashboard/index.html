@@ -1,0 +1,226 @@
+<title>Fleet progress</title>
+<style>
+  /* Layout: what blocks the plan -> plan grid (audio rows x text columns, four step segments per run)
+     -> what has to be computed once -> every run in detail. Scanned, not read: state is carried by form. */
+  :root {
+    --bg:#f4f6f6; --surface:#ffffff; --ink:#172024; --muted:#5d6b70; --line:#dbe1e2; --accent:#0d6b73;
+    --done:#18794e; --done-bg:#dff3e8; --running:#1d5fd1; --running-bg:#e1ebfd; --todo:#9a5b00; --todo-bg:#fdeed2;
+    --waiting:#6b777b; --waiting-bg:#e7ebec; --blocked:#b3261e; --blocked-bg:#fbe3e1;
+    --display:system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif; --text:system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#0e1416; --surface:#161e21; --ink:#e4eaeb; --muted:#94a3a7; --line:#28343a; --accent:#56c2c9;
+    --done:#5bd197; --done-bg:#12372a; --running:#7fb0ff; --running-bg:#162c52; --todo:#f0b354; --todo-bg:#40300f;
+    --waiting:#93a0a4; --waiting-bg:#242e32; --blocked:#ff8c82; --blocked-bg:#4a1c19; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg:#0e1416; --surface:#161e21; --ink:#e4eaeb; --muted:#94a3a7; --line:#28343a; --accent:#56c2c9;
+    --done:#5bd197; --done-bg:#12372a; --running:#7fb0ff; --running-bg:#162c52; --todo:#f0b354; --todo-bg:#40300f;
+    --waiting:#93a0a4; --waiting-bg:#242e32; --blocked:#ff8c82; --blocked-bg:#4a1c19; color-scheme: dark }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 var(--text); }
+  main { max-width:1240px; margin:0 auto; padding-block:24px 56px;
+         padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+         display:flex; flex-direction:column; gap:28px; }
+  h1 { font:600 24px/1.2 var(--display); margin:0; text-wrap:balance; }
+  h2 { font:600 16px/1.3 var(--display); margin:0 0 4px; text-wrap:balance; }
+  p { margin:0; } .lead { color:var(--muted); max-width:78ch; }
+  .mono { font-family:var(--mono); font-size:12.5px; overflow-wrap:anywhere; } .muted { color:var(--muted); }
+  .num { font-variant-numeric:tabular-nums; }
+  section { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .pill { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .s-done { color:var(--done); background:var(--done-bg); } .s-running { color:var(--running); background:var(--running-bg); }
+  .s-todo { color:var(--todo); background:var(--todo-bg); } .s-waiting { color:var(--waiting); background:var(--waiting-bg); }
+  .s-blocked { color:var(--blocked); background:var(--blocked-bg); }
+  .f-done { background:var(--done); } .f-running { background:var(--running); } .f-todo { background:var(--todo); }
+  .f-waiting { background:var(--line); } .f-blocked { background:var(--blocked); }
+  .summary { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; }
+  .summary b { font:600 20px/1 var(--display); font-variant-numeric:tabular-nums; margin-right:5px; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--muted); font-size:12.5px; align-items:center; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+  .causes { display:grid; grid-template-columns:auto minmax(0,1fr); }
+  .causes > div { padding:10px 14px; border-top:1px solid var(--line); min-width:0; }
+  .causes > div:nth-child(-n+2) { border-top:0; }
+  .causes .n { font:600 18px/1.3 var(--display); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  .causes .n small { display:block; font:400 11.5px/1.2 var(--text); color:var(--muted); }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-top:1px solid var(--line); }
+  thead th { border-top:0; font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+  thead tr.grp th { text-transform:uppercase; letter-spacing:.06em; font-size:11px; padding-bottom:0; }
+  th.row { font-weight:500; min-width:190px; } th.row small { display:block; color:var(--muted); font-weight:400; }
+  .cell { display:flex; flex-direction:column; gap:5px; min-width:118px; background:none; border:0; padding:2px; margin:-2px;
+          color:inherit; font:inherit; text-align:left; cursor:pointer; border-radius:6px; width:100%; }
+  .cell:hover { background:var(--bg); } .cell:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .track { display:grid; grid-template-columns:repeat(4, 1fr); gap:3px; }
+  .track i { height:8px; border-radius:2px; }
+  .cell .why { font-size:12px; color:var(--muted); line-height:1.3; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+  details.run { border-top:1px solid var(--line); } details.run:first-child { border-top:0; }
+  details.run > summary { display:grid; grid-template-columns:minmax(0,1fr) 120px auto; gap:6px 14px; align-items:center;
+                          padding:9px 14px; cursor:pointer; list-style:none; }
+  details.run > summary::-webkit-details-marker { display:none; }
+  details.run[open] > summary { background:var(--bg); }
+  .body { padding:6px 14px 16px; display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .steps { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+  .step { border:1px solid var(--line); border-radius:6px; padding:8px 10px; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .step .t { font-size:12px; color:var(--muted); } .step .d { font-size:12.5px; color:var(--muted); overflow-wrap:anywhere; }
+  ul { margin:0; padding-left:18px; }
+  @media (max-width:760px) { .steps { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    details.run > summary { grid-template-columns:minmax(0,1fr) auto; } details.run > summary .track { display:none; } }
+</style>
+<main>
+  <section>
+    <nav style="font-size:13px"><a href="bridge" style="color:var(--accent)">Bridge experiments: audio model → CLAP → words →</a></nav>
+    <h1>Fleet progress</h1>
+    <p class="lead" id="meta">Loading the snapshot…</p>
+    <div class="summary" id="summary"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section id="causes-sec" hidden>
+    <h2>What stands between the plan and a result</h2>
+    <p class="lead">Each line is one cause, with the number of runs it holds up. Resolving a line unblocks all of them at once.</p>
+    <div class="panel causes" id="causes"></div>
+  </section>
+  <section>
+    <h2>The plan: one cell is one pipeline run</h2>
+    <p class="lead">Rows are the training audio, columns the bag of words and the text model it is embedded with. The four segments of a cell are the run's steps in order; the line below names the first step that is not done. Select a cell to open the run.</p>
+    <div class="panel scroll" id="grid"></div>
+  </section>
+  <section>
+    <h2>What has to be computed, once for all runs</h2>
+    <p class="lead">Runs share embeddings. An entry that several runs need is made one time and then found in the store by the others.</p>
+    <div class="panel scroll" id="work"></div>
+  </section>
+  <section>
+    <h2>Every run</h2>
+    <div class="panel" id="runs"></div>
+  </section>
+</main>
+<script>
+// Data: served by the dashboard app as fleet.json (re-read every 2 minutes); the copy `fleet publish` inlines
+// below is the fallback, so the page also opens straight from the folder (file://). No external resources.
+window.FLEET = /*__FLEET_JSON__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pill = (s, text) => `<span class="pill s-${esc(s)}">${esc(text ?? s)}</span>`;
+const f3 = x => x == null ? "–" : Number(x).toFixed(3);
+const STATES = [["done", "in the store"], ["running", "a job is queued or running"], ["todo", "the agent can act now"],
+                ["waiting", "needs an earlier step"], ["blocked", "needs a person"]];
+function ago(iso) {
+  const m = (Date.now() - new Date(iso).getTime()) / 60000;
+  return !isFinite(m) ? "?" : m < 90 ? Math.round(m) + " min ago" : m < 2880 ? (m / 60).toFixed(1) + " h ago" : Math.round(m / 1440) + " days ago";
+}
+const track = r => `<span class="track">${r.steps.map(s => `<i class="f-${esc(s.state)}" title="${esc(s.title + ": " + s.state)}"></i>`).join("")}</span>`;
+function firstOpen(r) {
+  const s = r.steps.find(x => x.state !== "done");
+  return s ? {step: s, text: `${s.title.replace(/^(\d) .*/, "step $1")} ${s.state}`} : null;
+}
+function short(detail) {  // one short reason for a grid cell
+  const d = detail || "";
+  if (/no bag of words/.test(d)) return "no bag of words";
+  if (/not in the text stage/.test(d)) return "text encoder missing";
+  if (/read-only/.test(d)) return "text store read-only";
+  if (/too large for one job/.test(d)) return "needs an audio feeder";
+  if (/one GPU job/.test(d)) return "one GPU job";
+  return d.length > 34 ? d.slice(0, 32) + "…" : d;
+}
+function grid(d) {
+  const rowKey = r => r.inputs ? `${r.inputs.audio.datasets.join("+")}|${r.inputs.audio.unit}|${r.inputs.audio.model}` : "?";
+  const colKey = r => r.inputs ? `${r.inputs.text.unit}|${r.inputs.text.model}` : "?";
+  const rows = [...new Set(d.agents.map(rowKey))], cols = [...new Set(d.agents.map(colKey))].sort();
+  const lists = [...new Set(cols.map(c => c.split("|")[0]))];
+  const head1 = `<tr class="grp"><th></th>${lists.map(l => `<th colspan="${cols.filter(c => c.startsWith(l + "|")).length}">bag of words: ${esc(l)}</th>`).join("")}</tr>`;
+  const head2 = `<tr><th>Training audio</th>${cols.map(c => `<th class="mono">${esc(c.split("|")[1])}</th>`).join("")}</tr>`;
+  const body = rows.map(rk => {
+    const [ds, unit, model] = rk.split("|");
+    const cells = cols.map(ck => {
+      const runs = d.agents.filter(r => rowKey(r) === rk && colKey(r) === ck);
+      return `<td>${runs.map(r => {
+        const o = firstOpen(r);
+        const why = o ? `${o.text}${o.step.detail ? ": " + short(o.step.detail) : ""}` : "complete";
+        return `<button class="cell" data-run="${esc(r.run)}" title="${esc(r.run)}">${track(r)}<span class="why">${esc(why)}</span></button>`;
+      }).join("") || `<span class="muted">–</span>`}</td>`;
+    }).join("");
+    return `<tr><th class="row"><span class="mono">${esc(ds)}</span><small>${esc(unit)} recordings · ${esc(model)}</small></th>${cells}</tr>`;
+  }).join("");
+  $("grid").innerHTML = `<table><thead>${head1}${head2}</thead><tbody>${body}</tbody></table>`;
+  $("grid").querySelectorAll(".cell").forEach(b => b.addEventListener("click", () => {
+    const el = document.querySelector(`details.run[data-run="${CSS.escape(b.dataset.run)}"]`);
+    if (el) { el.open = true; el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }
+  }));
+}
+function work(d) {
+  const w = d.work || {audio: [], text: []};
+  const count = xs => STATES.map(([s]) => [s, xs.filter(x => x.state === s).length]).filter(([, n]) => n).map(([s, n]) => `${n} ${s}`).join(", ") || "none";
+  const fits = d.agents.reduce((n, r) => n + (r.steps[2] ? r.steps[2].total : 0), 0);
+  const cells = d.agents.reduce((n, r) => n + (r.steps[3] ? r.steps[3].total : 0), 0);
+  const row = x => `<tr><td class="mono" style="white-space:nowrap">${esc(x.entry)}</td><td>${pill(x.state)}</td><td class="num">${x.runs}</td><td class="muted">${esc(x.detail)}</td></tr>`;
+  $("work").innerHTML = `<table><thead><tr><th>Store entry</th><th>State</th><th>Runs that need it</th><th>How it gets made / what is missing</th></tr></thead><tbody>
+    <tr><th colspan="4">Audio embeddings: ${w.audio.length} entries (${esc(count(w.audio))})</th></tr>${w.audio.map(row).join("")}
+    <tr><th colspan="4">Text embeddings: ${w.text.length} entries (${esc(count(w.text))})</th></tr>${w.text.map(row).join("")}
+    <tr><th colspan="4">Alignments: ${d.agents.length} projections, ${fits} fits (one per seed) · Validation: ${cells} benchmark scores</th></tr>
+  </tbody></table>`;
+}
+function runCard(r) {
+  const ag = r.agent, o = firstOpen(r);
+  const agent = ag ? `agent ${esc(ag.name)}, heard ${esc(ago(ag.heartbeat))}${ag.alive || r.overall === "done" ? "" : " " + pill("blocked", "silent")}` : (r.overall === "done" ? "finished" : "no agent yet");
+  const i = r.inputs;
+  const inputs = r.error ? `<p><b>Config error:</b> ${esc(r.error)}</p>` : i ? `<table><tbody>
+      <tr><th>Training audio</th><td class="mono">${esc(i.audio.datasets.join(" + "))} / ${esc(i.audio.unit)} / ${esc(i.audio.model)} · layer ${esc(i.audio.layer)}</td></tr>
+      <tr><th>Bag of words</th><td class="mono">${esc(i.text.datasets.join(" + "))} / ${esc(i.text.unit)} / ${esc(i.text.model)} · layer ${esc(i.text.layer)}</td></tr>
+      <tr><th>Validation</th><td class="mono">${esc(i.validation.join(", "))}</td></tr></tbody></table>` : "";
+  const steps = r.steps.map(s => `<div class="step"><span class="t">${esc(s.title)}</span>
+      <span><b class="num">${s.done}/${s.total}</b> ${pill(s.state)}</span><span class="d">${esc(s.detail || "")}</span>
+      ${s.next.length ? `<span class="d"><b>Next:</b> ${esc(s.next[0])}</span>` : ""}</div>`).join("");
+  const blockers = r.blockers.map(b => `<p>${pill("blocked", "blocker")} needs ${esc(b.needs || "a person")}: ${esc(b.text)}</p>`).join("");
+  const result = r.result.length ? `<div class="scroll"><table><thead><tr><th>Benchmark</th><th>Mode</th><th>Top-1</th><th>Chance</th><th>Random maps</th><th>Top-5</th><th>Scored</th><th>In fit</th><th>Seeds</th></tr></thead><tbody>` +
+    r.result.map(x => `<tr><td class="mono">${esc(x.benchmark)}</td><td>${esc(x.mode)}</td><td class="num">${f3(x.top1)} ± ${f3(x.top1_std)}</td><td class="num">${f3(x.chance_top1)}</td><td class="num">${f3(x.control_top1)}</td><td class="num">${f3(x.top5)}</td><td class="num">${esc(x.n_scored)}</td><td class="num">${x.in_fit_share == null ? "–" : Math.round(100 * x.in_fit_share) + " %"}</td><td class="num">${esc(x.seeds)}</td></tr>`).join("") + `</tbody></table></div>` : "";
+  const events = r.events.length ? `<div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Event</th><th>Text</th></tr></thead><tbody>` +
+    r.events.map(e => `<tr><td class="num muted">${esc((e.time || "").slice(5, 16).replace("T", " "))}</td><td>${esc(e.kind)}${e.step ? " / " + esc(e.step) : ""}</td><td>${esc(e.text)}${e.jobs ? " (job " + esc(e.jobs) + ")" : ""}</td></tr>`).join("") + `</tbody></table></div>` : "";
+  const notes = r.notes.length ? `<div><b>Notes</b><ul>${r.notes.map(n => `<li>${esc(n.replace(/^- /, ""))}</li>`).join("")}</ul></div>` : "";
+  return `<details class="run" data-run="${esc(r.run)}"><summary>
+      <span class="mono">${esc(r.run)}</span>${track(r)}
+      <span>${pill(r.overall)} <span class="muted num">${esc(r.percent)} % · ${o ? esc(o.text) : "complete"} · ${agent}</span></span></summary>
+    <div class="body">${inputs}<div class="steps">${steps}</div>${blockers}${result}${events}${notes}
+      ${r.projection ? `<p class="muted mono">projection ${esc(r.projection)}</p>` : ""}</div></details>`;
+}
+function show(d) {
+  const live = d.agents.filter(r => r.agent && r.agent.alive).length;
+  $("meta").innerHTML = `Snapshot of <b>${esc(d.generated.replace("T", " ").slice(0, 16))} UTC</b> (${esc(ago(d.generated))}) from ${esc(d.host)}, checkout <span class="mono">${esc(d.checkout.branch)} @ ${esc(d.checkout.head)}</span>. `
+    + `Not live: it changes when the orchestrator publishes. ` + (live ? `${live} agent${live === 1 ? " is" : "s are"} working.` : `<b>No agent has been started; nothing is running for these runs.</b>`);
+  $("summary").innerHTML = `<span><b>${d.summary.runs}</b>runs</span>` + ["done", "running", "todo", "blocked"].map(k => `<span><b>${d.summary[k] || 0}</b>${pill(k)}</span>`).join("");
+  $("legend").innerHTML = `<span>Steps in a track, left to right: ${d.steps.map(s => esc(s.title)).join(" · ")}</span>` +
+    STATES.map(([s, t]) => `<span><i class="dot f-${s}"></i>${s}: ${t}</span>`).join("");
+  const causes = d.problems.filter(p => /^\d+ runs? blocked at /.test(p.what)).map(p => {
+    const m = p.what.match(/^(\d+) runs? blocked at (\d [^:]+): (.*)$/);
+    return m ? {n: +m[1], step: m[2], text: m[3]} : {n: 0, step: "", text: p.what};
+  });
+  const large = (d.work ? d.work.audio : []).filter(x => x.state !== "done" && /too large/.test(x.detail));
+  large.forEach(x => causes.push({n: x.runs, step: "1 Embed training audio", text: `${x.entry}: ${x.detail}`}));
+  const other = d.problems.filter(p => !/^\d+ runs? blocked at /.test(p.what) && !/have no agent/.test(p.what));
+  if (causes.length || other.length) {
+    $("causes-sec").hidden = false;
+    $("causes").innerHTML = causes.sort((a, b) => b.n - a.n).map(c => `<div class="n">${c.n}<small>runs</small></div><div><b>${esc(c.step)}</b><br>${esc(c.text)}</div>`).join("")
+      + other.map(p => `<div class="n">${pill(p.severity === "high" ? "blocked" : "todo", p.severity === "high" ? "needs a person" : "note")}</div><div>${esc(p.what)}<br><span class="muted">${esc(p.fix)}</span></div>`).join("");
+  }
+  grid(d); work(d);
+  const rank = {blocked: 0, todo: 1, running: 2, done: 3};
+  $("runs").innerHTML = d.agents.slice().sort((a, b) => (rank[a.overall] ?? 9) - (rank[b.overall] ?? 9) || a.run.localeCompare(b.run)).map(runCard).join("")
+    || `<p class="muted" style="padding:14px">No run configs in fleet/configs/ yet.</p>`;
+}
+const open = () => new Set([...document.querySelectorAll("details.run[open]")].map(e => e.dataset.run));
+function render(d) {
+  const was = open();
+  show(d);
+  document.querySelectorAll("details.run").forEach(e => { if (was.has(e.dataset.run)) e.open = true; });
+}
+function load() {
+  return fetch("fleet.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render);
+}
+if (window.FLEET) show(window.FLEET);
+if (location.protocol.startsWith("http")) {
+  load().catch(e => { if (!window.FLEET) $("meta").textContent = "Could not load fleet.json: " + e; });
+  setInterval(() => load().catch(() => {}), 120000);
+} else if (!window.FLEET) $("meta").textContent = "No snapshot in this page: run `fleet publish`.";
+</script>

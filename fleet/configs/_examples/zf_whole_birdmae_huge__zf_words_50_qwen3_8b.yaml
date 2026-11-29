@@ -1,0 +1,5 @@
+# Zebra finch whole recordings (Bird-MAE-Huge) aligned with the 50-word bag of words (Qwen3-8B, mean pooling),
+# tested on the zebra finch call types and, out of distribution, on the three other benchmarks.
+audio: {dataset: zebra_finch, window: whole, model: birdmae_huge, layer: default}
+text:  {dataset: zebra_finch, list: words_50, model: qwen3_8b_mean, layer: default}
+validation: [zebra_finch_call_types, meerkat_call_types, egyptian_fruit_bat_context, dolphinfree_behaviour]

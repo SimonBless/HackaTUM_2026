@@ -1,0 +1,146 @@
+{
+  "run_id": "2026-11-28T04-46_zebra_finch_larger_clap_general_larger_clap_general_geowarp_s0_fit_pc_desc_c22_cc92fdd",
+  "dataset": "zebra_finch",
+  "audio_encoder": "larger_clap_general",
+  "audio_variant": "resample",
+  "layer": 5,
+  "text_encoder": "larger_clap_general",
+  "text_set": "descriptions_v1",
+  "text_reduce": "none",
+  "method": "geowarp",
+  "seed": 0,
+  "params": {
+    "num_workers": 4,
+    "num_clusters": 22,
+    "num_restarts": 10
+  },
+  "split": "fit",
+  "tag": "pc_desc_c22",
+  "oracle": false,
+  "oracle_level": null,
+  "n_fit_clips": 2703,
+  "n_eval_clips": 2703,
+  "n_texts": 73,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 512,
+    "d_y": 512,
+    "pca_dim": null,
+    "num_clusters": 22,
+    "num_restarts": 10,
+    "num_iterations": 100,
+    "batch_size": 10000
+  },
+  "metrics": {
+    "call_type": {
+      "acc": 0.07880133185349611,
+      "acc_top3": 0.3166851646318905,
+      "acc_mean": 0.10173880873103959,
+      "acc_mean_top3": 0.31779504254532004,
+      "cluster_acc": 0.0680725120236774,
+      "chance": 0.09090909090909091,
+      "chance_top3": 0.2727272727272727,
+      "majority": 0.18238993710691823,
+      "n_clips": 2703,
+      "n_clips_unscored": 0,
+      "n_classes": 11,
+      "n_texts": 73,
+      "n_null": 20,
+      "cluster_oracle_acc": 0.5841657417684055,
+      "p_value": 0.7619047619047619,
+      "p_shuffled_acc": 0.8571428571428571,
+      "p_acc_top3": 0.3333333333333333,
+      "p_shuffled_acc_top3": 0.42857142857142855,
+      "p_acc_mean": 0.23809523809523808,
+      "p_shuffled_acc_mean": 0.42857142857142855,
+      "p_acc_mean_top3": 0.19047619047619047,
+      "p_shuffled_acc_mean_top3": 0.42857142857142855,
+      "p_cluster_acc": 0.5714285714285714,
+      "p_shuffled_cluster_acc": 0.6190476190476191,
+      "per_class_acc": {
+        "Ag": 0.14375,
+        "Be": 0.023809523809523808,
+        "DC": 0.049484536082474224,
+        "Di": 0.3333333333333333,
+        "LT": 0.011560693641618497,
+        "Ne": 0.043859649122807015,
+        "So": 0.006493506493506494,
+        "Te": 0.1663286004056795,
+        "Th": 0.04424778761061947,
+        "Tu": 0.16842105263157894,
+        "Wh": 0.06382978723404255
+      },
+      "gate": false
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "call_type": {
+        "acc": {
+          "mean": 0.09679985201627819,
+          "std": 0.02693554641669248,
+          "q95": 0.133370329263781
+        },
+        "acc_top3": {
+          "mean": 0.291842397336293,
+          "std": 0.05373361520970725,
+          "q95": 0.3852571217166112
+        },
+        "acc_mean": {
+          "mean": 0.07939326674065854,
+          "std": 0.028886075654595517,
+          "q95": 0.12941176470588237
+        },
+        "acc_mean_top3": {
+          "mean": 0.2614872364039955,
+          "std": 0.056592843012814496,
+          "q95": 0.3256011838697743
+        },
+        "cluster_acc": {
+          "mean": 0.08453570107288197,
+          "std": 0.05377769222611228,
+          "q95": 0.17391786903440626
+        }
+      }
+    },
+    "shuffled_text": {
+      "call_type": {
+        "acc": {
+          "mean": 0.10355160932297447,
+          "std": 0.028390345342586987,
+          "q95": 0.15382907880133184
+        },
+        "acc_top3": {
+          "mean": 0.3073806881243063,
+          "std": 0.05289955908089021,
+          "q95": 0.38549759526452093
+        },
+        "acc_mean": {
+          "mean": 0.09213836477987422,
+          "std": 0.043771748046689415,
+          "q95": 0.1525342212356641
+        },
+        "acc_mean_top3": {
+          "mean": 0.29465408805031446,
+          "std": 0.09116772219593246,
+          "q95": 0.4391046984831669
+        },
+        "cluster_acc": {
+          "mean": 0.09698483166851647,
+          "std": 0.061268910597943316,
+          "q95": 0.1960599334073252
+        }
+      }
+    }
+  },
+  "seconds": 132.44,
+  "seconds_fit": 127.52,
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "call_type": false
+    }
+  }
+}

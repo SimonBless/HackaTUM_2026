@@ -1,0 +1,1033 @@
+{
+ "dataset": "esc50",
+ "source": {
+  "hf_repo": "ashraq/esc50",
+  "revision": "unknown (no .cache metadata; shard filenames+sizes match current main e3e2a63f)",
+  "licence": "CC BY-NC 3.0 (per local README / original ESC-50 repo)",
+  "local": "~/datasets/esc50"
+ },
+ "schema": {
+  "split": "str",
+  "shard": "str",
+  "row_group": "int64",
+  "filename": "str",
+  "fold": "int64",
+  "target": "int64",
+  "category": "str",
+  "esc10": "bool",
+  "src_file": "int64",
+  "take": "str",
+  "audio_path": "float64",
+  "nbytes": "int64",
+  "duration_s": "float64",
+  "sr": "int64",
+  "channels": "int64",
+  "frames": "int64",
+  "fmt": "str",
+  "subtype": "str",
+  "decode_err": "float64",
+  "md5": "str",
+  "major_category": "str"
+ },
+ "rows_total": 2000,
+ "rows_per_split": {
+  "fold1": 400,
+  "fold2": 400,
+  "fold3": 400,
+  "fold4": 400,
+  "fold5": 400
+ },
+ "duration_all": {
+  "n": 2000,
+  "min": 5.0,
+  "p5": 5.0,
+  "p25": 5.0,
+  "median": 5.0,
+  "mean": 5.0,
+  "p75": 5.0,
+  "p95": 5.0,
+  "max": 5.0,
+  "total_hours": 2.7777777777777777
+ },
+ "per_split": {
+  "fold1": {
+   "rows": 400,
+   "duration": {
+    "n": 400,
+    "min": 5.0,
+    "p5": 5.0,
+    "p25": 5.0,
+    "median": 5.0,
+    "mean": 5.0,
+    "p75": 5.0,
+    "p95": 5.0,
+    "max": 5.0,
+    "total_hours": 0.5555555555555556
+   }
+  },
+  "fold2": {
+   "rows": 400,
+   "duration": {
+    "n": 400,
+    "min": 5.0,
+    "p5": 5.0,
+    "p25": 5.0,
+    "median": 5.0,
+    "mean": 5.0,
+    "p75": 5.0,
+    "p95": 5.0,
+    "max": 5.0,
+    "total_hours": 0.5555555555555556
+   }
+  },
+  "fold3": {
+   "rows": 400,
+   "duration": {
+    "n": 400,
+    "min": 5.0,
+    "p5": 5.0,
+    "p25": 5.0,
+    "median": 5.0,
+    "mean": 5.0,
+    "p75": 5.0,
+    "p95": 5.0,
+    "max": 5.0,
+    "total_hours": 0.5555555555555556
+   }
+  },
+  "fold4": {
+   "rows": 400,
+   "duration": {
+    "n": 400,
+    "min": 5.0,
+    "p5": 5.0,
+    "p25": 5.0,
+    "median": 5.0,
+    "mean": 5.0,
+    "p75": 5.0,
+    "p95": 5.0,
+    "max": 5.0,
+    "total_hours": 0.5555555555555556
+   }
+  },
+  "fold5": {
+   "rows": 400,
+   "duration": {
+    "n": 400,
+    "min": 5.0,
+    "p5": 5.0,
+    "p25": 5.0,
+    "median": 5.0,
+    "mean": 5.0,
+    "p75": 5.0,
+    "p95": 5.0,
+    "max": 5.0,
+    "total_hours": 0.5555555555555556
+   }
+  }
+ },
+ "audio_format": {
+  "sample_rates": {
+   "44100": 2000
+  },
+  "channels": {
+   "1": 2000
+  },
+  "container_subtype": {
+   "WAV/PCM_16": 2000
+  },
+  "n_decode_errors": 0,
+  "total_encoded_GB": 0.882088,
+  "combos": [
+   {
+    "fmt": "WAV",
+    "subtype": "PCM_16",
+    "sr": 44100,
+    "channels": 1,
+    "n": 2000
+   }
+  ]
+ },
+ "labels": {
+  "label_column": "category",
+  "n_classes": 50,
+  "per_class_min": 40,
+  "per_class_median": 40.0,
+  "per_class_max": 40,
+  "imbalance_max_over_min": 1.0,
+  "n_classes_ge20": 50,
+  "n_classes_ge100": 0,
+  "n_classes_ge1000": 0,
+  "counts": {
+   "dog": 40,
+   "rooster": 40,
+   "pig": 40,
+   "cow": 40,
+   "frog": 40,
+   "cat": 40,
+   "hen": 40,
+   "insects": 40,
+   "sheep": 40,
+   "crow": 40,
+   "rain": 40,
+   "sea_waves": 40,
+   "crackling_fire": 40,
+   "crickets": 40,
+   "chirping_birds": 40,
+   "water_drops": 40,
+   "wind": 40,
+   "pouring_water": 40,
+   "toilet_flush": 40,
+   "thunderstorm": 40,
+   "crying_baby": 40,
+   "sneezing": 40,
+   "clapping": 40,
+   "breathing": 40,
+   "coughing": 40,
+   "footsteps": 40,
+   "laughing": 40,
+   "brushing_teeth": 40,
+   "snoring": 40,
+   "drinking_sipping": 40,
+   "door_wood_knock": 40,
+   "mouse_click": 40,
+   "keyboard_typing": 40,
+   "door_wood_creaks": 40,
+   "can_opening": 40,
+   "washing_machine": 40,
+   "vacuum_cleaner": 40,
+   "clock_alarm": 40,
+   "clock_tick": 40,
+   "glass_breaking": 40,
+   "helicopter": 40,
+   "chainsaw": 40,
+   "siren": 40,
+   "car_horn": 40,
+   "engine": 40,
+   "train": 40,
+   "church_bells": 40,
+   "airplane": 40,
+   "fireworks": 40,
+   "hand_saw": 40
+  },
+  "counts_by_split": {
+   "dog": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "rooster": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "pig": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "cow": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "frog": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "cat": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "hen": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "insects": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "sheep": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "crow": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "rain": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "sea_waves": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "crackling_fire": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "crickets": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "chirping_birds": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "water_drops": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "wind": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "pouring_water": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "toilet_flush": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "thunderstorm": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "crying_baby": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "sneezing": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "clapping": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "breathing": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "coughing": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "footsteps": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "laughing": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "brushing_teeth": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "snoring": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "drinking_sipping": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "door_wood_knock": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "mouse_click": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "keyboard_typing": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "door_wood_creaks": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "can_opening": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "washing_machine": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "vacuum_cleaner": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "clock_alarm": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "clock_tick": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "glass_breaking": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "helicopter": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "chainsaw": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "siren": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "car_horn": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "engine": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "train": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "church_bells": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "airplane": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "fireworks": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   },
+   "hand_saw": {
+    "fold1": 8,
+    "fold2": 8,
+    "fold3": 8,
+    "fold4": 8,
+    "fold5": 8
+   }
+  },
+  "n_classes_by_split": {
+   "fold1": 50,
+   "fold2": 50,
+   "fold3": 50,
+   "fold4": 50,
+   "fold5": 50
+  }
+ },
+ "class_extra": {
+  "dog": {
+   "target": 0,
+   "major": "Animals",
+   "animal": "vocal",
+   "esc10": true
+  },
+  "chirping_birds": {
+   "target": 14,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "vocal",
+   "esc10": false
+  },
+  "vacuum_cleaner": {
+   "target": 36,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "thunderstorm": {
+   "target": 19,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "door_wood_knock": {
+   "target": 30,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "can_opening": {
+   "target": 34,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "crow": {
+   "target": 9,
+   "major": "Animals",
+   "animal": "vocal",
+   "esc10": false
+  },
+  "clapping": {
+   "target": 22,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "fireworks": {
+   "target": 48,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": false
+  },
+  "chainsaw": {
+   "target": 41,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": true
+  },
+  "airplane": {
+   "target": 47,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": false
+  },
+  "mouse_click": {
+   "target": 31,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "pouring_water": {
+   "target": 17,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "train": {
+   "target": 45,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": false
+  },
+  "sheep": {
+   "target": 8,
+   "major": "Animals",
+   "animal": "vocal",
+   "esc10": false
+  },
+  "water_drops": {
+   "target": 15,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "church_bells": {
+   "target": 46,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": false
+  },
+  "clock_alarm": {
+   "target": 37,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "keyboard_typing": {
+   "target": 32,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "wind": {
+   "target": 16,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "footsteps": {
+   "target": 25,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "frog": {
+   "target": 4,
+   "major": "Animals",
+   "animal": "vocal",
+   "esc10": false
+  },
+  "cow": {
+   "target": 3,
+   "major": "Animals",
+   "animal": "vocal",
+   "esc10": false
+  },
+  "brushing_teeth": {
+   "target": 27,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "car_horn": {
+   "target": 43,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": false
+  },
+  "crackling_fire": {
+   "target": 12,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "",
+   "esc10": true
+  },
+  "helicopter": {
+   "target": 40,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": true
+  },
+  "drinking_sipping": {
+   "target": 29,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "rain": {
+   "target": 10,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "",
+   "esc10": true
+  },
+  "insects": {
+   "target": 7,
+   "major": "Animals",
+   "animal": "non-vocal",
+   "esc10": false
+  },
+  "laughing": {
+   "target": 26,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "hen": {
+   "target": 6,
+   "major": "Animals",
+   "animal": "vocal",
+   "esc10": false
+  },
+  "engine": {
+   "target": 44,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": false
+  },
+  "breathing": {
+   "target": 23,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "crying_baby": {
+   "target": 20,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": true
+  },
+  "hand_saw": {
+   "target": 49,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": false
+  },
+  "coughing": {
+   "target": 24,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "glass_breaking": {
+   "target": 39,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "snoring": {
+   "target": 28,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "toilet_flush": {
+   "target": 18,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "pig": {
+   "target": 2,
+   "major": "Animals",
+   "animal": "vocal",
+   "esc10": false
+  },
+  "washing_machine": {
+   "target": 35,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "clock_tick": {
+   "target": 38,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": true
+  },
+  "sneezing": {
+   "target": 21,
+   "major": "Human, non-speech sounds",
+   "animal": "",
+   "esc10": true
+  },
+  "rooster": {
+   "target": 1,
+   "major": "Animals",
+   "animal": "vocal",
+   "esc10": true
+  },
+  "sea_waves": {
+   "target": 11,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "",
+   "esc10": true
+  },
+  "siren": {
+   "target": 42,
+   "major": "Exterior/urban noises",
+   "animal": "",
+   "esc10": false
+  },
+  "cat": {
+   "target": 5,
+   "major": "Animals",
+   "animal": "vocal",
+   "esc10": false
+  },
+  "door_wood_creaks": {
+   "target": 33,
+   "major": "Interior/domestic sounds",
+   "animal": "",
+   "esc10": false
+  },
+  "crickets": {
+   "target": 13,
+   "major": "Natural soundscapes & water sounds",
+   "animal": "non-vocal",
+   "esc10": false
+  }
+ },
+ "major_categories": {
+  "Animals": [
+   "cat",
+   "cow",
+   "crow",
+   "dog",
+   "frog",
+   "hen",
+   "insects",
+   "pig",
+   "rooster",
+   "sheep"
+  ],
+  "Natural soundscapes & water sounds": [
+   "chirping_birds",
+   "crackling_fire",
+   "crickets",
+   "pouring_water",
+   "rain",
+   "sea_waves",
+   "thunderstorm",
+   "toilet_flush",
+   "water_drops",
+   "wind"
+  ],
+  "Human, non-speech sounds": [
+   "breathing",
+   "brushing_teeth",
+   "clapping",
+   "coughing",
+   "crying_baby",
+   "drinking_sipping",
+   "footsteps",
+   "laughing",
+   "sneezing",
+   "snoring"
+  ],
+  "Interior/domestic sounds": [
+   "can_opening",
+   "clock_alarm",
+   "clock_tick",
+   "door_wood_creaks",
+   "door_wood_knock",
+   "glass_breaking",
+   "keyboard_typing",
+   "mouse_click",
+   "vacuum_cleaner",
+   "washing_machine"
+  ],
+  "Exterior/urban noises": [
+   "airplane",
+   "car_horn",
+   "chainsaw",
+   "church_bells",
+   "engine",
+   "fireworks",
+   "hand_saw",
+   "helicopter",
+   "siren",
+   "train"
+  ]
+ },
+ "animal_classes": {
+  "vocal": [
+   "cat",
+   "chirping_birds",
+   "cow",
+   "crow",
+   "dog",
+   "frog",
+   "hen",
+   "pig",
+   "rooster",
+   "sheep"
+  ],
+  "non_vocal": [
+   "crickets",
+   "insects"
+  ],
+  "n_clips": 480
+ },
+ "esc10": {
+  "n_classes": 10,
+  "classes": [
+   "chainsaw",
+   "clock_tick",
+   "crackling_fire",
+   "crying_baby",
+   "dog",
+   "helicopter",
+   "rain",
+   "rooster",
+   "sea_waves",
+   "sneezing"
+  ]
+ },
+ "source_recordings": {
+  "n_unique_src_file": 1524,
+  "clips_per_src_file": {
+   "n": 1524,
+   "min": 1.0,
+   "p5": 1.0,
+   "p25": 1.0,
+   "median": 1.0,
+   "mean": 1.3123359580052494,
+   "p75": 1.0,
+   "p95": 3.0,
+   "max": 8.0
+  },
+  "src_files_spanning_folds": 4,
+  "takes": {
+   "A": 1527,
+   "B": 317,
+   "C": 88,
+   "D": 38,
+   "E": 15,
+   "F": 7,
+   "G": 5,
+   "H": 3
+  }
+ },
+ "duplicates": {
+  "n_rows": 2000,
+  "n_unique_audio": 2000,
+  "dup_groups_by_split_combo": {},
+  "n_audio_with_conflicting_labels": 0
+ },
+ "text_fields": [
+  "category (50 short English names, snake_case)",
+  "major_category (derived, 5 groups)",
+  "filename/src_file/take = Freesound provenance (no free-text)"
+ ],
+ "silence_padding": {
+  "active_span": {
+   "n": 2000,
+   "min": 0.3295691609977324,
+   "p5": 1.5388696145124716,
+   "p25": 4.999909297052154,
+   "median": 5.0,
+   "mean": 4.50418701814059,
+   "p75": 5.0,
+   "p95": 5.0,
+   "max": 5.0,
+   "total_hours": 2.502326121189217
+  },
+  "n_active_lt_4p5s": 377,
+  "n_zero_frac_gt_20pct": 360,
+  "shortest_median_active_by_class": {
+   "glass_breaking": 1.75,
+   "sneezing": 2.38,
+   "rooster": 2.75,
+   "door_wood_knock": 2.77,
+   "coughing": 3.28,
+   "can_opening": 3.93,
+   "drinking_sipping": 5.0,
+   "pouring_water": 5.0
+  }
+ }
+}

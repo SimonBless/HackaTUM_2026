@@ -1,0 +1,148 @@
+{
+  "run_id": "2026-11-28T03-52_zebra_finch_beats_qwen3-emb-4b_geowarp_s2_fit",
+  "dataset": "zebra_finch",
+  "audio_encoder": "beats",
+  "audio_variant": "resample",
+  "layer": 12,
+  "text_encoder": "qwen3-emb-4b",
+  "text_set": "combined_v1",
+  "method": "geowarp",
+  "seed": 2,
+  "params": {
+    "num_clusters": 11,
+    "num_restarts": 10,
+    "num_workers": 4
+  },
+  "split": "fit",
+  "oracle": false,
+  "oracle_level": null,
+  "n_fit_clips": 2703,
+  "n_eval_clips": 2703,
+  "n_texts": 315,
+  "fit_info": {
+    "seed": 2,
+    "d_x": 768,
+    "d_y": 2560,
+    "pca_dim": null,
+    "num_clusters": 11,
+    "num_restarts": 10,
+    "num_iterations": 100,
+    "batch_size": 10000
+  },
+  "metrics": {
+    "call_type": {
+      "acc": 0.059563448020717724,
+      "acc_top3": 0.2726600073991861,
+      "acc_mean": 0.08879023307436182,
+      "acc_mean_top3": 0.2800591934887162,
+      "cluster_acc": 0.032926378098409176,
+      "chance": 0.09090909090909091,
+      "chance_top3": 0.2727272727272727,
+      "majority": 0.18238993710691823,
+      "n_clips": 2703,
+      "n_clips_unscored": 0,
+      "n_classes": 11,
+      "n_texts": 315,
+      "n_null": 50,
+      "cluster_oracle_acc": 0.3954864964853866,
+      "p_value": 0.7843137254901961,
+      "p_shuffled_acc": 0.8431372549019608,
+      "p_acc_top3": 0.5490196078431373,
+      "p_shuffled_acc_top3": 0.5686274509803921,
+      "p_acc_mean": 0.37254901960784315,
+      "p_shuffled_acc_mean": 0.5098039215686274,
+      "p_acc_mean_top3": 0.4117647058823529,
+      "p_shuffled_acc_mean_top3": 0.49019607843137253,
+      "p_cluster_acc": 0.8823529411764706,
+      "p_shuffled_cluster_acc": 0.8823529411764706,
+      "per_class_acc": {
+        "Ag": 0.025,
+        "Be": 0.04285714285714286,
+        "DC": 0.006185567010309278,
+        "Di": 0.13333333333333333,
+        "LT": 0.0,
+        "Ne": 0.17982456140350878,
+        "So": 0.07142857142857142,
+        "Te": 0.018255578093306288,
+        "Th": 0.004424778761061947,
+        "Tu": 0.2,
+        "Wh": 0.014184397163120567
+      },
+      "gate": false
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "call_type": {
+        "acc": {
+          "mean": 0.09345911949685534,
+          "std": 0.047035194299380155,
+          "q95": 0.18520162782093968
+        },
+        "acc_top3": {
+          "mean": 0.27088420273769886,
+          "std": 0.08365662592099729,
+          "q95": 0.4184424713281539
+        },
+        "acc_mean": {
+          "mean": 0.08429892711801701,
+          "std": 0.0472113886095606,
+          "q95": 0.17669256381798
+        },
+        "acc_mean_top3": {
+          "mean": 0.25923048464668885,
+          "std": 0.08280490112711546,
+          "q95": 0.39924158342582305
+        },
+        "cluster_acc": {
+          "mean": 0.08460229374768775,
+          "std": 0.04675380759804387,
+          "q95": 0.17332593414724376
+        }
+      }
+    },
+    "shuffled_text": {
+      "call_type": {
+        "acc": {
+          "mean": 0.08875323714391417,
+          "std": 0.026325327720294677,
+          "q95": 0.13490566037735843
+        },
+        "acc_top3": {
+          "mean": 0.27487236403995563,
+          "std": 0.05355219345933292,
+          "q95": 0.34150943396226413
+        },
+        "acc_mean": {
+          "mean": 0.09609322974472809,
+          "std": 0.05564674030845021,
+          "q95": 0.18903070662227153
+        },
+        "acc_mean_top3": {
+          "mean": 0.2958194598594155,
+          "std": 0.09833735442460104,
+          "q95": 0.45586385497595266
+        },
+        "cluster_acc": {
+          "mean": 0.10135405105438401,
+          "std": 0.05927999413414425,
+          "q95": 0.2030336662967073
+        }
+      }
+    }
+  },
+  "seconds": 67.96,
+  "seconds_fit": 44.13,
+  "per_clip": "per_clip/2026-11-28T03-52_zebra_finch_beats_qwen3-emb-4b_geowarp_s2_fit.parquet",
+  "mapped": "per_clip/2026-11-28T03-52_zebra_finch_beats_qwen3-emb-4b_geowarp_s2_fit_mapped.npz",
+  "gate_over_seeds": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pass": {
+      "call_type": false
+    }
+  }
+}

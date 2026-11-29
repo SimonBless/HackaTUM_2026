@@ -1,0 +1,53 @@
+{
+ "name": "dog2vec.L12.barkopedia_activity-whole__larger_clap_general.L13.barkopedia_activity-words_100",
+ "output": "~/alignments/dog2vec.L12.barkopedia_activity-whole__larger_clap_general.L13.barkopedia_activity-words_100",
+ "seeds": [
+  734796314,
+  576165995,
+  2197670066,
+  839703249,
+  2584932063
+ ],
+ "a": {
+  "modality": "audio",
+  "model": "dog2vec",
+  "layer": 12,
+  "layer_requested": "last",
+  "sources": [
+   {
+    "modality": "audio",
+    "dataset": "barkopedia_activity",
+    "unit": "whole",
+    "model": "dog2vec",
+    "layer": 12,
+    "n_rows": 16100,
+    "dim": 768,
+    "meta_created": "2026-11-28T15:56:15+00:00",
+    "meta_git_commit": "c6c3616",
+    "layer_file": "~/embeddings/audio/barkopedia_activity/whole/dog2vec/layer_12.npy",
+    "row_table": "~/embeddings/audio/barkopedia_activity/whole/windows.parquet"
+   }
+  ]
+ },
+ "b": {
+  "modality": "text",
+  "model": "larger_clap_general",
+  "layer": 13,
+  "layer_requested": "last",
+  "sources": [
+   {
+    "modality": "text",
+    "dataset": "barkopedia_activity",
+    "unit": "words_100",
+    "model": "larger_clap_general",
+    "layer": 13,
+    "n_rows": 100,
+    "dim": 512,
+    "meta_created": "2026-11-28T20:56:51+00:00",
+    "meta_git_commit": "1295b73",
+    "layer_file": "~/embeddings/text/barkopedia_activity/words_100/larger_clap_general/layer_13.npy",
+    "row_table": "~/embeddings/text/barkopedia_activity/words_100/texts.parquet"
+   }
+  ]
+ }
+}

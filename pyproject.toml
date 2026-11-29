@@ -1,0 +1,18 @@
+[project]
+name = "hackatum2026"
+version = "0.1.0"
+description = "Unpaired audio-text alignment for animal sounds (HackaTUM 2026)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "pyarrow", "pyyaml"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "pipeline/audio", "pipeline/alignment", "pipeline/validation"]
+testpaths = ["tests", "pipeline/audio/tests", "pipeline/alignment/tests", "pipeline/validation/tests"]

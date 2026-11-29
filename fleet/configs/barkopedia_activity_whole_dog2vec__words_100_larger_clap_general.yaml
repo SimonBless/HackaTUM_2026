@@ -1,0 +1,8 @@
+# The one run of 2026-11-28: dog vocalisations (Barkopedia, whole recordings, Dog2vec) aligned with the 100-word bag
+# of words of the same dataset embedded by the text tower of larger_clap_general, last layers, tested on the
+# Barkopedia activity benchmark (8 classes, 4,000 labelled recordings).
+# Note: larger_clap_general's text tower was trained on audio-text pairs. The fit is still unpaired (Dog2vec never
+# saw text), but the result is reported as a text-trained reference (README, "What is genuinely unpaired").
+audio: {dataset: barkopedia_activity, window: whole, model: dog2vec, layer: last}
+text:  {dataset: barkopedia_activity, list: words_100, model: larger_clap_general, layer: last}
+validation: [barkopedia_activity]

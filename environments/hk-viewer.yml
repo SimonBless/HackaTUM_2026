@@ -1,0 +1,15 @@
+# Minimal env for the results viewer (scripts/make_viewer.py, scripts/make_fake_results.py) and tests.
+# The viewer only needs numpy, pandas, pyarrow and soundfile, so any team env with those works too.
+name: hk-viewer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - pyarrow
+  - pysoundfile
+  - pytest
+  - pip
+  - pip:
+      - -e ..

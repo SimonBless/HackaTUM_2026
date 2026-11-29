@@ -1,0 +1,107 @@
+{
+ "run": "zebra_finch_whole_birdmae_huge__labels_gemma3_27b_mean",
+ "config": "fleet/configs/zebra_finch_whole_birdmae_huge__labels_gemma3_27b_mean.yaml",
+ "updated": "2026-11-28T19:10:21+00:00",
+ "agent": null,
+ "blockers": [],
+ "steps": {
+  "audio": {
+   "state": "done",
+   "items": [
+    {
+     "entry": "audio/zebra_finch/whole/birdmae_huge",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "detail": "",
+   "progress": [
+    1,
+    1
+   ]
+  },
+  "text": {
+   "state": "todo",
+   "items": [
+    {
+     "entry": "text/zebra_finch/labels/gemma3_27b_mean",
+     "state": "todo",
+     "detail": ""
+    }
+   ],
+   "actions": [
+    {
+     "what": "embed the bags of words with gemma3_27b_mean: one job that loads the model once and embeds every dataset's lists (finished ones are skipped), so it serves all runs with this text model",
+     "commands": [
+      "git -C ~/HackaTUM2026 status --short -- src slurm pipeline/preprocessing configs; git -C ~/HackaTUM2026 log --oneline -1     # must be clean, on main",
+      "fleet claim text/gemma3_27b_mean --run zebra_finch_whole_birdmae_huge__labels_gemma3_27b_mean     # exit 3: another run is on it, wait",
+      "sbatch --test-only fleet/runs/zebra_finch_whole_birdmae_huge__labels_gemma3_27b_mean/sbatch/text_gemma3_27b_mean.sbatch && sbatch --parsable fleet/runs/zebra_finch_whole_birdmae_huge__labels_gemma3_27b_mean/sbatch/text_gemma3_27b_mean.sbatch",
+      "fleet log zebra_finch_whole_birdmae_huge__labels_gemma3_27b_mean 'submitted text_gemma3_27b_mean' --step text --jobs <id>",
+      "# when it finished: fleet unclaim text/gemma3_27b_mean"
+     ]
+    }
+   ],
+   "detail": "",
+   "progress": [
+    0,
+    1
+   ]
+  },
+  "align": {
+   "state": "waiting",
+   "detail": "needs the audio and text embeddings of steps 1 and 2",
+   "items": [],
+   "actions": [],
+   "name": null,
+   "progress": [
+    0,
+    5
+   ]
+  },
+  "validate": {
+   "state": "waiting",
+   "detail": "scoring needs the stored alignment of step 3; the benchmarks' audio (embedded with this run's audio model) can be made meanwhile",
+   "items": [
+    {
+     "entry": "needs audio/zebra_finch/whole/birdmae_huge",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "progress": [
+    0,
+    1
+   ]
+  }
+ },
+ "inputs": {
+  "audio": {
+   "datasets": [
+    "zebra_finch"
+   ],
+   "unit": "whole",
+   "model": "birdmae_huge",
+   "layer": "last"
+  },
+  "text": {
+   "datasets": [
+    "zebra_finch"
+   ],
+   "unit": "labels",
+   "model": "gemma3_27b_mean",
+   "layer": "last",
+   "spec": "gemma3_27b_mean",
+   "pooling": null
+  },
+  "validation": [
+   "zebra_finch_call_types"
+  ],
+  "note": ""
+ },
+ "percent": 25,
+ "overall": "todo",
+ "sha256": "634740d2a5b8f159f0d51eda30b3ee8d8a9d595627a67c88e88bd5fd2beba5f0",
+ "projection": null
+}

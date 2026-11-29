@@ -1,0 +1,133 @@
+{
+ "run": "barkopedia_activity_whole_dog2vec__words_100_larger_clap_general",
+ "config": "fleet/configs/barkopedia_activity_whole_dog2vec__words_100_larger_clap_general.yaml",
+ "updated": "2026-11-29T03:47:37+00:00",
+ "agent": null,
+ "blockers": [],
+ "steps": {
+  "audio": {
+   "state": "done",
+   "items": [
+    {
+     "entry": "audio/barkopedia_activity/whole/dog2vec",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "detail": "",
+   "progress": [
+    1,
+    1
+   ]
+  },
+  "text": {
+   "state": "done",
+   "items": [
+    {
+     "entry": "text/barkopedia_activity/words_100/larger_clap_general",
+     "state": "done",
+     "detail": ""
+    }
+   ],
+   "actions": [],
+   "detail": "",
+   "progress": [
+    1,
+    1
+   ]
+  },
+  "align": {
+   "name": "dog2vec.L12.barkopedia_activity-whole__larger_clap_general.L13.barkopedia_activity-words_100",
+   "seeds": {
+    "734796314": "finished",
+    "576165995": "finished",
+    "2197670066": "finished",
+    "839703249": "finished",
+    "2584932063": "finished"
+   },
+   "items": [
+    {
+     "entry": "alignments/dog2vec.L12.barkopedia_activity-whole__larger_clap_general.L13.barkopedia_activity-words_100",
+     "state": "",
+     "detail": "5/5 seeds finished"
+    }
+   ],
+   "actions": [],
+   "info": [
+    "clusters 30",
+    "matching about 40 s to 2 min per restart, up to 49 min per seed for 30 restarts on 1 worker (rough, measured on E5-2697 nodes)",
+    "WARNING underdetermined: at most 100 pseudo-pairs per Procrustes step for a 512-d map",
+    "memory  about 2.5 GB peak (rough, 1 worker)"
+   ],
+   "progress": [
+    5,
+    5
+   ],
+   "state": "done",
+   "detail": "5 seeds"
+  },
+  "validate": {
+   "state": "done",
+   "items": [
+    {
+     "entry": "benchmark barkopedia_activity",
+     "state": "done",
+     "detail": "done"
+    }
+   ],
+   "actions": [],
+   "progress": [
+    1,
+    1
+   ],
+   "detail": "1/1 benchmarks scored"
+  }
+ },
+ "result": [
+  {
+   "benchmark": "barkopedia_activity",
+   "mode": "whole",
+   "seeds": 5,
+   "top1": 0.10495000000000002,
+   "top1_std": 0.003997655562951864,
+   "top5": 0.58055,
+   "top5_std": 0.01985997860018988,
+   "chance_top1": 0.125,
+   "chance_top5": 0.625,
+   "control_top1": 0.12495500000000001,
+   "control_top1_std": 0.009907349004761888,
+   "n_scored": 4000,
+   "n_classes": 8,
+   "in_fit_share": 1.0
+  }
+ ],
+ "inputs": {
+  "audio": {
+   "datasets": [
+    "barkopedia_activity"
+   ],
+   "unit": "whole",
+   "model": "dog2vec",
+   "layer": "last"
+  },
+  "text": {
+   "datasets": [
+    "barkopedia_activity"
+   ],
+   "unit": "words_100",
+   "model": "larger_clap_general",
+   "layer": "last",
+   "spec": "larger_clap_general",
+   "pooling": null
+  },
+  "validation": [
+   "barkopedia_activity"
+  ],
+  "note": ""
+ },
+ "percent": 100,
+ "overall": "done",
+ "sha256": "ce40921ae83c0d69d4aa05f3105da4ba9e96ad0480a53bf8eeeb44ec40850f30",
+ "projection": "dog2vec.L12.barkopedia_activity-whole__larger_clap_general.L13.barkopedia_activity-words_100"
+}

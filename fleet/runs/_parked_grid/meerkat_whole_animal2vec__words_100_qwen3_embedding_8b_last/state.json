@@ -1,0 +1,114 @@
+{
+ "run": "meerkat_whole_animal2vec__words_100_qwen3_embedding_8b_last",
+ "config": "fleet/configs/meerkat_whole_animal2vec__words_100_qwen3_embedding_8b_last.yaml",
+ "updated": "2026-11-28T19:10:21+00:00",
+ "agent": null,
+ "blockers": [],
+ "steps": {
+  "audio": {
+   "state": "todo",
+   "items": [
+    {
+     "entry": "audio/meerkat/whole/animal2vec",
+     "state": "todo",
+     "detail": "384,592 recordings/windows: too large for one job, an audio feeder has to embed it in parts"
+    }
+   ],
+   "actions": [
+    {
+     "what": "meerkat x animal2vec {'whole': 384592}: too large for one job. Only the audio feeder embeds it (in parts)",
+     "commands": [
+      "tail -8 ~/embeddings/coordination/NOTES.md; cat ~/embeddings/coordination/assignments.yaml     # whose scope is meerkat x animal2vec?",
+      "# yours: PYTHONPATH=src:pipeline/audio $HK_PY_AUDIO -s -P pipeline/audio/scripts/submit_plan.py --run 2026-11-28_embed-grid --datasets meerkat --models animal2vec",
+      "# another user's: add one line to ~/embeddings/coordination/NOTES.md asking for it, then wait (fleet run shows it as running once their feeder queued it)"
+     ]
+    }
+   ],
+   "detail": "384,592 recordings/windows: too large for one job, an audio feeder has to embed it in parts",
+   "progress": [
+    0,
+    1
+   ]
+  },
+  "text": {
+   "state": "blocked",
+   "items": [
+    {
+     "entry": "text/meerkat/words_100/qwen3_embedding_8b_last",
+     "state": "blocked",
+     "detail": "the text stage in ~/HackaTUM2026 only knows gemma3_27b_mean, llama_13b_mean, qwen3_32b_mean, qwen3_8b_gen, qwen3_8b_mean. 'qwen3_embedding_8b_last' needs the general text stage (text_model.py, branch text/any-hf-model) merged into main and pulled there"
+    }
+   ],
+   "actions": [],
+   "detail": "the text stage in ~/HackaTUM2026 only knows gemma3_27b_mean, llama_13b_mean, qwen3_32b_mean, qwen3_8b_gen, qwen3_8b_mean. 'qwen3_embedding_8b_last' needs the general text stage (text_model.py, branch text/any-hf-model) merged into main and pulled there",
+   "progress": [
+    0,
+    1
+   ]
+  },
+  "align": {
+   "state": "waiting",
+   "detail": "needs the audio and text embeddings of steps 1 and 2",
+   "items": [],
+   "actions": [],
+   "name": null,
+   "progress": [
+    0,
+    5
+   ]
+  },
+  "validate": {
+   "state": "todo",
+   "detail": "scoring needs the stored alignment of step 3; the benchmarks' audio (embedded with this run's audio model) can be made meanwhile",
+   "items": [
+    {
+     "entry": "needs audio/meerkat/whole/animal2vec",
+     "state": "todo",
+     "detail": "384,592 recordings/windows: too large for one job, an audio feeder has to embed it in parts"
+    }
+   ],
+   "actions": [
+    {
+     "what": "meerkat x animal2vec {'whole': 384592}: too large for one job. Only the audio feeder embeds it (in parts)",
+     "commands": [
+      "tail -8 ~/embeddings/coordination/NOTES.md; cat ~/embeddings/coordination/assignments.yaml     # whose scope is meerkat x animal2vec?",
+      "# yours: PYTHONPATH=src:pipeline/audio $HK_PY_AUDIO -s -P pipeline/audio/scripts/submit_plan.py --run 2026-11-28_embed-grid --datasets meerkat --models animal2vec",
+      "# another user's: add one line to ~/embeddings/coordination/NOTES.md asking for it, then wait (fleet run shows it as running once their feeder queued it)"
+     ]
+    }
+   ],
+   "progress": [
+    0,
+    1
+   ]
+  }
+ },
+ "inputs": {
+  "audio": {
+   "datasets": [
+    "meerkat"
+   ],
+   "unit": "whole",
+   "model": "animal2vec",
+   "layer": "last"
+  },
+  "text": {
+   "datasets": [
+    "meerkat"
+   ],
+   "unit": "words_100",
+   "model": "qwen3_embedding_8b_last",
+   "layer": "last",
+   "spec": "qwen3_embedding_8b_last",
+   "pooling": null
+  },
+  "validation": [
+   "meerkat_call_types"
+  ],
+  "note": ""
+ },
+ "percent": 0,
+ "overall": "todo",
+ "sha256": "b9a9e12b2c3723a02c9dbc66a08fd77f7c37f71e892afcbcb32ab5eb3c45ee68",
+ "projection": null
+}

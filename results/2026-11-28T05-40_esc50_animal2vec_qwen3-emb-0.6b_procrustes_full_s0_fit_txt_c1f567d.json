@@ -1,0 +1,207 @@
+{
+  "run_id": "2026-11-28T05-40_esc50_animal2vec_qwen3-emb-0.6b_procrustes_full_s0_fit_txt_c1f567d",
+  "dataset": "esc50",
+  "audio_encoder": "animal2vec",
+  "audio_variant": "resample",
+  "layer": 24,
+  "text_encoder": "qwen3-emb-0.6b",
+  "text_set": "acoustic_v2",
+  "text_reduce": "none",
+  "method": "procrustes_full",
+  "seed": 0,
+  "params": {},
+  "split": "fit",
+  "tag": "txt",
+  "oracle": true,
+  "oracle_level": "species",
+  "anchor_classes": [],
+  "n_anchor_classes": 0,
+  "anchors_per_class": null,
+  "n_fit_clips": 1587,
+  "n_eval_clips": 1587,
+  "n_texts": 400,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 1024,
+    "d_y": 1024,
+    "pca_dim": null,
+    "n_pairs": 1587
+  },
+  "metrics": {
+    "species": {
+      "acc": 0.3093887838689351,
+      "acc_top3": 0.499054820415879,
+      "acc_mean": 0.3163201008191556,
+      "acc_mean_top3": 0.5381222432262129,
+      "acc_csls": 0.3276622558286074,
+      "acc_balanced": 0.33081285444234404,
+      "cluster_acc": 0.1688720856962823,
+      "chance": 0.02,
+      "chance_top3": 0.06,
+      "majority": 0.020163831127914304,
+      "n_clips": 1587,
+      "n_clips_unscored": 0,
+      "n_classes": 50,
+      "n_texts": 400,
+      "n_null": 20,
+      "cluster_oracle_acc": 0.22747321991178324,
+      "p_value": 0.047619047619047616,
+      "p_shuffled_acc": 0.047619047619047616,
+      "p_acc_top3": 0.047619047619047616,
+      "p_shuffled_acc_top3": 0.047619047619047616,
+      "p_acc_mean": 0.047619047619047616,
+      "p_shuffled_acc_mean": 0.047619047619047616,
+      "p_acc_mean_top3": 0.047619047619047616,
+      "p_shuffled_acc_mean_top3": 0.047619047619047616,
+      "p_acc_csls": 0.047619047619047616,
+      "p_shuffled_acc_csls": 0.047619047619047616,
+      "p_acc_balanced": 0.047619047619047616,
+      "p_shuffled_acc_balanced": 0.047619047619047616,
+      "p_cluster_acc": 0.047619047619047616,
+      "p_shuffled_cluster_acc": 0.047619047619047616,
+      "per_class_acc": {
+        "airplane": 0.34375,
+        "breathing": 0.28125,
+        "brushing_teeth": 0.59375,
+        "can_opening": 0.40625,
+        "car_horn": 0.03125,
+        "cat": 0.1935483870967742,
+        "chainsaw": 0.125,
+        "chirping_birds": 0.3870967741935484,
+        "church_bells": 0.34375,
+        "clapping": 0.03125,
+        "clock_alarm": 0.40625,
+        "clock_tick": 0.15625,
+        "coughing": 0.21875,
+        "cow": 0.4375,
+        "crackling_fire": 0.65625,
+        "crickets": 0.21875,
+        "crow": 0.3125,
+        "crying_baby": 0.625,
+        "dog": 0.1875,
+        "door_wood_creaks": 0.25806451612903225,
+        "door_wood_knock": 0.46875,
+        "drinking_sipping": 0.03125,
+        "engine": 0.5625,
+        "fireworks": 0.16129032258064516,
+        "footsteps": 0.25,
+        "frog": 0.5625,
+        "glass_breaking": 0.40625,
+        "hand_saw": 0.7741935483870968,
+        "helicopter": 0.0,
+        "hen": 0.03225806451612903,
+        "insects": 0.25,
+        "keyboard_typing": 0.15625,
+        "laughing": 0.2903225806451613,
+        "mouse_click": 0.12903225806451613,
+        "pig": 0.0,
+        "pouring_water": 0.5,
+        "rain": 0.4375,
+        "rooster": 0.40625,
+        "sea_waves": 0.12903225806451613,
+        "sheep": 0.2903225806451613,
+        "siren": 0.5161290322580645,
+        "sneezing": 0.5625,
+        "snoring": 0.21875,
+        "thunderstorm": 0.40625,
+        "toilet_flush": 0.15625,
+        "train": 0.28125,
+        "vacuum_cleaner": 0.75,
+        "washing_machine": 0.375,
+        "water_drops": 0.0625,
+        "wind": 0.0625
+      },
+      "gate": true
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "species": {
+        "acc": {
+          "mean": 0.02010081915563957,
+          "std": 0.005214787986439971,
+          "q95": 0.028985507246376812
+        },
+        "acc_top3": {
+          "mean": 0.060081915563957144,
+          "std": 0.009717490138643666,
+          "q95": 0.0744486452425961
+        },
+        "acc_mean": {
+          "mean": 0.020573408947700062,
+          "std": 0.006946409072009763,
+          "q95": 0.03219911783238816
+        },
+        "acc_mean_top3": {
+          "mean": 0.05954631379962193,
+          "std": 0.01588039221498251,
+          "q95": 0.08632640201638311
+        },
+        "acc_csls": {
+          "mean": 0.01962822936357908,
+          "std": 0.00495866589336163,
+          "q95": 0.02835538752362949
+        },
+        "acc_balanced": {
+          "mean": 0.019187145557655955,
+          "std": 0.004488801484955865,
+          "q95": 0.027126654064272213
+        },
+        "cluster_acc": {
+          "mean": 0.019754253308128546,
+          "std": 0.0073976028614085995,
+          "q95": 0.0316005040957782
+        }
+      }
+    },
+    "shuffled_text": {
+      "species": {
+        "acc": {
+          "mean": 0.019281663516068054,
+          "std": 0.005654951517626862,
+          "q95": 0.029048519218651547
+        },
+        "acc_top3": {
+          "mean": 0.05812854442344044,
+          "std": 0.010359434621270595,
+          "q95": 0.07375551354757404
+        },
+        "acc_mean": {
+          "mean": 0.019407687460617516,
+          "std": 0.005848923193886474,
+          "q95": 0.030340264650283555
+        },
+        "acc_mean_top3": {
+          "mean": 0.05626969124133585,
+          "std": 0.014413222508312243,
+          "q95": 0.07246376811594205
+        },
+        "acc_csls": {
+          "mean": 0.01884057971014493,
+          "std": 0.004989099991636437,
+          "q95": 0.02725267800882168
+        },
+        "acc_balanced": {
+          "mean": 0.017107750472589785,
+          "std": 0.004545059282180574,
+          "q95": 0.0241650913673598
+        },
+        "cluster_acc": {
+          "mean": 0.018872085696282292,
+          "std": 0.0053336387063374355,
+          "q95": 0.027347195967233777
+        }
+      }
+    }
+  },
+  "seconds": 32.65,
+  "seconds_fit": 1.22,
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "species": false
+    }
+  }
+}

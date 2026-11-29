@@ -1,0 +1,207 @@
+{
+  "run_id": "2026-11-28T05-43_esc50_animal2vec_qwen3-emb-0.6b_procrustes_full_s0_fit_txt_c2a6aaa",
+  "dataset": "esc50",
+  "audio_encoder": "animal2vec",
+  "audio_variant": "resample",
+  "layer": 24,
+  "text_encoder": "qwen3-emb-0.6b",
+  "text_set": "context_v2",
+  "text_reduce": "none",
+  "method": "procrustes_full",
+  "seed": 0,
+  "params": {},
+  "split": "fit",
+  "tag": "txt",
+  "oracle": true,
+  "oracle_level": "species",
+  "anchor_classes": [],
+  "n_anchor_classes": 0,
+  "anchors_per_class": null,
+  "n_fit_clips": 1587,
+  "n_eval_clips": 1587,
+  "n_texts": 400,
+  "fit_info": {
+    "seed": 0,
+    "d_x": 1024,
+    "d_y": 1024,
+    "pca_dim": null,
+    "n_pairs": 1587
+  },
+  "metrics": {
+    "species": {
+      "acc": 0.39949590422180214,
+      "acc_top3": 0.6023944549464398,
+      "acc_mean": 0.42911153119092627,
+      "acc_mean_top3": 0.6275992438563327,
+      "acc_csls": 0.42533081285444235,
+      "acc_balanced": 0.4095778197857593,
+      "cluster_acc": 0.203528670447385,
+      "chance": 0.02,
+      "chance_top3": 0.06,
+      "majority": 0.020163831127914304,
+      "n_clips": 1587,
+      "n_clips_unscored": 0,
+      "n_classes": 50,
+      "n_texts": 400,
+      "n_null": 20,
+      "cluster_oracle_acc": 0.22747321991178324,
+      "p_value": 0.047619047619047616,
+      "p_shuffled_acc": 0.047619047619047616,
+      "p_acc_top3": 0.047619047619047616,
+      "p_shuffled_acc_top3": 0.047619047619047616,
+      "p_acc_mean": 0.047619047619047616,
+      "p_shuffled_acc_mean": 0.047619047619047616,
+      "p_acc_mean_top3": 0.047619047619047616,
+      "p_shuffled_acc_mean_top3": 0.047619047619047616,
+      "p_acc_csls": 0.047619047619047616,
+      "p_shuffled_acc_csls": 0.047619047619047616,
+      "p_acc_balanced": 0.047619047619047616,
+      "p_shuffled_acc_balanced": 0.047619047619047616,
+      "p_cluster_acc": 0.047619047619047616,
+      "p_shuffled_cluster_acc": 0.047619047619047616,
+      "per_class_acc": {
+        "airplane": 0.28125,
+        "breathing": 0.25,
+        "brushing_teeth": 0.375,
+        "can_opening": 0.21875,
+        "car_horn": 0.03125,
+        "cat": 0.41935483870967744,
+        "chainsaw": 0.46875,
+        "chirping_birds": 0.5161290322580645,
+        "church_bells": 0.34375,
+        "clapping": 0.5625,
+        "clock_alarm": 0.25,
+        "clock_tick": 0.3125,
+        "coughing": 0.15625,
+        "cow": 0.34375,
+        "crackling_fire": 0.78125,
+        "crickets": 0.21875,
+        "crow": 0.5625,
+        "crying_baby": 0.84375,
+        "dog": 0.3125,
+        "door_wood_creaks": 0.12903225806451613,
+        "door_wood_knock": 0.71875,
+        "drinking_sipping": 0.09375,
+        "engine": 0.5,
+        "fireworks": 0.16129032258064516,
+        "footsteps": 0.3125,
+        "frog": 0.5625,
+        "glass_breaking": 0.40625,
+        "hand_saw": 0.8387096774193549,
+        "helicopter": 0.03333333333333333,
+        "hen": 0.5483870967741935,
+        "insects": 0.3125,
+        "keyboard_typing": 0.3125,
+        "laughing": 0.22580645161290322,
+        "mouse_click": 0.12903225806451613,
+        "pig": 0.125,
+        "pouring_water": 0.5625,
+        "rain": 0.40625,
+        "rooster": 0.71875,
+        "sea_waves": 0.8387096774193549,
+        "sheep": 0.4838709677419355,
+        "siren": 0.1935483870967742,
+        "sneezing": 0.53125,
+        "snoring": 0.5625,
+        "thunderstorm": 0.625,
+        "toilet_flush": 0.75,
+        "train": 0.59375,
+        "vacuum_cleaner": 0.53125,
+        "washing_machine": 0.0,
+        "water_drops": 0.09375,
+        "wind": 0.40625
+      },
+      "gate": true
+    }
+  },
+  "baselines": {
+    "random_rotation": {
+      "species": {
+        "acc": {
+          "mean": 0.017926906112161314,
+          "std": 0.005058550743224357,
+          "q95": 0.024669187145557655
+        },
+        "acc_top3": {
+          "mean": 0.05797101449275364,
+          "std": 0.011766547353570331,
+          "q95": 0.0748267170762445
+        },
+        "acc_mean": {
+          "mean": 0.019817265280403278,
+          "std": 0.005800781687081275,
+          "q95": 0.02860743541272842
+        },
+        "acc_mean_top3": {
+          "mean": 0.06027095148078134,
+          "std": 0.011536999993289661,
+          "q95": 0.07889098928796472
+        },
+        "acc_csls": {
+          "mean": 0.01824196597353497,
+          "std": 0.004734187227161005,
+          "q95": 0.022967863894139892
+        },
+        "acc_balanced": {
+          "mean": 0.01846250787649653,
+          "std": 0.005161984458502884,
+          "q95": 0.0261184625078765
+        },
+        "cluster_acc": {
+          "mean": 0.017926906112161307,
+          "std": 0.00862476010852946,
+          "q95": 0.03793320730938879
+        }
+      }
+    },
+    "shuffled_text": {
+      "species": {
+        "acc": {
+          "mean": 0.015626969124133583,
+          "std": 0.004257856561191218,
+          "q95": 0.021455576559546316
+        },
+        "acc_top3": {
+          "mean": 0.052488972904851924,
+          "std": 0.009700774480035257,
+          "q95": 0.0662570888468809
+        },
+        "acc_mean": {
+          "mean": 0.01647763074984247,
+          "std": 0.00693210455512624,
+          "q95": 0.025803402646502844
+        },
+        "acc_mean_top3": {
+          "mean": 0.05321361058601134,
+          "std": 0.015127434462353461,
+          "q95": 0.07640201638311281
+        },
+        "acc_csls": {
+          "mean": 0.016131064902331443,
+          "std": 0.004593395581249551,
+          "q95": 0.022274732199117835
+        },
+        "acc_balanced": {
+          "mean": 0.015847511027095147,
+          "std": 0.004531936519749283,
+          "q95": 0.021550094517958415
+        },
+        "cluster_acc": {
+          "mean": 0.019187145557655955,
+          "std": 0.006678897517932428,
+          "q95": 0.02945809703843731
+        }
+      }
+    }
+  },
+  "seconds": 24.73,
+  "seconds_fit": 0.7,
+  "gate_over_seeds": {
+    "seeds": [
+      0
+    ],
+    "pass": {
+      "species": false
+    }
+  }
+}
